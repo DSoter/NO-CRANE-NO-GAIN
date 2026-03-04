@@ -265,8 +265,8 @@ Transform:
   m_GameObject: {fileID: 84599738}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_LocalPosition: {x: 1.08, y: 0, z: 0}
+  m_LocalScale: {x: 1.75, y: 1.75, z: 1.75}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 105719245}
@@ -775,6 +775,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3264481613588818372, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: b67db128772673944847b21f1cb9b6da, type: 2}
+    - target: {fileID: 3264481613588818372, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_GravityScale
       value: 1
       objectReference: {fileID: 0}
@@ -1157,8 +1161,8 @@ Transform:
   m_GameObject: {fileID: 582942616}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.8, y: -0.55999994, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalPosition: {x: 6.54, y: -0.55999994, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 105719245}
@@ -1999,7 +2003,7 @@ Transform:
   m_GameObject: {fileID: 1784759098}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.0699997, y: 0, z: 0}
+  m_LocalPosition: {x: 8.06, y: 0, z: 0}
   m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -2084,6 +2088,10 @@ PrefabInstance:
       propertyPath: m_BodyType
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 623768106772334816, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: b67db128772673944847b21f1cb9b6da, type: 2}
     - target: {fileID: 623768106772334816, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_GravityScale
       value: 1
