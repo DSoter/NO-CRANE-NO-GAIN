@@ -836,7 +836,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: -0.1260004
+      value: -0.12599993
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_ConnectedRigidBody
@@ -856,7 +856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_Motor.m_MaximumMotorForce
-      value: 75
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_AutoConfigureConnectedAnchor
@@ -902,7 +902,7 @@ Transform:
   m_GameObject: {fileID: 529598041}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.051, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1010,7 +1010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ropeVelocity: 3
   minDistance: 0.7
-  maxDistance: 10
+  maxDistance: 8.3
 --- !u!1 &582942616
 GameObject:
   m_ObjectHideFlags: 0
@@ -2114,7 +2114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_ConnectedAnchor.y
-      value: -0.1260004
+      value: -0.12599993
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_ConnectedRigidBody
@@ -2134,7 +2134,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_Motor.m_MaximumMotorForce
-      value: 75
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_AutoConfigureConnectedAnchor
