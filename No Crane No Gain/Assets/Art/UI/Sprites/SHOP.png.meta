@@ -1,0 +1,1209 @@
+fileFormatVersion: 2
+guid: b0cb6f569b5d7f13d994b5c2b2d795e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8196480923977132995
+    second: SHOP_0
+  - first:
+      213: -437210260584534731
+    second: SHOP_1
+  - first:
+      213: 2041468999678052541
+    second: SHOP_2
+  - first:
+      213: 5994108926174636306
+    second: SHOP_3
+  - first:
+      213: 6065814836139254262
+    second: SHOP_4
+  - first:
+      213: -8211077984568807802
+    second: SHOP_5
+  - first:
+      213: -8714822579824152472
+    second: SHOP_6
+  - first:
+      213: 7204350106788402805
+    second: SHOP_7
+  - first:
+      213: -3017786832242636983
+    second: SHOP_8
+  - first:
+      213: 3860046313601240643
+    second: SHOP_9
+  - first:
+      213: 6768575779816122371
+    second: SHOP_10
+  - first:
+      213: -1612849990108956673
+    second: SHOP_11
+  - first:
+      213: 2376576037236582170
+    second: SHOP_12
+  - first:
+      213: -6070442300269918561
+    second: SHOP_13
+  - first:
+      213: -2603298981159194467
+    second: SHOP_14
+  - first:
+      213: -8930468159015115608
+    second: SHOP_15
+  - first:
+      213: 2767696387761513976
+    second: SHOP_16
+  - first:
+      213: -6177080119924875401
+    second: SHOP_17
+  - first:
+      213: -1251407208482050249
+    second: SHOP_18
+  - first:
+      213: 3007768472430745111
+    second: SHOP_19
+  - first:
+      213: 5458952976097385860
+    second: SHOP_20
+  - first:
+      213: -5162724008293745312
+    second: SHOP_21
+  - first:
+      213: 2717534908480374277
+    second: SHOP_22
+  - first:
+      213: 7272295301138071200
+    second: SHOP_23
+  - first:
+      213: 6371329923235033174
+    second: SHOP_24
+  - first:
+      213: -2512166744468056297
+    second: SHOP_25
+  - first:
+      213: -5488401465320515991
+    second: SHOP_26
+  - first:
+      213: -5440746715211345366
+    second: SHOP_27
+  - first:
+      213: -5153790622534505072
+    second: SHOP_28
+  - first:
+      213: -4470067807921300855
+    second: SHOP_29
+  - first:
+      213: 2010850298637859475
+    second: SHOP_30
+  - first:
+      213: 1883995455942632225
+    second: SHOP_31
+  - first:
+      213: -7977449596287551477
+    second: SHOP_32
+  - first:
+      213: -8287315571356503819
+    second: SHOP_33
+  - first:
+      213: 4879399064446550644
+    second: SHOP_34
+  - first:
+      213: -4573235239484046485
+    second: SHOP_35
+  - first:
+      213: 4769660079178814820
+    second: SHOP_36
+  - first:
+      213: 794044770245838279
+    second: SHOP_37
+  - first:
+      213: -5336819700622378465
+    second: SHOP_38
+  - first:
+      213: 1902272488748068952
+    second: SHOP_39
+  - first:
+      213: -6312788248060665504
+    second: SHOP_40
+  - first:
+      213: -8967412349265168703
+    second: SHOP_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 21.5
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SHOP_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 220
+        width: 137
+        height: 203
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34d316c600404e80800000000000000
+      internalID: -8196480923977132995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_1
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 220
+        width: 53
+        height: 194
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53de3bd9597bee9f0800000000000000
+      internalID: -437210260584534731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_2
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 389
+        width: 24
+        height: 25
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db848c13d31c45c10800000000000000
+      internalID: 2041468999678052541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_3
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 408
+        width: 5
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21923a96f4a5f2350800000000000000
+      internalID: 5994108926174636306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_4
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 407
+        width: 7
+        height: 8
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1ef55947a1e2450800000000000000
+      internalID: 6065814836139254262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_5
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 405
+        width: 9
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68eeeb2c3146c0e80800000000000000
+      internalID: -8211077984568807802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_6
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 404
+        width: 7
+        height: 8
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8603709690bbe0780800000000000000
+      internalID: -8714822579824152472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 402
+        width: 9
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5769ba8704efaf360800000000000000
+      internalID: 7204350106788402805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_8
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 389
+        width: 25
+        height: 26
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94783507ddaae16d0800000000000000
+      internalID: -3017786832242636983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_9
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 399
+        width: 9
+        height: 10
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e02cabba3a19530800000000000000
+      internalID: 3860046313601240643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_10
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 389
+        width: 16
+        height: 17
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308a04f6fcfceed50800000000000000
+      internalID: 6768575779816122371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_11
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 389
+        width: 10
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7309faa710e99e0800000000000000
+      internalID: -1612849990108956673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_12
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 389
+        width: 9
+        height: 10
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a172131705b4bf020800000000000000
+      internalID: 2376576037236582170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 389
+        width: 9
+        height: 10
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9608e6f3e471cba0800000000000000
+      internalID: -6070442300269918561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_14
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 389
+        width: 17
+        height: 17
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90bed79e593fdbd0800000000000000
+      internalID: -2603298981159194467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_15
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 389
+        width: 9
+        height: 9
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4a7f7668a901480800000000000000
+      internalID: -8930468159015115608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_16
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 364
+        width: 24
+        height: 24
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f528a66335d86620800000000000000
+      internalID: 2767696387761513976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_17
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 372
+        width: 16
+        height: 16
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f10c6cb5a964aa0800000000000000
+      internalID: -6177080119924875401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_18
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 378
+        width: 10
+        height: 10
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f601d26cb12aee0800000000000000
+      internalID: -1251407208482050249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_19
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 381
+        width: 4
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7169ad56d7dbdb920800000000000000
+      internalID: 3007768472430745111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_20
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 380
+        width: 6
+        height: 8
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d98d91fc812cb40800000000000000
+      internalID: 5458952976097385860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_21
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 373
+        width: 17
+        height: 15
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d35442ed15a58b0800000000000000
+      internalID: -5162724008293745312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_22
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 367
+        width: 25
+        height: 21
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50642b4e99f96b520800000000000000
+      internalID: 2717534908480374277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_23
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 367
+        width: 25
+        height: 21
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aeb31ecb026ce460800000000000000
+      internalID: 7272295301138071200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_24
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 351
+        width: 12
+        height: 18
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650bd35fec28b6850800000000000000
+      internalID: 6371329923235033174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_25
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 352
+        width: 12
+        height: 17
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7179e6be7adf22dd0800000000000000
+      internalID: -2512166744468056297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_26
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 352
+        width: 10
+        height: 17
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96656d232f745d3b0800000000000000
+      internalID: -5488401465320515991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_27
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 352
+        width: 10
+        height: 17
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2254f650b59e74b0800000000000000
+      internalID: -5440746715211345366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_28
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 220
+        width: 65
+        height: 128
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d67191cbe0a78b0800000000000000
+      internalID: -5153790622534505072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_29
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 325
+        width: 66
+        height: 22
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a11fa130127f1c0800000000000000
+      internalID: -4470067807921300855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_30
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 302
+        width: 44
+        height: 22
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a3cc251b9f7eb10800000000000000
+      internalID: 2010850298637859475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_31
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 302
+        width: 20
+        height: 22
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12329e5a2eb452a10800000000000000
+      internalID: 1883995455942632225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_32
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 277
+        width: 68
+        height: 24
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0872b7cbd76a4190800000000000000
+      internalID: -7977449596287551477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_33
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 252
+        width: 46
+        height: 24
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f07bbb556a8dfc80800000000000000
+      internalID: -8287315571356503819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_34
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 252
+        width: 22
+        height: 24
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472c5b1d89b17b340800000000000000
+      internalID: 4879399064446550644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 0
+        width: 240
+        height: 218
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63414c97ca9880c0800000000000000
+      internalID: -4573235239484046485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_36
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 162
+        width: 88
+        height: 56
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46590de329c313240800000000000000
+      internalID: 4769660079178814820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_37
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 137
+        width: 41
+        height: 22
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c58242f283050b00800000000000000
+      internalID: 794044770245838279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_38
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 137
+        width: 41
+        height: 22
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ab81a02cecfe5b0800000000000000
+      internalID: -5336819700622378465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_39
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 112
+        width: 16
+        height: 24
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850b3d5ffba366a10800000000000000
+      internalID: 1902272488748068952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_40
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 2
+        width: 55
+        height: 108
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0616514f8887468a0800000000000000
+      internalID: -6312788248060665504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SHOP_41
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 2
+        width: 21
+        height: 26
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6399fcaf95d8380800000000000000
+      internalID: -8967412349265168703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4a7dd2898fb312ac79095659dea4511d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SHOP_0: -8196480923977132995
+      SHOP_1: -437210260584534731
+      SHOP_10: 6768575779816122371
+      SHOP_11: -1612849990108956673
+      SHOP_12: 2376576037236582170
+      SHOP_13: -6070442300269918561
+      SHOP_14: -2603298981159194467
+      SHOP_15: -8930468159015115608
+      SHOP_16: 2767696387761513976
+      SHOP_17: -6177080119924875401
+      SHOP_18: -1251407208482050249
+      SHOP_19: 3007768472430745111
+      SHOP_2: 2041468999678052541
+      SHOP_20: 5458952976097385860
+      SHOP_21: -5162724008293745312
+      SHOP_22: 2717534908480374277
+      SHOP_23: 7272295301138071200
+      SHOP_24: 6371329923235033174
+      SHOP_25: -2512166744468056297
+      SHOP_26: -5488401465320515991
+      SHOP_27: -5440746715211345366
+      SHOP_28: -5153790622534505072
+      SHOP_29: -4470067807921300855
+      SHOP_3: 5994108926174636306
+      SHOP_30: 2010850298637859475
+      SHOP_31: 1883995455942632225
+      SHOP_32: -7977449596287551477
+      SHOP_33: -8287315571356503819
+      SHOP_34: 4879399064446550644
+      SHOP_35: -4573235239484046485
+      SHOP_36: 4769660079178814820
+      SHOP_37: 794044770245838279
+      SHOP_38: -5336819700622378465
+      SHOP_39: 1902272488748068952
+      SHOP_4: 6065814836139254262
+      SHOP_40: -6312788248060665504
+      SHOP_41: -8967412349265168703
+      SHOP_5: -8211077984568807802
+      SHOP_6: -8714822579824152472
+      SHOP_7: 7204350106788402805
+      SHOP_8: -3017786832242636983
+      SHOP_9: 3860046313601240643
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
