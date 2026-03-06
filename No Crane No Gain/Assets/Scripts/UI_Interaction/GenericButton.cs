@@ -6,6 +6,7 @@ public class GenericButton : MonoBehaviour
     //[System.Serializable]
     public enum e_ButtonStates {
 
+        start,
         released,  
         hovering,
         pressed,
@@ -15,6 +16,7 @@ public class GenericButton : MonoBehaviour
     [SerializeField] Sprite defaultSprite;
     [SerializeField] Sprite[] sprites; // Differents types of sprites for diferent states
 
+    [HideInInspector]
     public e_ButtonStates state;
 
     private SpriteRenderer currentSprite;
@@ -22,8 +24,8 @@ public class GenericButton : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentSprite = GetComponent<SpriteRenderer>();
-        
+        currentSprite = GetComponent<SpriteRenderer>();  
+        state = e_ButtonStates.start; 
     }
 
     // Update is called once per frame
@@ -34,13 +36,27 @@ public class GenericButton : MonoBehaviour
 
     void OnMouseOver()
     {
-
-        if(Input.GetButton("Fire1") && sprites[1] != null)
+        // on click 
+        if(Input.GetButton("Fire1"))
         {
+            // change state to pressed
             currentSprite.sprite = sprites[1];
+            state = e_ButtonStates.pressed;
         }
+        // if only hovering
         else
-        {
+        {   
+            // if the button was pressed in the previous frame
+            // then in the current frame it has been released
+            if(state == e_ButtonStates.pressed)
+            {
+                state = e_ButtonStates.released;
+            }
+            // otherwise the cursor is just hovering the button 
+            else
+            {
+                state = e_ButtonStates.hovering;
+            }
             currentSprite.sprite = sprites[0];
         }
     }   
@@ -48,5 +64,12 @@ public class GenericButton : MonoBehaviour
     void OnMouseExit()
     {
         currentSprite.sprite = sprites[0];
+
+        // if the button was pressed in the previous frame 
+        // then now the button resets
+        if(state == e_ButtonStates.pressed)
+        {
+            state = e_ButtonStates.start;
+        }
     }
 }
