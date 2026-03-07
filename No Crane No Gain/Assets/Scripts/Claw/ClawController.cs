@@ -12,8 +12,27 @@ public class ClawController : MonoBehaviour
     [SerializeField] private float transitionTime = 1;
     [SerializeField] private float timeBeforeClosing = 0.5f;
 
-    private JointMotor2D openLeftMotor, openRightMotor, closeLeftMotor, closeRightMotor;
+    private JointMotor2D lm, rm;
     private bool isClosed = false;
+
+    public float MaxForce
+    {
+        get
+        {
+            return leftHinge.motor.maxMotorTorque;
+        }
+        set
+        {
+            lm = leftHinge.motor;
+            lm.maxMotorTorque = value;
+            leftHinge.motor = lm;
+
+            rm = rightHinge.motor;
+            rm.maxMotorTorque = value;
+            rightHinge.motor = rm;
+        }
+    }
+
 
     public enum ClawState {
         Ready, MovingDown, MovingUp
@@ -23,15 +42,6 @@ public class ClawController : MonoBehaviour
     private void Start()
     {
         rope = GetComponent<RopeController>();
-
-        openLeftMotor = leftHinge.motor;
-        openRightMotor = rightHinge.motor;
-
-        closeLeftMotor = openLeftMotor;
-        closeLeftMotor.motorSpeed *= -1;
-
-        closeRightMotor = openRightMotor;
-        closeRightMotor.motorSpeed *= -1;
 
     }
 
@@ -91,8 +101,14 @@ public class ClawController : MonoBehaviour
 
     IEnumerator OpenClaw()
     {
-        leftHinge.motor = openLeftMotor;
-        rightHinge.motor = openRightMotor;
+        lm = leftHinge.motor;
+        lm.motorSpeed *= -1;
+        leftHinge.motor = lm;
+
+        rm = rightHinge.motor;
+        rm.motorSpeed *= -1;
+        rightHinge.motor = rm;
+        
         yield return new WaitForSeconds(transitionTime);
 
         isClosed = false;
@@ -103,8 +119,15 @@ public class ClawController : MonoBehaviour
         rope.stopRope();
 
         yield return new WaitForSeconds(timeBeforeClosing);
-        leftHinge.motor = closeLeftMotor;
-        rightHinge.motor = closeRightMotor;
+
+        lm = leftHinge.motor;
+        lm.motorSpeed *= -1;
+        leftHinge.motor = lm;
+
+        rm = rightHinge.motor;
+        rm.motorSpeed *= -1;
+        rightHinge.motor = rm;
+
         yield return new WaitForSeconds(transitionTime);
 
         rope.ropeUp();
