@@ -781,6 +781,10 @@ PrefabInstance:
       objectReference: {fileID: 6200000, guid: b67db128772673944847b21f1cb9b6da, type: 2}
     - target: {fileID: 3264481613588818372, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_GravityScale
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3264481613588818372, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
+      propertyPath: m_LinearDamping
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6180057264572155154, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
@@ -861,7 +865,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_Motor.m_MaximumMotorForce
-      value: 150
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 9175960022327526510, guid: dbc6c17e02fbd0547badb57fba908f29, type: 3}
       propertyPath: m_AutoConfigureConnectedAnchor
@@ -985,8 +989,8 @@ HingeJoint2D:
     m_MaximumMotorForce: 10000
   m_UseLimits: 1
   m_AngleLimits:
-    m_LowerAngle: -90
-    m_UpperAngle: 90
+    m_LowerAngle: -45
+    m_UpperAngle: 45
 --- !u!114 &529598048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1001,6 +1005,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHinge: {fileID: 892953653}
   rightHinge: {fileID: 2001459198}
+  transitionTime: 1
+  timeBeforeClosing: 0.5
 --- !u!114 &529598049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1015,7 +1021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ropeVelocity: 3
   minDistance: 0.6
-  maxDistance: 8.3
+  maxDistance: 8.7
 --- !u!1 &582942616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1529,9 +1535,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0.5
-  m_AngularDamping: 1000
-  m_GravityScale: 1
+  m_LinearDamping: 5
+  m_AngularDamping: 500
+  m_GravityScale: 7
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -2402,6 +2408,10 @@ PrefabInstance:
       objectReference: {fileID: 6200000, guid: b67db128772673944847b21f1cb9b6da, type: 2}
     - target: {fileID: 623768106772334816, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_GravityScale
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 623768106772334816, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
+      propertyPath: m_LinearDamping
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3043471873852788545, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
@@ -2450,7 +2460,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_Motor.m_MaximumMotorForce
-      value: 150
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 6535385466343515466, guid: 443b6f6f31e47244491d3c6ae2d25d21, type: 3}
       propertyPath: m_AutoConfigureConnectedAnchor
