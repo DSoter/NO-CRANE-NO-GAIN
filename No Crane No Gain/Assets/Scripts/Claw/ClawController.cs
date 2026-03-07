@@ -1,25 +1,116 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ClawController : MonoBehaviour
 {
+    [Header("Object Dependencies")]
     [SerializeField] private HingeJoint2D leftHinge, rightHinge;
+    private RopeController rope;
 
-    private JointMotor2D lm, rm;
+    [Header("Timings")]
+    [SerializeField] private float transitionTime = 1;
+    [SerializeField] private float timeBeforeClosing = 0.5f;
+
+    private JointMotor2D openLeftMotor, openRightMotor, closeLeftMotor, closeRightMotor;
+    private bool isClosed = false;
+
+    public enum ClawState {
+        Ready, MovingDown, MovingUp
+    }
+    private ClawState state = ClawState.Ready;
+
+    private void Start()
+    {
+        rope = GetComponent<RopeController>();
+
+        openLeftMotor = leftHinge.motor;
+        openRightMotor = rightHinge.motor;
+
+        closeLeftMotor = openLeftMotor;
+        closeLeftMotor.motorSpeed *= -1;
+
+        closeRightMotor = openRightMotor;
+        closeRightMotor.motorSpeed *= -1;
+
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
 
-            //Debug.Log("CHANGE!!");
-            lm = leftHinge.motor;
-            lm.motorSpeed = -lm.motorSpeed;
-            leftHinge.motor = lm;
+        switch (state) { 
+        
+            case ClawState.Ready:
+                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)) {
+                    if (isClosed)
+                    {
+                        StartCoroutine(OpenClaw());
+                    }
+                    else {
+                        rope.ropeDown();
+                        state = ClawState.MovingDown;
+                    }
+                }
+                break;
 
-            rm = rightHinge.motor;
-            rm.motorSpeed = -rm.motorSpeed;
-            rightHinge.motor = rm;
+            case ClawState.MovingDown:
+                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) 
+                {
+                    StartCoroutine(CloseClaw());
+                }
+                break;
+
+            case ClawState.MovingUp:
+                if (rope.isWaiting()) 
+                {
+                    state = ClawState.Ready;
+                }
+                else if(isClosed && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
+                {
+                    StartCoroutine(OpenClaw());
+                }
+                break;        
         }
+
+        //Debug.Log(isClosed);
+
+
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+
+        //    //Debug.Log("CHANGE!!");
+        //    lm = leftHinge.motor;
+        //    lm.motorSpeed = -lm.motorSpeed;
+        //    leftHinge.motor = lm;
+
+        //    rm = rightHinge.motor;
+        //    rm.motorSpeed = -rm.motorSpeed;
+        //    rightHinge.motor = rm;
+        //}
+    }
+
+    IEnumerator OpenClaw()
+    {
+        leftHinge.motor = openLeftMotor;
+        rightHinge.motor = openRightMotor;
+        yield return new WaitForSeconds(transitionTime);
+
+        isClosed = false;
+    }
+
+    IEnumerator CloseClaw()
+    {
+        rope.stopRope();
+
+        yield return new WaitForSeconds(timeBeforeClosing);
+        leftHinge.motor = closeLeftMotor;
+        rightHinge.motor = closeRightMotor;
+        yield return new WaitForSeconds(transitionTime);
+
+        rope.ropeUp();
+        state = ClawState.MovingUp;
+
+        isClosed = true;
     }
 
 }

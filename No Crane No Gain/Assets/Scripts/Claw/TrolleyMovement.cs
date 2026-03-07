@@ -5,26 +5,34 @@ using static UnityEditor.PlayerSettings;
 
 public class TrolleyMovement : MonoBehaviour
 {
-    [SerializeField] float cageSize = 17f;
-    [SerializeField] float velocity = 4f;
+    [SerializeField] private float cageSize = 17f;
+    [SerializeField] private float velocity = 4f;
+
+    public float Velocity {
+        set
+        {
+            if (value > 0)
+                velocity = value;        
+        }
+        get {
+            return velocity;
+        }
+    }
 
     private Rigidbody2D rb;
     private float xInput;
     private bool ready = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-
-        //Evita que el gancho se quede pillado al iniciar la escena
-        StartCoroutine(StartingShake());
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        if (ready)
+        if (ready || true)
         {
             xInput = Input.GetAxis("Horizontal");
 
@@ -42,10 +50,10 @@ public class TrolleyMovement : MonoBehaviour
     }
 
     //Aplica un pequeño meneo al gancho al comenzar la escena, y otorga el control al jugador
-    IEnumerator StartingShake(){
-        rb.linearVelocityX = 0.5f;
-        yield return new WaitForSeconds(0.2f);
-        rb.linearVelocityX = 0;
-        ready = true;
-    }
+    //IEnumerator StartingShake(){
+    //    rb.linearVelocityX = 0.5f;
+    //    yield return new WaitForSeconds(0.2f);
+    //    rb.linearVelocityX = 0;
+    //    ready = true;
+    //}
 }
