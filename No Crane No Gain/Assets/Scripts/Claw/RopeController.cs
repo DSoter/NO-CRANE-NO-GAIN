@@ -4,6 +4,18 @@ public class RopeController : MonoBehaviour
 {
     [SerializeField] private float ropeVelocity = 1f;
 
+    public float RoapVelocity {
+        get { 
+            return RoapVelocity; 
+        }
+        set {
+            if (value > 0)
+            {
+                RoapVelocity = value;
+            }
+         }
+    }
+
     [Header("RopeLimits")]
     [SerializeField] private float minDistance = 0.6f;
     [SerializeField] private float maxDistance = 10f;
