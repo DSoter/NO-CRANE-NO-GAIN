@@ -21,7 +21,6 @@ public class TrolleyMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private float xInput;
-    private bool ready = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
@@ -32,21 +31,18 @@ public class TrolleyMovement : MonoBehaviour
     // Update is called once per frame
     private void FixedUpdate()
     {
-        if (ready || true)
-        {
-            xInput = Input.GetAxis("Horizontal");
+         xInput = Input.GetAxis("Horizontal");
 
-            if (transform.position.x >= cageSize / 2 && xInput > 0)
-            {
-                xInput = 0;
-            }
-            else if (transform.position.x <= -cageSize / 2 && xInput < 0)
-            {
-                xInput = 0;
-            }
+         if (transform.position.x >= cageSize / 2 && xInput > 0)
+         {
+             xInput = 0;
+         }
+         else if (transform.position.x <= -cageSize / 2 && xInput < 0)
+         {
+             xInput = 0;
+         }
 
-            rb.linearVelocityX = xInput * velocity;
-        }
+         rb.linearVelocityX = xInput * velocity;
     }
 
     //Aplica un pequeño meneo al gancho al comenzar la escena, y otorga el control al jugador
