@@ -14,6 +14,7 @@ public class ClawController : MonoBehaviour
 
     private JointMotor2D lm, rm;
     private bool isClosed = false;
+    private bool isLocked = false;
 
     public float MaxForce
     {
@@ -52,7 +53,7 @@ public class ClawController : MonoBehaviour
         
             case ClawState.Ready:
                 if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)) {
-                    if (isClosed)
+                    if (isClosed && !isLocked)
                     {
                         StartCoroutine(OpenClaw());
                     }
@@ -64,7 +65,7 @@ public class ClawController : MonoBehaviour
                 break;
 
             case ClawState.MovingDown:
-                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) 
+                if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) && !isLocked) 
                 {
                     StartCoroutine(CloseClaw());
                 }
@@ -75,7 +76,7 @@ public class ClawController : MonoBehaviour
                 {
                     state = ClawState.Ready;
                 }
-                else if(isClosed && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
+                else if(isClosed && !isLocked && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
                 {
                     StartCoroutine(OpenClaw());
                 }
@@ -101,6 +102,8 @@ public class ClawController : MonoBehaviour
 
     IEnumerator OpenClaw()
     {
+        isLocked = true;
+
         lm = leftHinge.motor;
         lm.motorSpeed *= -1;
         leftHinge.motor = lm;
@@ -112,10 +115,12 @@ public class ClawController : MonoBehaviour
         yield return new WaitForSeconds(transitionTime);
 
         isClosed = false;
+        isLocked = false;
     }
 
     IEnumerator CloseClaw()
     {
+        isLocked = true;
         rope.stopRope();
 
         yield return new WaitForSeconds(timeBeforeClosing);
@@ -134,6 +139,7 @@ public class ClawController : MonoBehaviour
         state = ClawState.MovingUp;
 
         isClosed = true;
+        isLocked = false;
     }
 
 }
