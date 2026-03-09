@@ -24,7 +24,11 @@ public class CoinTrigger : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        // on click
+        if(Input.GetKeyDown("c") && state != e_TriggerStates.LOCKED)
+        {
+            state = e_TriggerStates.TRIGGERED; 
+        }
     }
 
     void OnMouseOver()

@@ -41,14 +41,16 @@ public class ControllerManager : MonoBehaviour
     private GameObject     crane;
     private GameObject     playButton;
     private GameObject     coinTrigger;
+    private GameObject     controllerStick;
     private PlayButton     playButtonScript;
     private CoinTrigger    coinTriggerScript;
+    private MultiSprite    controllerStickScript;
+    private SpriteRenderer controllerStickSprite;
     private SpriteRenderer coinHighlight;
 
     private States currState;
-    
-    private bool highlightState; // el estado del highlight de la ranura de la moneda (encendido/apagado)
-    private int  currTime;
+    private bool   highlightState; // el estado del highlight de la ranura de la moneda (encendido/apagado)
+    private int    currTime;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -57,21 +59,20 @@ public class ControllerManager : MonoBehaviour
 
         // Inicialización de estados
         currState = States.NOT_PLAYING;
-        currTime  = 0;
         highlightState = false;
+        currTime  = 0;
 
 
         // Obtener los componentes
         playButton        = controller.transform.GetChild(0).gameObject;
-        playButtonScript  = playButton.GetComponent<PlayButton>();
-        coinTrigger       = controller.transform.GetChild(2).gameObject;
-        
-        coinTriggerScript = coinTrigger.GetComponent<CoinTrigger>();
-        if(coinTriggerScript == null)
-        {
-            Debug.Log("Unable to get coinTrigger Reference");
-        }
         coinHighlight     = controller.transform.GetChild(1).GetComponent<SpriteRenderer>();
+        coinTrigger       = controller.transform.GetChild(2).gameObject;
+        controllerStick   = controller.transform.GetChild(3).gameObject;
+        
+        playButtonScript  = playButton.GetComponent<PlayButton>();
+        coinTriggerScript = coinTrigger.GetComponent<CoinTrigger>();
+        controllerStickScript = controllerStick.GetComponent<MultiSprite>();
+        controllerStickSprite = controllerStick.GetComponent<SpriteRenderer>();
 
     }
 
@@ -84,6 +85,11 @@ public class ControllerManager : MonoBehaviour
         checkCoinTrigger();
         checkButtonPressDown();  
     
+        if(currState != States.NOT_PLAYING)
+        {
+            updateStick();
+        }
+
     }
 
     void configureHighlight()
@@ -146,6 +152,7 @@ public class ControllerManager : MonoBehaviour
         }
 
         Debug.Log(currState);
+
     }
 
 
@@ -179,6 +186,24 @@ public class ControllerManager : MonoBehaviour
             }
         }
     }
+
+    void updateStick()
+    {
+        // I
+        if (Input.GetKey("a") || Input.GetButton("Fire1")) 
+        {
+            controllerStickSprite.sprite = controllerStickScript.Sprites[1];
+        }
+        else if (Input.GetKey("d") || Input.GetButton("Fire2"))
+        {
+            controllerStickSprite.sprite = controllerStickScript.Sprites[2];
+        }
+        else 
+        {
+            controllerStickSprite.sprite = controllerStickScript.Sprites[0];
+        }
+    }
+
 }
 
 
