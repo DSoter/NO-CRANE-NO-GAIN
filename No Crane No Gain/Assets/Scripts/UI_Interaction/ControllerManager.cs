@@ -36,7 +36,7 @@ public class ControllerManager : MonoBehaviour
 
     [SerializeField] GameObject controller;
     [SerializeField]        int highlightsFreq; 
-
+    
     // Referencia a objetos del Gamepad (controller)
     private GameObject     crane;
     private GameObject     playButton;

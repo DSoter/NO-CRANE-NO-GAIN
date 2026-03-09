@@ -24,15 +24,22 @@ public class TemporalAbility : MonoBehaviour
 
         g_levelGrid = levelGrid.GetComponent<Grid>();  
 
-        int current = 0;
-        float x_offset = 0;
+        int x_offset = 0;
+        Vector3Int  cellPosition;
         for (int i = 0; i < maxLevel; i++)
         {  
-            if ((i + 1) % 6 == 0) {x_offset += 0.15f;}
+            if ((i % 5 == 0) && i != 0) {x_offset += 1;}
+            cellPosition = new Vector3Int(x_offset, i%5, 0);
 
-            Vector3Int  cellPosition = g_levelGrid.LocalToCell(transform.localPosition + new Vector3(x_offset, ((i+1) % 6) * 0.139f, 0));
-            levelTiles[1] = Instantiate(gridUnit, levelGrid.transform);
-            levelTiles[1].transform.localPosition = g_levelGrid.GetCellCenterLocal(cellPosition);
+            levelTiles[i] = Instantiate(gridUnit, levelGrid.transform);
+            levelTiles[i].transform.localPosition = g_levelGrid.GetCellCenterLocal(cellPosition);
+            
+            // Change color if the level is unlocked 
+            if(i <= currentLevel && i != 0)
+            {
+                SpriteRenderer renderer = levelTiles[i-1].GetComponent<SpriteRenderer>();
+                renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
+            }
 
         }
 
@@ -43,8 +50,5 @@ public class TemporalAbility : MonoBehaviour
     void Update()
     {
 
-        //Debug.Log(g_levelGrid.LocalToCell(transform.localPosition));
-        //Vector3Int  cellPosition = g_levelGrid.LocalToCell(transform.localPosition);
-        //Debug.Log(g_levelGrid.GetCellCenterLocal(cellPosition));    
     }
 }
