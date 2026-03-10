@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Controla todo lo que tiene que ver con el movimiento del gancho
+
 public class ControllerManager : MonoBehaviour
 {
     

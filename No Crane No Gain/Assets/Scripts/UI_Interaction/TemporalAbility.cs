@@ -2,12 +2,40 @@ using UnityEngine;
 
 public class TemporalAbility : MonoBehaviour
 {
+    
+
+    /***
+    *
+    *   Id que identificará el tipo de mejora
+    *   en la función SetUpShop() del script SceneManager
+    *   se actualizara el botón en función al 
+    *   id del botón
+    *
+    */
+    public enum e_AbilityID
+    {
+        CRANE_SIZE,
+        CRANE_SPEED
+
+    }
+
+    [Header("CONFIG")]
+    public e_AbilityID AbilityID;
+    
+    [Space(10)]
+
+    public int startingLevel;
+    public int maxLevel;
+
+    [Space(20)] 
+    [Header("LINKS")]
 
     [SerializeField] GameObject abilityButton;  
     [SerializeField] GameObject levelGrid;
     [SerializeField] GameObject gridUnit;
-    [SerializeField] int startingLevel;
-    [SerializeField] int maxLevel;
+
+
+    private GenericButton abilityButtonScript;
     private Grid g_levelGrid;
     private GameObject[] levelTiles;
     private int currentLevel;
@@ -16,14 +44,39 @@ public class TemporalAbility : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        gameObject.tag = "Temporal_Ability";
+
         levelTiles = new GameObject[maxLevel];
 
         abilityButton = transform.GetChild(0).gameObject;
         levelGrid     = transform.GetChild(1).gameObject;
         currentLevel  = startingLevel;
 
+        abilityButtonScript  = abilityButton.GetComponent<GenericButton>();
         g_levelGrid = levelGrid.GetComponent<Grid>();  
 
+        setupHabilityLevel();
+    }
+
+
+
+    // Update is called once per frame
+    void Update()
+    {
+        checkButtonPressDown();
+    }
+
+
+    /***
+    *
+    * setupHabilityLevel() basicamente crea un Sprite negro 
+    * (cada sprite representa un nivel) por cada nivel que pueda 
+    * tener la habilidad, y pinta de naranja los niveles que ya 
+    * están desbloquedaos
+    *
+    */
+    void setupHabilityLevel()
+    {
         int x_offset = 0;
         Vector3Int  cellPosition;
         for (int i = 0; i < maxLevel; i++)
@@ -40,15 +93,58 @@ public class TemporalAbility : MonoBehaviour
                 SpriteRenderer renderer = levelTiles[i-1].GetComponent<SpriteRenderer>();
                 renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
             }
-
         }
-
-
     }
 
-    // Update is called once per frame
-    void Update()
-    {
 
+    /***
+    *
+    *   updateLevel(int newLevel) es un método llamado por el SceneManager
+    *   para actualizar el nivel de una habilidad por cada loop.
+    *
+    */
+    public void updateLevel(int newLevel)
+    {
+        currentLevel = newLevel;
+        for(int i = 0; i < newLevel; i++)
+        {
+            SpriteRenderer renderer = levelTiles[i].GetComponent<SpriteRenderer>();
+            renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
+        }
+        for(int i = newLevel; i < maxLevel; i++)
+        {
+            SpriteRenderer renderer = levelTiles[i].GetComponent<SpriteRenderer>();
+            renderer.color = new Color(0.0f, 0.0f, 0.0f, 1.0f);
+
+        }
+    }
+
+    /***
+    *
+    * checkButtonPressDown() observa activamente el
+    * cambio de estado del botón de la habilidad.
+    * Si el botón cambia de estado, se le suma un 
+    * nivel a la habilidad y se dibuja en pantalla.
+    *
+    * Idealmente en el futuro se enviará un evento al 
+    * SceneManager para actualizar el estado del jugador.
+    *
+    */
+    void checkButtonPressDown()
+    {
+        if(abilityButtonScript.state != GenericButton.e_ButtonStates.released ) {return;}
+
+        currentLevel++;
+        if(currentLevel <= maxLevel)
+        {
+            SpriteRenderer renderer = levelTiles[currentLevel-1].GetComponent<SpriteRenderer>();
+            renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
+        }
+        
+    }
+
+    int getMaxLevel()
+    {
+        return maxLevel;
     }
 }

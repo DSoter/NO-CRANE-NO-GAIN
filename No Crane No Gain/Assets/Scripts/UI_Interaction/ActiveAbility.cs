@@ -4,6 +4,23 @@ using System.Collections;
 public class ActiveAbility : MonoBehaviour
 {
 
+    /***
+    *
+    *   Id que identificará el tipo de mejora
+    *   en la función SetUpShop() del script SceneManager
+    *   se actualizara el botón en función al 
+    *   id del botón
+    *
+    */
+    public enum e_AbilityID
+    {
+        MAGNET,
+
+    }
+
+    [Header("CONFIG")]
+    public e_AbilityID AbilityID;
+    
     [SerializeField] GameObject abilityButton;
     [SerializeField] GameObject blinkerOff;
     [SerializeField] GameObject blinkerOn;
@@ -12,8 +29,7 @@ public class ActiveAbility : MonoBehaviour
     // Variable que permite mostrar o esconder la habilidad que a la
     // que corresponde en el arbol de habilidades.
     // El GameManager podrá modificar esta bariable cuando se desbloquee
-    // la habilidad.
-    [SerializeField] public bool isUnloked = true; 
+    // la habilidad. 
 
     private GenericButton buttonScript; 
     private bool isActive = false;
@@ -24,7 +40,8 @@ public class ActiveAbility : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gameObject.tag = "Active_Ability";
+
         // Obtener referencia a los objetos
         abilityButton = transform.GetChild(0).gameObject;
         blinkerOff    = transform.GetChild(1).gameObject;

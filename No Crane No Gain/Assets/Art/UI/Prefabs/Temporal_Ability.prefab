@@ -56,7 +56,7 @@ GameObject:
   - component: {fileID: 1728117865491931926}
   m_Layer: 5
   m_Name: Temporal_Ability
-  m_TagString: Untagged
+  m_TagString: Temporal_Hability
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -90,11 +90,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3475a18769b47ae28463b9a7e38e0f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AbilityType: Temporal
+  AbilityID: 0
+  startingLevel: 5
+  maxLevel: 10
   abilityButton: {fileID: 7294657916167182213}
   levelGrid: {fileID: 457870559723482398}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}
-  startingLevel: 5
-  maxLevel: 10
 --- !u!1001 &6521253533780816721
 PrefabInstance:
   m_ObjectHideFlags: 0

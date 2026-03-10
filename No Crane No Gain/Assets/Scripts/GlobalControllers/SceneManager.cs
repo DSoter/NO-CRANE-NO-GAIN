@@ -1,0 +1,397 @@
+using UnityEngine;
+using TMPro;
+using System.Collections.Generic;
+
+public class SceneManager : MonoBehaviour
+{
+
+
+    /***
+    *
+    *   Las Escenas en el inspector DEBEN SEGUIR ESTE ORDEN
+    *   porque su index se mapeará de la misma forma.
+    *
+    *   MAIN_MENU -> Scenes[0]
+    *   PAUSE     -> Scenes[1]
+    *   PITONISE  -> Scenes[2]
+    *   MACHINE1  -> Scenes[3]
+    *   MACHINEn  -> Scenes[n]
+    *
+    */
+    private enum e_Scenes 
+    {
+        MAIN_MENU,
+        MACHINE_ELECTION,
+        PAUSE,
+        PITONISE,
+        MACHINE,
+        
+    } 
+
+    private enum e_MachineNumber
+    {
+        MACHINE1 = 0,
+        MACHINE2 = 1,
+        MACHINE3 = 2,
+    } 
+    
+    [SerializeField] TextMeshProUGUI timer;
+
+    [Space(20)]
+
+    [Header("SCENES")]
+    [SerializeField] GameObject UI;
+    [SerializeField] GameObject EndLoopButton;
+    [SerializeField] GameObject[] Scenes;
+    [SerializeField] GameObject[] Machines;
+
+    [Header("HABILITIES")]
+    [SerializeField] GameObject[] Abilities;
+
+    [Header("STATS")]
+
+    [Header("Multipliers")]
+    // Multiplicadores 
+    [SerializeField] float sizeMultiplier;
+    [SerializeField] float speedMultiplier;
+    [SerializeField] float itemValueMultiplier;
+    [SerializeField] float startingTimeMultiplier;
+    [SerializeField] float debuffMultiplier; // a menor el numero, menor tiempo de debufo
+
+    [Space(10)]
+
+    [Header("Probabilities")]
+    // Probabilidades de que aparezcan distintos objetos
+    [SerializeField] float commonItemChance;
+    [SerializeField] float rareItemChance;
+    [SerializeField] float ultraItemChance;
+    [SerializeField] float LegendItemChance;
+    [SerializeField] float doubleValueChance; // probabilidad de que el valor de un objeto se duplique al obtenerlo 
+
+    [Space(10)]
+
+    [Header("Initial Values")]
+    // Valores iniciales y niveles base
+    [SerializeField] float startingTime;
+    [SerializeField] int initialMoney;
+    [SerializeField] int craneSizeLevel;
+    [SerializeField] int craneSpeedLevel;
+    [SerializeField] int bonusTime;
+
+    [Space(10)]
+
+    [Header("Skills")]
+
+    [SerializeField] bool isLastMinuteUnlocked;
+    [SerializeField] bool isBonusTimeUnlocked;
+    [SerializeField] bool isMagnetUnlocked;
+    [SerializeField] bool isGhostHookUnlocked;
+
+    [Space(10)]
+
+    [Header("State Variables")]
+    // Variables de estado y activas
+    [SerializeField] bool isKeepMoneyUnlocked;
+    [SerializeField] bool bonusTimeEnable;
+    [SerializeField] bool LastMinuteEnabled;
+
+    /////////////////////////////////////////
+
+    private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
+    private Dictionary<ActiveAbility.e_AbilityID, GameObject> activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
+
+    private e_Scenes prevScene;
+    private e_Scenes currentScene;
+    private e_MachineNumber selectedMachine;
+
+    // Variables per run
+    private bool isInLoop;    
+    private float currentTime;
+    private int currentMoney;
+    private GenericButton endLoopScript;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        endLoopScript = EndLoopButton.GetComponent<GenericButton>();
+
+        prevScene    = e_Scenes.MAIN_MENU;
+        currentScene = e_Scenes.MACHINE_ELECTION;
+        currentTime  = startingTime;
+        SetUpShopOnStartup();
+        SetUpStats();
+
+        DisableUI();
+        DisableAllScenes();
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
+        switch(currentScene)
+        {
+            case e_Scenes.MACHINE_ELECTION:
+            {
+                selectedMachine = e_MachineNumber.MACHINE1;
+                if(Input.GetKeyDown(KeyCode.Return))  
+                {
+                    EnableUI(); 
+                    EnableScene(Machines[(int)selectedMachine]);
+                    StartLoop();
+                }
+                break;
+            }
+            case e_Scenes.MACHINE:
+            {
+                //if (prevScene == e_Scenes.MACHINE_ELECTION ) {StartLoop();}
+                //StartLoop();
+                CheckEndLoopButton();
+                break;
+            }
+            case e_Scenes.PITONISE:
+            {
+                Debug.Log("Loop Ended");
+                break;
+            }
+        }
+
+        if(isInLoop)
+        {
+            CheckTime();
+        }
+    }
+
+    /***
+    *
+    *   SetUpShopOnStartup() se llamará solo al principio del juego,
+    *   cuando los assets están cargandose por primera vez.
+    *   
+    *   Esta función se encarga de almacenar todas las habilidades
+    *   y categorizarlas entre Temporales o activas.
+    *   Las habilidades temporales serán inicializadas a 0, que tengan,
+    *   y las activas serán iniciadas en estado "locked", es
+    *   decir que no estarán disponibles para el jugador.
+    *
+    *   Luego estas variables se actualizarán cuando se llame a SetUpShop().
+    *
+    */
+    void SetUpShopOnStartup()
+    {
+
+        // Recorre la lista de botones añadidos 
+        // en el inspector y los separa en habilidades
+        // temporales o en habilidades activa
+
+        foreach(GameObject Ability in Abilities)
+        {
+           if( Ability.tag == "Temporal_Ability")
+           {
+                TemporalAbility script = Ability.GetComponent<TemporalAbility>();
+                script.updateLevel(0);
+                // Añade el script al diccionario de habilidades
+                tempAbilities.Add(script.AbilityID, script);
+           }
+            else if(Ability.tag == "Active_Ability")
+            {
+                ActiveAbility script = Ability.GetComponent<ActiveAbility>();
+                Ability.SetActive(false);
+                activeAbilities.Add(script.AbilityID,Ability);
+            }
+        }
+    }
+
+
+    void DisableAllScenes()
+    {
+        foreach(GameObject scene in Scenes)
+        {
+            scene.SetActive(false);
+        }
+        foreach(GameObject machine in Machines)
+        {
+            machine.SetActive(false);
+        }
+    }
+
+    void EnableScene(GameObject scene)
+    {
+        scene.SetActive(true);
+    }
+
+
+    void DisableUI()
+    {
+        UI.SetActive(false);
+    }
+
+    void EnableUI()
+    {
+        UI.SetActive(true);
+    }
+
+    /***
+    *
+    *   SetUpStats() se encargará de mostrar o esconder las 
+    *   habilidades disponibles en función a las mejoras
+    *   que se han desbloqueado hasta el momento
+    *
+    */
+    void SetUpStats()
+    {
+        configureTemporalAbilities();
+        configureActiveAbilities();
+
+    }
+
+
+    /***
+    *
+    *   configureTemporalAbilities() se encarga de cargar y actualizar los niveles de las
+    *   habilidades del jugador
+    *
+    */ 
+    void configureTemporalAbilities()
+    {
+        foreach(KeyValuePair<TemporalAbility.e_AbilityID, TemporalAbility> temporal in tempAbilities)
+        {
+            switch(temporal.Key)
+            {
+                case TemporalAbility.e_AbilityID.CRANE_SIZE:
+                {
+                    // Saturación de niveles
+                    if(craneSizeLevel > temporal.Value.maxLevel){ craneSizeLevel = temporal.Value.maxLevel; }
+                    if(craneSizeLevel < 0) { craneSpeedLevel = 0; }
+
+                    temporal.Value.updateLevel(craneSizeLevel);
+                    break;
+                }
+                case TemporalAbility.e_AbilityID.CRANE_SPEED:
+                {
+                    // Saturación de niveles
+                    if(craneSpeedLevel > temporal.Value.maxLevel){ craneSpeedLevel = temporal.Value.maxLevel; }
+                    if(craneSpeedLevel < 0) { craneSpeedLevel = 0; }
+
+                    temporal.Value.updateLevel(craneSpeedLevel);
+                    break;
+                }
+                default:
+                {
+                    Debug.Log("Couldn't recognize Temporal ability: " + temporal.Key);
+                    break;
+                }
+            }
+        }
+    }
+
+
+    /***
+    *
+    *   configureActiveAbilities() se encarga de cargar y mostrar las abilidades que el 
+    *   jugador ha desbloqueado de forma permanente  
+    *
+    */ 
+
+    void configureActiveAbilities()
+    {
+        foreach(KeyValuePair<ActiveAbility.e_AbilityID, GameObject> active in activeAbilities)
+        {
+            switch(active.Key)
+            {
+                case ActiveAbility.e_AbilityID.MAGNET:
+                {
+                    if(isMagnetUnlocked) {active.Value.SetActive(true);}
+                    break;
+                }
+                default:
+                {
+                    Debug.Log("Couldn't recognize Active ability: " + active.Key);
+                    break;
+                }
+            }
+        }
+        
+    }
+
+
+    /***
+    *
+    *   SetUpList() se encarga de leer la lista de objetos disponibles para
+    *   la máquina actual y mostrarlos por pantalla 
+    *
+    */
+
+    void SetUpList() 
+    {
+
+    }
+
+
+    void CheckEndLoopButton()
+    {
+        if( endLoopScript.state != GenericButton.e_ButtonStates.released) {return;}
+        EndLoop();
+    }
+
+    /***
+    *
+    *   StartLoop() será llamada cuando el estado de la escena cambie de 
+    *   MACHINE_ELECTION a MACHINE, y basicamente iniciará todo el entorno del bucle
+    *   (el tiempo basicamente)
+    *   
+    */ 
+    void StartLoop()
+    {
+        Debug.Log("Loop Started");
+        changeScene(e_Scenes.MACHINE);
+        isInLoop = true;
+        currentTime = startingTime * startingTimeMultiplier;
+    }
+
+    void EndLoop()
+    {
+        changeScene(e_Scenes.PITONISE);
+        isInLoop = false;
+        currentTime = 0;
+
+    }
+
+    /**
+    *   Mantener el contexto de la escena previa es importante 
+    *   para cambiar a la escena correcta en función a la 
+    *   escena de la que provienes
+    *   
+    *
+    *
+    */
+    void changeScene(e_Scenes newScene)
+    {
+        prevScene = currentScene;
+        currentScene = newScene;
+    }
+
+    /***
+    *
+    *   CheckTime() actualizará el tiempo restante, y se encargará
+    *   de actualizar las variables relacionadas con el tiempo 
+    *   (lastMinute, BonusTime, etc.)
+    *   Además, si el tiempo se ha acabado, cambiará automaticamente 
+    *   de escena
+    *
+    */
+    void CheckTime()
+    {
+        if(currentTime <= 0)
+        {
+            EndLoop();
+            return;
+        }
+
+        currentTime -= 1.0f * Time.deltaTime;
+
+        timer.text = currentTime.ToString();
+    }
+
+
+}
