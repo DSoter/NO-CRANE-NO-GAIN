@@ -4,9 +4,9 @@ public class ShopButton : MonoBehaviour
 {
 
     [SerializeField] GameObject shop;
-    [SerializeField] Vector3 closedShopPos = new Vector3(-14.13129f, -4.65823f, 0); 
-    [SerializeField] Vector3 hoverShopPos  = new Vector3(-14.13129f, -4.65823f, 0); 
-    [SerializeField] Vector3 openShopPos   = new Vector3(-8.651293f, -4.65823f, 0);
+    [SerializeField] Vector3 closedShopPos; 
+    [SerializeField] Vector3 hoverShopPos; 
+    [SerializeField] Vector3 openShopPos;
 
     Vector3 targetPosition;
 

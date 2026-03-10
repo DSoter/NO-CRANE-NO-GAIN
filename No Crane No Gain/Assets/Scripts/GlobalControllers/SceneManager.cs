@@ -35,13 +35,16 @@ public class SceneManager : MonoBehaviour
         MACHINE3 = 2,
     } 
     
-    [SerializeField] TextMeshProUGUI timer;
+    [Header("REFERENCES")]
 
+    [SerializeField] TextMeshProUGUI timer;
+    [SerializeField] GameObject UI;
+    [SerializeField] GameObject EndLoopButton;
+    
     [Space(20)]
 
     [Header("SCENES")]
-    [SerializeField] GameObject UI;
-    [SerializeField] GameObject EndLoopButton;
+
     [SerializeField] GameObject[] Scenes;
     [SerializeField] GameObject[] Machines;
 
