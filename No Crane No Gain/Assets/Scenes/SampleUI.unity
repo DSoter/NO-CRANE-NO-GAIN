@@ -392,8 +392,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -5153790622534505072, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_SortingOrder: 7
+  m_Sprite: {fileID: -5153790622534505072, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -401,7 +401,7 @@ SpriteRenderer:
   m_Size: {x: 3.0232558, y: 5.9534883}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &323864607
@@ -1754,8 +1754,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: -6312788248060665504, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_SortingOrder: 8
+  m_Sprite: {fileID: 163084405931562055, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1763,7 +1763,7 @@ SpriteRenderer:
   m_Size: {x: 2.5581396, y: 5.023256}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &1197111513
@@ -1953,12 +1953,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1800343284}
+  - {fileID: 1731621199}
   - {fileID: 1318723806}
   - {fileID: 457593766}
   - {fileID: 301388387}
   - {fileID: 823152558}
-  - {fileID: 1731621199}
-  - {fileID: 1800343284}
   m_Father: {fileID: 272061661}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1318723805
@@ -2222,9 +2222,9 @@ MonoBehaviour:
   Machines:
   - {fileID: 1090603656}
   Abilities:
+  - {fileID: 1441266954274145533}
   - {fileID: 8068089070668121096}
   - {fileID: 3648885285947273767}
-  - {fileID: 1441266954274145533}
   sizeMultiplier: 1
   speedMultiplier: 1
   itemValueMultiplier: 1
@@ -2913,7 +2913,7 @@ GameObject:
   - component: {fileID: 8044094170156606855}
   m_Layer: 5
   m_Name: Active_Ability
-  m_TagString: Untagged
+  m_TagString: Active_Ability
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2948,7 +2948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityID: 1
-  startingLevel: 7
+  startingLevel: 0
   maxLevel: 20
   abilityButton: {fileID: 7294657915392990167}
   levelGrid: {fileID: 457870560617177420}
@@ -4037,7 +4037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityID: 0
-  startingLevel: 5
+  startingLevel: 0
   maxLevel: 10
   abilityButton: {fileID: 4066531864487554552}
   levelGrid: {fileID: 6561255716002846563}
