@@ -36,9 +36,13 @@ public class ClawController : MonoBehaviour
 
 
     public enum ClawState {
-        Ready, MovingDown, MovingUp
+        READY,
+        MOVING_DOWN,
+        MOVING_UP
     }
-    private ClawState state = ClawState.Ready;
+    private ClawState state = ClawState.READY;
+
+
 
     private void Start()
     {
@@ -51,7 +55,7 @@ public class ClawController : MonoBehaviour
 
         switch (state) { 
         
-            case ClawState.Ready:
+            case ClawState.READY:
                 if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)) {
                     if (isClosed && !isLocked)
                     {
@@ -59,22 +63,22 @@ public class ClawController : MonoBehaviour
                     }
                     else {
                         rope.ropeDown();
-                        state = ClawState.MovingDown;
+                        state = ClawState.MOVING_DOWN;
                     }
                 }
                 break;
 
-            case ClawState.MovingDown:
+            case ClawState.MOVING_DOWN:
                 if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) && !isLocked) 
                 {
                     StartCoroutine(CloseClaw());
                 }
                 break;
 
-            case ClawState.MovingUp:
+            case ClawState.MOVING_UP:
                 if (rope.isWaiting()) 
                 {
-                    state = ClawState.Ready;
+                    state = ClawState.READY;
                 }
                 else if(isClosed && !isLocked && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
                 {
@@ -83,21 +87,6 @@ public class ClawController : MonoBehaviour
                 break;        
         }
 
-        //Debug.Log(isClosed);
-
-
-        //if (Input.GetKeyDown(KeyCode.Space))
-        //{
-
-        //    //Debug.Log("CHANGE!!");
-        //    lm = leftHinge.motor;
-        //    lm.motorSpeed = -lm.motorSpeed;
-        //    leftHinge.motor = lm;
-
-        //    rm = rightHinge.motor;
-        //    rm.motorSpeed = -rm.motorSpeed;
-        //    rightHinge.motor = rm;
-        //}
     }
 
     IEnumerator OpenClaw()
@@ -136,7 +125,7 @@ public class ClawController : MonoBehaviour
         yield return new WaitForSeconds(transitionTime);
 
         rope.ropeUp();
-        state = ClawState.MovingUp;
+        state = ClawState.MOVING_UP;
 
         isClosed = true;
         isLocked = false;
