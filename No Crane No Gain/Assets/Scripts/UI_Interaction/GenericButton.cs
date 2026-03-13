@@ -22,9 +22,10 @@ public class GenericButton : MonoBehaviour
     private SpriteRenderer currentSprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         currentSprite = GetComponent<SpriteRenderer>();  
+        GetComponent<Collider2D>().enabled = true;
         state = e_ButtonStates.start; 
     }
 

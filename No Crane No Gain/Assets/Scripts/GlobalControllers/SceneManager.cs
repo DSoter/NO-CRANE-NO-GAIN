@@ -192,7 +192,6 @@ public class SceneManager : MonoBehaviour
            if( Ability.tag == "Temporal_Ability")
            {
                 TemporalAbility script = Ability.GetComponent<TemporalAbility>();
-
                 script.updateLevel(0);
                 // Añade el script al diccionario de habilidades
                 tempAbilities.Add(script.AbilityID, script);
@@ -202,7 +201,6 @@ public class SceneManager : MonoBehaviour
                 ActiveAbility script = Ability.GetComponent<ActiveAbility>();
                 Ability.SetActive(false);
                 activeAbilities.Add(script.AbilityID,Ability);
-                Debug.Log("scriptID" + script.AbilityID);
             }
         }
     }
