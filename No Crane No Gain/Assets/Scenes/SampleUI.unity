@@ -4176,7 +4176,8 @@ MonoBehaviour:
   closedShopPos: {x: -14.13129, y: -4.65823, z: 0}
   hoverShopPos: {x: -13.10129, y: -4.65823, z: 0}
   openShopPos: {x: -8.651293, y: -4.65823, z: 0}
-  offset: 0.5
+  offset: 0.1
+  openSpeed: 0.2
   travelling: 0
 --- !u!4 &6017658519104873395
 Transform:

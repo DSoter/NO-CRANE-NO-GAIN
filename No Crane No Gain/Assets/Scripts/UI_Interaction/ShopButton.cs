@@ -46,7 +46,7 @@ public class ShopButton : MonoBehaviour
     {
        
         currentPos = aproximatePos(shop.transform.position, targetPosition);
-        shop.transform.position += currentPos;
+        shop.transform.position += currentPos * Time.deltaTime;
 
         if(shopOpen && triggerDisabled && !travelling){enableTriggers();}
         else if(!shopOpen && !triggerDisabled) {disableTriggers();}
@@ -63,7 +63,7 @@ public class ShopButton : MonoBehaviour
             {
                 shopOpen = true;
                 targetPosition = openShopPos;
-                transform.localPosition = new Vector3(colliderOpenPos,-4.770651f,0f);
+                transform.localPosition = new Vector3(colliderOpenPos,-4.770651f,0f) ;
             }
             else
             {
@@ -107,9 +107,9 @@ public class ShopButton : MonoBehaviour
     {
         Vector3 newPos = new Vector3(0,0,0);
 
-        newPos.x = (destPos.x - currentPos.x) * openSpeed * Time.deltaTime; 
-        newPos.y = (destPos.y - currentPos.y) * openSpeed * Time.deltaTime;
-        
+        newPos.x = (destPos.x - currentPos.x) * openSpeed; 
+        newPos.y = (destPos.y - currentPos.y) * openSpeed;
+        Debug.Log(newPos.x);
         if(newPos.x <= offset) {travelling = false;}
         else{ travelling = true;}  
 
