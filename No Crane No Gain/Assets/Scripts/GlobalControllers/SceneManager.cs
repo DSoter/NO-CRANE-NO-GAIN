@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class SceneManager : MonoBehaviour
 {
@@ -40,6 +41,8 @@ public class SceneManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI timer;
     [SerializeField] GameObject UI;
     [SerializeField] GameObject EndLoopButton;
+    [SerializeField] TrolleyMovement Trolley;
+    [SerializeField] GameObject ClawBase;
     
     [Space(20)]
 
@@ -288,6 +291,8 @@ public class SceneManager : MonoBehaviour
         }
     }
 
+    
+
 
     /***
     *
@@ -396,5 +401,49 @@ public class SceneManager : MonoBehaviour
         timer.text = currentTime.ToString();
     }
 
+    public void UpgradeAbility(TemporalAbility.e_AbilityID id)
+    {
+        
+        switch (id)
+        {
+            case TemporalAbility.e_AbilityID.CRANE_SPEED:
+                {
+                    if(craneSpeedLevel < tempAbilities[id].maxLevel)
+                    {
+                        craneSpeedLevel++;
+
+                        tempAbilities[id].updateLevel(craneSpeedLevel);
+
+                        float speed = Trolley.Velocity * speedMultiplier;
+                        Trolley.Velocity = speed;
+
+                        
+                    }
+                    break;
+                }
+            case TemporalAbility.e_AbilityID.CRANE_SIZE:
+                {
+                    if (craneSizeLevel < tempAbilities[id].maxLevel)
+                    {
+                        craneSizeLevel++;
+
+                        tempAbilities[id].updateLevel(craneSizeLevel);
+
+                        ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x * sizeMultiplier, ClawBase.transform.localScale.y * sizeMultiplier, 1f);
+
+
+                    }
+                    break;
+
+                }
+            default:
+                {
+                    Debug.Log("Habilidad Comprada no reconocida");
+                    break; 
+                }
+        }
+
+        
+    }
 
 }
