@@ -20,7 +20,8 @@ public class ActiveAbility : MonoBehaviour
 
     [Header("CONFIG")]
     public e_AbilityID AbilityID;
-    
+    public int price;
+
     [SerializeField] GameObject abilityButton;
     [SerializeField] GameObject blinkerOff;
     [SerializeField] GameObject blinkerOn;

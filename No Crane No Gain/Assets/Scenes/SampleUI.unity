@@ -4635,6 +4635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AbilityID: 0
+  price: 100
   abilityButton: {fileID: 4514179573155500256}
   blinkerOff: {fileID: 7970430769135734541}
   blinkerOn: {fileID: 4289320674419924412}

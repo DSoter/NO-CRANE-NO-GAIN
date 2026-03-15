@@ -5,7 +5,6 @@ using UnityEngine.Events;
 public class TemporalAbility : MonoBehaviour
 {
     
-
     /***
     *
     *   Id que identificará el tipo de mejora
