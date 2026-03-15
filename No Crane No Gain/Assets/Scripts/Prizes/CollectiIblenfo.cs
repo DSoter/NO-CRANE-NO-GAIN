@@ -21,15 +21,17 @@ public class CollectibleInfo : PrizeInfo
     IEnumerator CollectCollectable() {
 
         isCollected = true;
-        yield return new WaitForSeconds(1);
-        EconomyManager.Instance.addCoins(coins);
-        
+
         //Si es la primera vez que se consigue el coleccionable
         if (!EconomyManager.Instance.checkCollectable(id))
         {
+            EconomyManager.Instance.collectableEarned(id);
             EconomyManager.Instance.addPoints(habilityPoints);
-
         }
+
+        yield return new WaitForSeconds(1);
+        EconomyManager.Instance.addCoins(coins);
+               
         Destroy(gameObject);
 
     }

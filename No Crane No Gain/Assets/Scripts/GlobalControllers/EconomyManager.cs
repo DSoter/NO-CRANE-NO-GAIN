@@ -25,6 +25,11 @@ public class EconomyManager : Singleton<EconomyManager>
         return collection[id];
     }
 
+    public void collectableEarned(int id)
+    {
+        collection[id] = true;
+    }
+
     //COINS FUNCTIONS
     public void resetCoins() 
     {
@@ -34,6 +39,7 @@ public class EconomyManager : Singleton<EconomyManager>
     public void addCoins(int amount) 
     { 
         coins += amount;
+        Debug.Log("Coins: " + coins);
     }
 
     public void removeCoins(int amount)
@@ -51,7 +57,7 @@ public class EconomyManager : Singleton<EconomyManager>
     public void addPoints(int amount) 
     {
         habilityPoints += amount;
-        Debug.Log(habilityPoints);
+        Debug.Log("Points: " + habilityPoints);
     }
 
     public void removePoints(int amount) 
