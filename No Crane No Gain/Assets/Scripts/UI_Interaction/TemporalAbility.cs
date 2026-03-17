@@ -27,7 +27,6 @@ public class TemporalAbility : MonoBehaviour
 
     public int startingLevel;
     public int maxLevel;
-    public UnityEvent<e_AbilityID> onPressedButton;
 
     [Space(20)] 
     [Header("LINKS")]
@@ -35,6 +34,11 @@ public class TemporalAbility : MonoBehaviour
     [SerializeField] GameObject abilityButton;  
     [SerializeField] GameObject levelGrid;
     [SerializeField] GameObject gridUnit;
+    
+    [Space(10)] 
+
+    public UnityEvent<e_AbilityID> onPressedButton;
+
     
 
     private GenericButton abilityButtonScript;
@@ -59,15 +63,6 @@ public class TemporalAbility : MonoBehaviour
 
         setupHabilityLevel();
     }
-
-
-
-    // Update is called once per frame
-    void Update()
-    {
-        checkButtonPressDown();
-    }
-
 
     /***
     *
@@ -148,8 +143,32 @@ public class TemporalAbility : MonoBehaviour
 
     }
 
+
+    /***
+    *
+    *   OnButtonPressDown() es una derivada de
+    *   checkButtonPressDown(), pero en lugar de
+    *   espera activa, solo es activado con un evento
+    *   invocado desde su botón, por lo que nos libramos
+    *   de condiciones de carrera y mejoramos la latencia.
+    *
+    */
+    public void OnButtonPressDown()
+    {
+        currentLevel++;
+        if(currentLevel <= maxLevel)
+        {
+            SpriteRenderer renderer = levelTiles[currentLevel-1].GetComponent<SpriteRenderer>();
+            renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
+
+            onPressedButton?.Invoke(AbilityID);
+
+        }
+    }
+
     int getMaxLevel()
     {
         return maxLevel;
     }
+
 }

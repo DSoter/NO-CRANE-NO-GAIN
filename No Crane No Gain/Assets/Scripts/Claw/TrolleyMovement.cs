@@ -45,7 +45,7 @@ public class TrolleyMovement : MonoBehaviour
          rb.linearVelocityX = xInput * velocity;
     }
 
-    //Aplica un pequeño meneo al gancho al comenzar la escena, y otorga el control al jugador
+    //Aplica un pequeï¿½o meneo al gancho al comenzar la escena, y otorga el control al jugador
     //IEnumerator StartingShake(){
     //    rb.linearVelocityX = 0.5f;
     //    yield return new WaitForSeconds(0.2f);

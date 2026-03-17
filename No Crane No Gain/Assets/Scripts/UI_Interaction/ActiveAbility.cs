@@ -58,12 +58,17 @@ public class ActiveAbility : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (buttonScript.state == GenericButton.e_ButtonStates.released && isActive != true)
+
+    }
+
+
+    public void OnButtonPressed()
+    {
+        if (!isActive)
         {
             StartCoroutine(ActivateAbility());
         }
     }
-
 
     /***
     *

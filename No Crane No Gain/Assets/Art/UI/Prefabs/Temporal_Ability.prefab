@@ -90,13 +90,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3475a18769b47ae28463b9a7e38e0f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AbilityType: Temporal
   AbilityID: 0
   startingLevel: 5
   maxLevel: 10
   abilityButton: {fileID: 7294657916167182213}
   levelGrid: {fileID: 457870559723482398}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}
+  onPressedButton:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &6521253533780816721
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -125,6 +127,34 @@ PrefabInstance:
       propertyPath: 'sprites.Array.data[1]'
       value: 
       objectReference: {fileID: 2767696387761513976, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1728117865491931926}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnButtonPressDown
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TemporalAbility, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4592529435246650580, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: m_Name
       value: Temporal_Button

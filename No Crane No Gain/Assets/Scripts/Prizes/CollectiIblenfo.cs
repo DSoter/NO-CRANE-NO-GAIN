@@ -25,7 +25,7 @@ public class CollectibleInfo : PrizeInfo
         //Si es la primera vez que se consigue el coleccionable
         if (!EconomyManager.Instance.checkCollectable(id))
         {
-            EconomyManager.Instance.collectableEarned(id);
+            //EconomyManager.Instance.collectableEarned(id);
             EconomyManager.Instance.addPoints(habilityPoints);
         }
 

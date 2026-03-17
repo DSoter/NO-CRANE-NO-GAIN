@@ -1,9 +1,9 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GenericButton : MonoBehaviour
 {
 
-    //[System.Serializable]
     public enum e_ButtonStates {
 
         start,
@@ -12,6 +12,10 @@ public class GenericButton : MonoBehaviour
         pressed,
 
     } 
+
+    [Header("EVENTS")]
+    [Header("OnRelease")]
+    [SerializeField] UnityEvent onReleaseEnter; 
 
     [SerializeField] Sprite defaultSprite;
     [SerializeField] Sprite[] sprites; // Differents types of sprites for diferent states
@@ -52,6 +56,7 @@ public class GenericButton : MonoBehaviour
             if(state == e_ButtonStates.pressed)
             {
                 state = e_ButtonStates.released;
+                onReleaseEnter?.Invoke();
             }
             // otherwise the cursor is just hovering the button 
             else

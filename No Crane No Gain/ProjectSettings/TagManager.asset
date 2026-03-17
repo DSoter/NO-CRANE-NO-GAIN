@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Temporal_Ability
   - Active_Ability
+  - Temporal_Hability
   layers:
   - Default
   - TransparentFX
@@ -42,6 +43,9 @@ TagManager:
   m_SortingLayers:
   - name: BackGround
     uniqueID: 679643513
+    locked: 0
+  - name: Crane
+    uniqueID: 1070925005
     locked: 0
   - name: Machine
     uniqueID: 622608751

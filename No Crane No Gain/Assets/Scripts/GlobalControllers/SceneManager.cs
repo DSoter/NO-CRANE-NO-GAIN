@@ -1,7 +1,6 @@
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 public class SceneManager : MonoBehaviour
 {
@@ -114,6 +113,7 @@ public class SceneManager : MonoBehaviour
     private bool isInLoop;    
     private float currentTime;
     private int currentMoney;
+    private int habilityPoints;
     private GenericButton endLoopScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -153,7 +153,7 @@ public class SceneManager : MonoBehaviour
             {
                 //if (prevScene == e_Scenes.MACHINE_ELECTION ) {StartLoop();}
                 //StartLoop();
-                CheckEndLoopButton();
+                //CheckEndLoopButton();
                 break;
             }
             case e_Scenes.PITONISE:
@@ -357,7 +357,7 @@ public class SceneManager : MonoBehaviour
         currentTime = startingTime * startingTimeMultiplier;
     }
 
-    void EndLoop()
+    public void EndLoop()
     {
         changeScene(e_Scenes.PITONISE);
         isInLoop = false;
@@ -441,9 +441,18 @@ public class SceneManager : MonoBehaviour
                     Debug.Log("Habilidad Comprada no reconocida");
                     break; 
                 }
-        }
-
-        
+        }    
     }
 
+    public void checkCollectable(bool wasUnlocked, int value)
+    {
+        if (!wasUnlocked)
+        {
+            habilityPoints += value;
+        }
+        else{
+            currentMoney += value;
+        }
+        Debug.Log("Money: " + currentMoney + " HP: " + habilityPoints);
+    }
 }
