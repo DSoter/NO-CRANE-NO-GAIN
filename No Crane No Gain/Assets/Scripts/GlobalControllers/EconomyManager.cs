@@ -88,6 +88,7 @@ public class EconomyManager : Singleton<EconomyManager>
         else
         {
             onCollectibleEarned?.Invoke(true, script.value);
+
         }
         
         //Destroy(obj);

@@ -153,7 +153,7 @@ public class ControllerManager : MonoBehaviour
             }
         }
 
-        Debug.Log(currState);
+        //Debug.Log(currState);
 
     }
 

@@ -109,7 +109,7 @@ public class ShopButton : MonoBehaviour
 
         newPos.x = (destPos.x - currentPos.x) * openSpeed; 
         newPos.y = (destPos.y - currentPos.y) * openSpeed;
-        Debug.Log(newPos.x);
+        //Debug.Log(newPos.x);
         if(newPos.x <= offset) {travelling = false;}
         else{ travelling = true;}  
 
