@@ -792,6 +792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38d8017d7693a5c4191e3c81f9183573, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ropeRenderer: {fileID: 2144751312675713917}
   cageSize: 9.5
   velocity: 5
 --- !u!4 &1138645628951334131

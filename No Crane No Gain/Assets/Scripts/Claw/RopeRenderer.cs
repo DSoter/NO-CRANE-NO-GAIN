@@ -15,7 +15,12 @@ public class RopeRenderer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        lineRenderer.SetPosition(0, trolleyTransform.position);
+        //lineRenderer.SetPosition(0, trolleyTransform.position);
         lineRenderer.SetPosition(1, anchorTransform.position);
+    }
+
+    public void setTrolleyPosition(Vector3 pos)
+    {
+        lineRenderer.SetPosition(0, pos);
     }
 }
