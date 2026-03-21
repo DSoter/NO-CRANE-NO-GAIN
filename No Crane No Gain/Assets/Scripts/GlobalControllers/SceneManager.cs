@@ -398,7 +398,7 @@ public class SceneManager : MonoBehaviour
 
         currentTime -= 1.0f * Time.deltaTime;
 
-        timer.text = currentTime.ToString();
+        timer.text = ((int) currentTime).ToString();
     }
 
     public void UpgradeAbility(TemporalAbility.e_AbilityID id)
