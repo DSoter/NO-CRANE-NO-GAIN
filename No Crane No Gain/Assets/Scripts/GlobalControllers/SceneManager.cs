@@ -462,6 +462,5 @@ public class SceneManager : MonoBehaviour
         }
         currentMoney += moneyValue;
 
-        Debug.Log("Money: " + currentMoney + " HP: " + habilityPoints);
     }
 }

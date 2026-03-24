@@ -11,8 +11,6 @@ public class Basket : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         collision.gameObject.GetComponent<CircleCollider2D>().enabled = false;
-
-        Debug.Log("INVOKING ON TRIGGER");
         onItemTrigger?.Invoke(collision.gameObject);
     }
 
