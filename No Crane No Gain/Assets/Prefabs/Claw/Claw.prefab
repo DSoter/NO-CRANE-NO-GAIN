@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1143531023029017958}
   - component: {fileID: 2084192092801581107}
   - component: {fileID: 982603148011300644}
-  - component: {fileID: 1170252397888980023}
+  - component: {fileID: 6704681224085547748}
   m_Layer: 7
   m_Name: BasePrize
   m_TagString: Untagged
@@ -190,7 +190,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &1170252397888980023
+--- !u!114 &6704681224085547748
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -199,10 +199,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 838352857402470402}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86924406e82bc6e4fa10cbceab22324d, type: 3}
+  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  coins: 1
+  ID: 0
+  value: 1
+  habilityPointsValue: 2
 --- !u!1 &899574474676503878
 GameObject:
   m_ObjectHideFlags: 0
@@ -2475,6 +2477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38d8017d7693a5c4191e3c81f9183573, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ropeRenderer: {fileID: 0}
   cageSize: 17
   velocity: 5
 --- !u!1 &9081983457796892807

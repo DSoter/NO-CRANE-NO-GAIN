@@ -14,7 +14,7 @@ public class EconomyManager : Singleton<EconomyManager>
 
     [Header("LINKS")]
 
-    [SerializeField] UnityEvent<bool,int> onCollectibleEarned;
+    [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
 
 
     [SerializeField] private int totalCollectibles = 1;
@@ -78,22 +78,17 @@ public class EconomyManager : Singleton<EconomyManager>
         Debug.Log("Collectible earned");
         // para acceder a sus atributos
         Collectible script = obj.GetComponent<Collectible>();
+        bool found = collection[script.ID];
 
         // Comprueba si el objeto ha sido desbloqueado
-        if (collection[script.ID] == false)
+        if (!found)
         {
-            onCollectibleEarned?.Invoke(false, script.habilityPointsValue);
             collection[script.ID] = true;
         }
-        else
-        {
-            onCollectibleEarned?.Invoke(true, script.value);
-
-        }
+        onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
         
-        //Destroy(obj);
+        Destroy(obj);
 
-        
     }
 
 

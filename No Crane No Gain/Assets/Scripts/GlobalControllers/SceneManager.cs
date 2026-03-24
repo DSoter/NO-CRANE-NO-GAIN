@@ -416,7 +416,7 @@ public class SceneManager : MonoBehaviour
 
                         float speed = Trolley.Velocity * speedMultiplier;
                         Trolley.Velocity = speed;
-
+    
                         
                     }
                     break;
@@ -444,15 +444,14 @@ public class SceneManager : MonoBehaviour
         }    
     }
 
-    public void checkCollectable(bool wasUnlocked, int value)
+    public void checkCollectable(bool wasUnlocked, int moneyValue, int hpValue)
     {
         if (!wasUnlocked)
         {
-            habilityPoints += value;
+            habilityPoints += hpValue;
         }
-        else{
-            currentMoney += value;
-        }
+        currentMoney += moneyValue;
+
         Debug.Log("Money: " + currentMoney + " HP: " + habilityPoints);
     }
 }
