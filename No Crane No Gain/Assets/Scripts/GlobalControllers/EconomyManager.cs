@@ -25,6 +25,7 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] private Vector3      spawnPoint;
     [SerializeField] private GameObject   spawnParent;
     [SerializeField] private int          maxItemCount;
+    [SerializeField] private int          itemCountThreshold;
     [SerializeField] private float        spawnFrequenzy;
 
 
@@ -43,7 +44,6 @@ public class EconomyManager : Singleton<EconomyManager>
         itemCount = 0;
     }
 
-
     public void spawnItems()
     {
         StartCoroutine(_spawnItems());
@@ -55,7 +55,7 @@ public class EconomyManager : Singleton<EconomyManager>
         while (itemCount <= maxItemCount)
         {
             itemCount++;
-            Instantiate(collectibles[Random.Range(0, collectibles.Length)], spawnParent.transform);
+            Instantiate(collectibles[Random.Range(0, collectibles.Length)], spawnPoint + new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity,spawnParent.transform);
 
             yield return new WaitForSeconds(spawnFrequenzy);
         }    
@@ -114,6 +114,7 @@ public class EconomyManager : Singleton<EconomyManager>
 
     public void collectableEarned(GameObject obj)
     {
+        
         Debug.Log("Collectible earned");
         // para acceder a sus atributos
         Collectible script = obj.GetComponent<Collectible>();
@@ -127,6 +128,7 @@ public class EconomyManager : Singleton<EconomyManager>
         onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
         
         itemCount--;
+        if(itemCount <= itemCountThreshold) {spawnItems();}
         Destroy(obj);
 
     }
