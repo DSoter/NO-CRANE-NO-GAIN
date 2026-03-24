@@ -1,6 +1,8 @@
 using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
+using UnityEngine.Events;
+
 
 public class SceneManager : MonoBehaviour
 {
@@ -100,6 +102,12 @@ public class SceneManager : MonoBehaviour
     [SerializeField] bool bonusTimeEnable;
     [SerializeField] bool LastMinuteEnabled;
 
+    [Space(30)]
+    [Header("EVENTS")]
+    
+    [SerializeField] UnityEvent onStartLoop; 
+
+
     /////////////////////////////////////////
 
     private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
@@ -146,6 +154,7 @@ public class SceneManager : MonoBehaviour
                     EnableUI(); 
                     EnableScene(Machines[(int)selectedMachine]);
                     StartLoop();
+                    onStartLoop?.Invoke();
                 }
                 break;
             }
@@ -359,6 +368,7 @@ public class SceneManager : MonoBehaviour
 
     public void EndLoop()
     {
+        DisableUI();
         changeScene(e_Scenes.PITONISE);
         isInLoop = false;
         currentTime = 0;
@@ -403,7 +413,7 @@ public class SceneManager : MonoBehaviour
 
     public void UpgradeAbility(TemporalAbility.e_AbilityID id)
     {
-        
+        Debug.Log("UPDATING");
         switch (id)
         {
             case TemporalAbility.e_AbilityID.CRANE_SPEED:

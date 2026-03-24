@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Collections;
+
 using System.Data.SqlTypes;
 using UnityEngine.Events;
 
@@ -16,17 +18,49 @@ public class EconomyManager : Singleton<EconomyManager>
 
     [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
 
+    [Space(10)]
+    [Header("COLLECTIBLES")]
 
-    [SerializeField] private int totalCollectibles = 1;
-    [SerializeField] private Dictionary<int, bool> collection = new Dictionary<int, bool>();
+    [SerializeField] public  GameObject[] collectibles;
+    [SerializeField] private Vector3      spawnPoint;
+    [SerializeField] private GameObject   spawnParent;
+    [SerializeField] private int          maxItemCount;
+    [SerializeField] private float        spawnFrequenzy;
+
+
+    private int itemCount;
+    private Dictionary<int, bool> collection = new Dictionary<int, bool>();
 
     public void Start()
     {
-        for (int i = 1; i <= totalCollectibles; i++)
+        // Recorre la lista de objetos coleccionables y los añade al diccionario
+        foreach(GameObject collect in collectibles)
         {
-            collection[i] = false;
+            Collectible script = collect.GetComponent<Collectible>(); 
+            collection[script.ID] = false;
         }
+        spawnParent.transform.localPosition = spawnPoint;
+        itemCount = 0;
     }
+
+
+    public void spawnItems()
+    {
+        StartCoroutine(_spawnItems());
+    }
+
+
+    IEnumerator _spawnItems()
+    {
+        while (itemCount <= maxItemCount)
+        {
+            itemCount++;
+            Instantiate(collectibles[Random.Range(0, collectibles.Length)], spawnParent.transform);
+
+            yield return new WaitForSeconds(spawnFrequenzy);
+        }    
+    }
+
 
     public bool checkCollectable(int id)
     {
@@ -73,6 +107,11 @@ public class EconomyManager : Singleton<EconomyManager>
         return habilityPoints >= amount;
     }
 
+
+    
+    // Metodo llamado por la cesta cuando un objeto colisiona
+    // con ella
+
     public void collectableEarned(GameObject obj)
     {
         Debug.Log("Collectible earned");
@@ -87,6 +126,7 @@ public class EconomyManager : Singleton<EconomyManager>
         }
         onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
         
+        itemCount--;
         Destroy(obj);
 
     }

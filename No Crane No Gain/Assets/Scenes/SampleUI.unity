@@ -1578,8 +1578,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4195218891342592259}
   - {fileID: 9214911774882711359}
   - {fileID: 1055180792}
+  - {fileID: 1818282817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1090603658
@@ -2281,6 +2283,21 @@ MonoBehaviour:
   isKeepMoneyUnlocked: 0
   bonusTimeEnable: 0
   LastMinuteEnabled: 0
+  onStartLoop:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1460255978}
+        m_TargetAssemblyTypeName: EconomyManager, Assembly-CSharp
+        m_MethodName: spawnItems
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1460255978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2308,7 +2325,15 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  totalCollectibles: 1
+  collectibles:
+  - {fileID: 970769278947457411, guid: f64d3527842a7b4488f0d4b963e3d4f3, type: 3}
+  - {fileID: 970769278947457411, guid: 1363563161db9f147a91e48c9992611e, type: 3}
+  - {fileID: 970769278947457411, guid: 4612f3a76a251a8b4857bcd43a26b21b, type: 3}
+  - {fileID: 970769278947457411, guid: e1a417ed9a09ffa9a91ecbc8d35e63ff, type: 3}
+  spawnPoint: {x: 4, y: 7, z: 0}
+  spawnParent: {fileID: 1818282816}
+  maxItemCount: 30
+  spawnFrequenzy: 0.2
 --- !u!1 &1731621198
 GameObject:
   m_ObjectHideFlags: 0
@@ -2602,6 +2627,37 @@ Transform:
   m_Children:
   - {fileID: 1771627342}
   m_Father: {fileID: 1302381084}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1818282816
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1818282817}
+  m_Layer: 0
+  m_Name: SpawnerPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1818282817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1818282816}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4, y: 7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1090603657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1828989665
 GameObject:
@@ -4062,8 +4118,8 @@ Transform:
   m_GameObject: {fileID: 1762743191629600106}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 9.01, y: 5.64, z: 0}
-  m_LocalScale: {x: 19.87, y: -0.1, z: 1}
+  m_LocalPosition: {x: 5.702308, y: 5.64, z: 0}
+  m_LocalScale: {x: 14.51, y: -0.1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4195218891342592259}
@@ -4574,8 +4630,8 @@ Transform:
   m_GameObject: {fileID: 925528324805268216}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.520832, y: 2.9340737, z: 0.11100125}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -4.708621, y: 1.9337025, z: -0.053280603}
+  m_LocalScale: {x: 0.52, y: 0.52, z: 0.52}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 386226814619225240}
@@ -4584,7 +4640,7 @@ Transform:
   - {fileID: 8743270125170768152}
   - {fileID: 3238919245319297130}
   - {fileID: 7894061708232160613}
-  m_Father: {fileID: 9214911774882711359}
+  m_Father: {fileID: 1090603657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4255741438196727136
 MonoBehaviour:
@@ -4984,7 +5040,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1762743191629600106}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -7102,7 +7158,6 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5578358238252243778}
-  - {fileID: 4195218891342592259}
   - {fileID: 8333823254020130572}
   m_Father: {fileID: 1090603657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
