@@ -40,6 +40,7 @@ public class SceneManager : MonoBehaviour
     [Header("REFERENCES")]
 
     [SerializeField] TextMeshProUGUI timer;
+    [SerializeField] TextMeshProUGUI money;
     [SerializeField] GameObject UI;
     [SerializeField] GameObject EndLoopButton;
     [SerializeField] TrolleyMovement Trolley;
@@ -176,6 +177,8 @@ public class SceneManager : MonoBehaviour
         {
             CheckTime();
         }
+
+        money.text =  currentMoney.ToString();
     }
 
     /***
@@ -413,7 +416,6 @@ public class SceneManager : MonoBehaviour
 
     public void UpgradeAbility(TemporalAbility.e_AbilityID id)
     {
-        Debug.Log("UPDATING");
         switch (id)
         {
             case TemporalAbility.e_AbilityID.CRANE_SPEED:
@@ -421,11 +423,10 @@ public class SceneManager : MonoBehaviour
                     if(craneSpeedLevel < tempAbilities[id].maxLevel)
                     {
                         craneSpeedLevel++;
-
                         tempAbilities[id].updateLevel(craneSpeedLevel);
 
-                        float speed = Trolley.Velocity * speedMultiplier;
-                        Trolley.Velocity = speed;
+                        //float speed = Trolley.Velocity * speedMultiplier;
+                        Trolley.Velocity = craneSpeedLevel * speedMultiplier;
     
                         
                     }
@@ -436,11 +437,10 @@ public class SceneManager : MonoBehaviour
                     if (craneSizeLevel < tempAbilities[id].maxLevel)
                     {
                         craneSizeLevel++;
-
                         tempAbilities[id].updateLevel(craneSizeLevel);
 
                         ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x * sizeMultiplier, ClawBase.transform.localScale.y * sizeMultiplier, 1f);
-
+                        Debug.Log(ClawBase.transform.localScale);
 
                     }
                     break;
