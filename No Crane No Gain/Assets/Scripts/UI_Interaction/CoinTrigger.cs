@@ -25,7 +25,7 @@ public class CoinTrigger : MonoBehaviour
     void Update()
     {
         // on input
-        if((Input.GetKeyDown("c") || Input.GetKeyDown("space")) && state != e_TriggerStates.LOCKED)
+        if(Input.GetKeyDown("c") && state != e_TriggerStates.LOCKED)
         {
             state = e_TriggerStates.TRIGGERED; 
         }

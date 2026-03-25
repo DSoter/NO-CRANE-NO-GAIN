@@ -116,9 +116,18 @@ public class EconomyManager : Singleton<EconomyManager>
     */ 
     public void LoadBucketList(int currentMachine)
     {
+
+        Dictionary<int, GameObject[]> list = new Dictionary<int, GameObject[]>();
+
         foreach(GameObject obj in collectibles)
         {
-            Instantiate(BucketItem,BucketList.transform);
+            GameObject instance = Instantiate(BucketItem,BucketList.transform);
+            GameObject[] aux =  new GameObject[2];
+            aux[0] = instance.transform.GetChild(1).gameObject;
+            aux[1] = instance.transform.GetChild(3).gameObject;
+
+            //list[instance.GetComponent<Collectible>().ID] = aux;
+            instance.transform.GetChild(3+1).gameObject.GetComponent<SpriteRenderer>().sprite = obj.GetComponent<SpriteRenderer>().sprite;
         }
     }  
 
