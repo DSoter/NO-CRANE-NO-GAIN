@@ -43,7 +43,9 @@ public class EconomyManager : Singleton<EconomyManager>
     private int itemCount;
     private bool isLoopStarted;
 
-    private Dictionary<int, bool> collection = new Dictionary<int, bool>();
+    private Dictionary<int, bool> collection = new Dictionary<int, bool>(); // pareja {ID, unloked} que relaciona el ID de un objeto con saber si está desbloqueado o no
+
+    private Dictionary<int, GameObject[]> itemReference = new Dictionary<int, GameObject[]>(); // pareja {ID, BucketListItem} relaciona el ID de un objeto con su representación en el BucketList
 
     public void Start()
     {
@@ -116,9 +118,6 @@ public class EconomyManager : Singleton<EconomyManager>
     */ 
     public void LoadBucketList(int currentMachine)
     {
-
-        Dictionary<int, GameObject[]> list = new Dictionary<int, GameObject[]>();
-
         foreach(GameObject obj in collectibles)
         {
             GameObject instance = Instantiate(BucketItem,BucketList.transform);
@@ -126,11 +125,16 @@ public class EconomyManager : Singleton<EconomyManager>
             aux[0] = instance.transform.GetChild(1).gameObject;
             aux[1] = instance.transform.GetChild(3).gameObject;
 
-            //list[instance.GetComponent<Collectible>().ID] = aux;
-            instance.transform.GetChild(3+1).gameObject.GetComponent<SpriteRenderer>().sprite = obj.GetComponent<SpriteRenderer>().sprite;
+            // almacena las referencias al item en el diccionario 
+            itemReference[obj.GetComponent<Collectible>().ID] = aux;
+
+            // Actualiza el sprite del objeto por el del coleccionable
+            Transform child = instance.transform.GetChild(3+1);
+            child.gameObject.GetComponent<SpriteRenderer>().sprite = obj.GetComponent<SpriteRenderer>().sprite;
+            child.localScale -= new Vector3(0.30f, 0.30f,0.0f);
+            child.localPosition += new Vector3(0.05f, 0.05f, 0.0f);
         }
     }  
-
 
     /***
     *
@@ -149,6 +153,18 @@ public class EconomyManager : Singleton<EconomyManager>
         }
     }
 
+    /***
+    *
+    *   UnlockBucketListItem() muestra visualmente que se ha desbloqueado un
+    *   item de la bucket list, haciendo visible el botón verde del prefab
+    *
+    */
+
+    private void UnlockBucketListItem(int itemID)
+    {
+        itemReference[itemID][0].SetActive(true);
+        itemReference[itemID][1].SetActive(true);
+    }  
 
     /***
     *   
@@ -174,6 +190,7 @@ public class EconomyManager : Singleton<EconomyManager>
         if (!found)
         {
             collection[script.ID] = true;
+            UnlockBucketListItem(script.ID);
         }
         onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
         
