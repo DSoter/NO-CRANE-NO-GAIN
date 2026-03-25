@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Controla todo lo que tiene que ver con el movimiento del gancho
 
-public class ControllerManager : MonoBehaviour
+public class ControllerManager : Singleton<ControllerManager>
 {
     
     // Consiste en 4 estados
@@ -36,7 +36,12 @@ public class ControllerManager : MonoBehaviour
 
     }
 
+    [Header("MACHINE CONTROLS")]
     [SerializeField] GameObject controller;
+    [SerializeField] GameObject claw;
+
+    [Space(10)]
+    [Header("VARIABLES")]
     [SerializeField]        int highlightsFreq; 
     
     // Referencia a objetos del Gamepad (controller)
@@ -50,9 +55,15 @@ public class ControllerManager : MonoBehaviour
     private SpriteRenderer controllerStickSprite;
     private SpriteRenderer coinHighlight;
 
+    // Referencia al gancho (claw)
+    private TrolleyMovement trolleyScript;
+    private ClawController  clawScript;
+
+
     private States currState;
     private bool   highlightState; // el estado del highlight de la ranura de la moneda (encendido/apagado)
     private int    currTime;
+    private float  trolleyVelocity;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -75,6 +86,13 @@ public class ControllerManager : MonoBehaviour
         coinTriggerScript = coinTrigger.GetComponent<CoinTrigger>();
         controllerStickScript = controllerStick.GetComponent<MultiSprite>();
         controllerStickSprite = controllerStick.GetComponent<SpriteRenderer>();
+
+        trolleyScript = claw.transform.GetChild(0).GetComponent<TrolleyMovement>();
+        clawScript = claw.transform.GetChild(1).GetComponent<ClawController>();
+        
+        trolleyVelocity = trolleyScript.velocity;
+        
+        lockCrane();
 
     }
 
@@ -177,11 +195,18 @@ public class ControllerManager : MonoBehaviour
         switch (currState)
         {
             case States.NOT_PLAYING: {
+                
+                // le dice al gancho que ya puede moverse
+                unlockCrane();
+
                 coinTriggerScript.state = CoinTrigger.e_TriggerStates.LOCKED;
                 currState = States.PLAYING;
                 break;
             }
             case States.FINISHED: {
+
+                lockCrane();
+
                 coinTriggerScript.state = CoinTrigger.e_TriggerStates.FREE;
                 currState = States.NOT_PLAYING;
                 break;
@@ -204,6 +229,31 @@ public class ControllerManager : MonoBehaviour
         {
             controllerStickSprite.sprite = controllerStickScript.Sprites[0];
         }
+    }
+
+    /***
+    *
+    *  lockCrane() se llama cuando el estado de la máquina es
+    *  == a NOT_READY. En este punto el gancho no debería moverse
+    *  por lo que se modifica la velocidad de la base a 0, y se 
+    *  modifica la variable de estado isReady, que se encuentra
+    *  en uno de los scripts del gancho, para que no actualice
+    *  ninguno de sus estados. 
+    *   
+    */
+
+    void lockCrane()
+    {
+        // set the trolley Velocity to 0 to lock the movement of the claw
+        trolleyScript.velocity = 0;
+        clawScript.isReady = false;
+    }
+
+    void unlockCrane()
+    {
+        // set the trolley Velocity to the startup velocity 
+        trolleyScript.velocity = trolleyVelocity;
+        clawScript.isReady = true;
     }
 
 }

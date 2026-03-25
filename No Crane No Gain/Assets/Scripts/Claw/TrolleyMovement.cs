@@ -7,8 +7,8 @@ using static UnityEditor.PlayerSettings;
 public class TrolleyMovement : MonoBehaviour
 {
     [SerializeField] private RopeRenderer ropeRenderer;
-    [SerializeField] private float cageSize = 17f;
-    [SerializeField] private float velocity = 4f;
+    [SerializeField] private float cageSize = 9f;
+    [SerializeField] public float velocity = 4f;
 
     public float Velocity {
         set

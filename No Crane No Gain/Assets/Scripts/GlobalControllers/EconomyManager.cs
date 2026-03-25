@@ -14,10 +14,10 @@ public class EconomyManager : Singleton<EconomyManager>
     private int coins = 0;
     private int habilityPoints = 0;
 
-    [Header("LINKS")]
-
-    [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
-
+    [Header("REFERENCES")]
+    [SerializeField] GameObject BucketList;
+    [SerializeField] GameObject BucketItem;
+ 
     [Space(10)]
     [Header("COLLECTIBLES")]
 
@@ -29,11 +29,19 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] private float        spawnFrequenzy;
 
 
+    [Header("EVENTS")]
+    [Space(5)]
+    [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
+
+
     private int itemCount;
+    private bool isLoopStarted;
+
     private Dictionary<int, bool> collection = new Dictionary<int, bool>();
 
     public void Start()
     {
+
         // Recorre la lista de objetos coleccionables y los añade al diccionario
         foreach(GameObject collect in collectibles)
         {
@@ -42,11 +50,22 @@ public class EconomyManager : Singleton<EconomyManager>
         }
         spawnParent.transform.localPosition = spawnPoint;
         itemCount = 0;
+        isLoopStarted = false;
     }
 
-    public void spawnItems()
+
+    /***
+    *
+    *   SpawnItems() llama a la corrutina _spawnItems(), que se encarga
+    *   de hacer aparecer tantos items como la variable maxItemCount especifique.
+    *
+    *   La variable spawnFrequenzy especifica cuanto tiempo pasa entre el spawn de un
+    *   objeto y otro.
+    *
+    */
+    public void SpawnItems()
     {
-        StartCoroutine(_spawnItems());
+        if(isLoopStarted){ StartCoroutine(_spawnItems());}
     }
 
 
@@ -61,6 +80,104 @@ public class EconomyManager : Singleton<EconomyManager>
         }    
     }
 
+    /***
+    *
+    *   DestroyItems() destruye todos los coleccionables que 
+    *   han spawneado en la máquina 
+    *
+    */
+    public void DestroyItems()
+    {
+        foreach(Transform obj in spawnParent.transform)
+        {
+            Destroy(obj.gameObject);
+        }
+    }
+
+    /***
+    *
+    *   LoadBucketList() se ejecuta al ser llamado por un evento
+    *   desde el SceneManager, al principio del bucle o al cambiar de
+    *   máquina.
+    *   Se encarga de leer los coleccionables que hay dentro de 
+    *   la lista collectibles, y mostrarlos en la lista que se
+    *   encuentra al lado de la máquina.
+    *
+    *   el valor que se le pasa es la máquina seleccionada,
+    *   y dependiendo de la máquina, se mostrarán unos coleccionables
+    *   u otros.
+    *
+    */ 
+    public void LoadBucketList(int currentMachine)
+    {
+        foreach(GameObject obj in collectibles)
+        {
+            Instantiate(BucketItem,BucketList.transform);
+        }
+    }  
+
+
+    /***
+    *
+    *   DestroyBucketList() se ejecuta al ser llamado por un evento
+    *   desde el SceneManager, al final del bucle o al cambiar de
+    *   máquina.
+    *   Se encarga de destruir la lista de coleccionables que se encuentra
+    *   en pantalla en el momento de la llamada.
+    *
+    */ 
+    public void DestroyBucketList()
+    {
+        foreach(Transform obj in BucketList.transform)
+        {
+            Destroy(obj.gameObject);
+        }
+    }
+
+
+    /***
+    *   
+    *   collectableEarned() es llamado mediante un evento por la cesta de 
+    *   la máquina, al entrar en contacto con un coleccionable 
+    *   (es decir, que ha caido en la cesta y cuenta como premio).
+    *   Se encarga de comprobar el id del coleccionable para comprobar si
+    *   ya había sido desbloqueado.
+    *   
+    *   Si no lo había desbloqueado, se actualiza la bucketList y se envía
+    *   la información de los puntos al SceneManager mediante un evento. 
+    *
+    */
+    public void collectableEarned(GameObject obj)
+    {
+        
+        Debug.Log("Collectible earned");
+        // para acceder a sus atributos
+        Collectible script = obj.GetComponent<Collectible>();
+        bool found = collection[script.ID];
+
+        // Comprueba si el objeto ha sido desbloqueado
+        if (!found)
+        {
+            collection[script.ID] = true;
+        }
+        onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
+        
+        itemCount--;
+        if(itemCount <= itemCountThreshold) {SpawnItems();}
+        Destroy(obj);
+
+    }
+
+    
+    public void startLoop()
+    {
+        isLoopStarted = true;
+    }
+
+    public void endLoop()
+    {
+        isLoopStarted = false;
+    }
 
     public bool checkCollectable(int id)
     {
@@ -106,32 +223,5 @@ public class EconomyManager : Singleton<EconomyManager>
     {
         return habilityPoints >= amount;
     }
-
-
-    
-    // Metodo llamado por la cesta cuando un objeto colisiona
-    // con ella
-
-    public void collectableEarned(GameObject obj)
-    {
-        
-        Debug.Log("Collectible earned");
-        // para acceder a sus atributos
-        Collectible script = obj.GetComponent<Collectible>();
-        bool found = collection[script.ID];
-
-        // Comprueba si el objeto ha sido desbloqueado
-        if (!found)
-        {
-            collection[script.ID] = true;
-        }
-        onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
-        
-        itemCount--;
-        if(itemCount <= itemCountThreshold) {spawnItems();}
-        Destroy(obj);
-
-    }
-
 
 }

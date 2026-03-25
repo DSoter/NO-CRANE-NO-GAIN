@@ -105,14 +105,26 @@ public class SceneManager : MonoBehaviour
 
     [Space(30)]
     [Header("EVENTS")]
-    
-    [SerializeField] UnityEvent onStartLoop; 
 
+    [Space(5)]
+    [Header("Global state signals")]
+    [SerializeField] UnityEvent startLoop;
+    [SerializeField] UnityEvent endLoop;
 
+    [Space(5)]
+    [Header("Spawn/Destro objects")]
+    [SerializeField] UnityEvent<int> spawnObjects; 
+    [SerializeField] UnityEvent      destroyObjects;
+
+    [Space(5)]
+    [Header("Bucket list manipulation")]
+    [SerializeField] UnityEvent<int> loadBucketList;
+    [SerializeField] UnityEvent      destroyBucketList;
+ 
     /////////////////////////////////////////
 
-    private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
-    private Dictionary<ActiveAbility.e_AbilityID, GameObject> activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
+    private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities   = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
+    private Dictionary<ActiveAbility.e_AbilityID, GameObject>        activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
 
     private e_Scenes prevScene;
     private e_Scenes currentScene;
@@ -147,18 +159,17 @@ public class SceneManager : MonoBehaviour
 
         switch(currentScene)
         {
+            // selección de máquinas
             case e_Scenes.MACHINE_ELECTION:
             {
                 selectedMachine = e_MachineNumber.MACHINE1;
                 if(Input.GetKeyDown(KeyCode.Return))  
                 {
-                    EnableUI(); 
-                    EnableScene(Machines[(int)selectedMachine]);
                     StartLoop();
-                    onStartLoop?.Invoke();
                 }
                 break;
             }
+            // escena de la máquina
             case e_Scenes.MACHINE:
             {
                 //if (prevScene == e_Scenes.MACHINE_ELECTION ) {StartLoop();}
@@ -238,6 +249,10 @@ public class SceneManager : MonoBehaviour
         scene.SetActive(true);
     }
 
+    void DisableScene(GameObject scene)
+    {
+        scene.SetActive(false);
+    }
 
     void DisableUI()
     {
@@ -334,20 +349,6 @@ public class SceneManager : MonoBehaviour
         
     }
 
-
-    /***
-    *
-    *   SetUpList() se encarga de leer la lista de objetos disponibles para
-    *   la máquina actual y mostrarlos por pantalla 
-    *
-    */
-
-    void SetUpList() 
-    {
-
-    }
-
-
     void CheckEndLoopButton()
     {
         if( endLoopScript.state != GenericButton.e_ButtonStates.released) {return;}
@@ -363,19 +364,44 @@ public class SceneManager : MonoBehaviour
     */ 
     void StartLoop()
     {
-        Debug.Log("Loop Started");
         changeScene(e_Scenes.MACHINE);
-        isInLoop = true;
+        isInLoop = true; 
+
+        EnableUI(); 
+        EnableScene(Machines[(int)selectedMachine]);
+
         currentTime = startingTime * startingTimeMultiplier;
+
+        // EVENTS
+
+        // Global
+        startLoop?.Invoke();
+
+        // Economy manager
+        spawnObjects?.Invoke(0); // spawn de objetos (el argumento pasado es el número de máquina)
+        loadBucketList?.Invoke(0); // carga la lista de coleccionables
+
     }
 
     public void EndLoop()
     {
-        DisableUI();
         changeScene(e_Scenes.PITONISE);
         isInLoop = false;
+
+        DisableUI();
+        DisableScene(Machines[(int)selectedMachine]);
+
         currentTime = 0;
 
+
+        // EVENTS
+
+        // Global
+        endLoop?.Invoke(); // este evento puede ser utilizado por todos los scritps para saber el estado del juego 
+        
+        // Economy manager
+        destroyObjects?.Invoke(); // destruye los objetos
+        destroyBucketList?.Invoke(); // destruye la lista de coleccionables
     }
 
     /**

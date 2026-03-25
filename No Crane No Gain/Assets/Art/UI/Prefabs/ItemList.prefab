@@ -73,10 +73,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1871875767
+  m_SortingLayer: -1
   m_SortingOrder: 2
-  m_Sprite: {fileID: 794044770245838279, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_Sprite: {fileID: -1258120929940567552, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -160,15 +160,15 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1871875767
+  m_SortingLayer: -1
   m_SortingOrder: 1
-  m_Sprite: {fileID: -5336819700622378465, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_Sprite: {fileID: -860375398388091376, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.9069767, y: 1.0232558}
+  m_Size: {x: 0.41860464, y: 0.4651163}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -247,10 +247,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1871875767
+  m_SortingLayer: -1
   m_SortingOrder: 5
-  m_Sprite: {fileID: 2376576037236582170, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_Sprite: {fileID: 2376576037236582170, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -270,6 +270,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3911496989309828274}
+  - component: {fileID: 6592433997979573759}
   m_Layer: 0
   m_Name: ItemList
   m_TagString: Untagged
@@ -277,16 +278,15 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3911496989309828274
-Transform:
+--- !u!224 &3911496989309828274
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6596463488904137956}
-  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.27883148, y: 7.7207975, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -297,6 +297,31 @@ Transform:
   - {fileID: 5224149203244079786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.57, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6592433997979573759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6596463488904137956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
 --- !u!1 &6716083928999992540
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,10 +395,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1871875767
+  m_SortingLayer: -1
   m_SortingOrder: 3
-  m_Sprite: {fileID: -6070442300269918561, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_Sprite: {fileID: -6070442300269918561, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -457,10 +482,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1871875767
+  m_SortingLayer: -1
   m_SortingOrder: 3
-  m_Sprite: {fileID: 6768575779816122371, guid: b0cb6f569b5d7f13d994b5c2b2d795e0, type: 3}
+  m_Sprite: {fileID: 6768575779816122371, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

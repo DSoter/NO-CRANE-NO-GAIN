@@ -12,6 +12,8 @@ public class ClawController : MonoBehaviour
     [SerializeField] private float transitionTime = 1;
     [SerializeField] private float timeBeforeClosing = 0.5f;
 
+    public bool isReady = false;
+
     private JointMotor2D lm, rm;
     private bool isClosed = false;
     private bool isLocked = false;
@@ -52,41 +54,42 @@ public class ClawController : MonoBehaviour
 
     private void Update()
     {
+        if(isReady)
+        {
+            switch (state) { 
+            
+                case ClawState.READY:
+                    if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)) {
+                        if (isClosed && !isLocked)
+                        {
+                            StartCoroutine(OpenClaw());
+                        }
+                        else {
+                            rope.ropeDown();
+                            state = ClawState.MOVING_DOWN;
+                        }
+                    }
+                    break;
 
-        switch (state) { 
-        
-            case ClawState.READY:
-                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)) {
-                    if (isClosed && !isLocked)
+                case ClawState.MOVING_DOWN:
+                    if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) && !isLocked) 
+                    {
+                        StartCoroutine(CloseClaw());
+                    }
+                    break;
+
+                case ClawState.MOVING_UP:
+                    if (rope.isWaiting()) 
+                    {
+                        state = ClawState.READY;
+                    }
+                    else if(isClosed && !isLocked && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
                     {
                         StartCoroutine(OpenClaw());
                     }
-                    else {
-                        rope.ropeDown();
-                        state = ClawState.MOVING_DOWN;
-                    }
-                }
-                break;
-
-            case ClawState.MOVING_DOWN:
-                if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2) || rope.isWaiting()) && !isLocked) 
-                {
-                    StartCoroutine(CloseClaw());
-                }
-                break;
-
-            case ClawState.MOVING_UP:
-                if (rope.isWaiting()) 
-                {
-                    state = ClawState.READY;
-                }
-                else if(isClosed && !isLocked && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Mouse2)))
-                {
-                    StartCoroutine(OpenClaw());
-                }
-                break;        
+                    break;        
+            }
         }
-
     }
 
     IEnumerator OpenClaw()
