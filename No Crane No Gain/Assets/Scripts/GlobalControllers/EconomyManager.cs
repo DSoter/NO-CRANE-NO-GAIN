@@ -15,20 +15,26 @@ public class EconomyManager : Singleton<EconomyManager>
     private int habilityPoints = 0;
 
     [Header("REFERENCES")]
+
+    [Header("Bucket List")]
     [SerializeField] GameObject BucketList;
     [SerializeField] GameObject BucketItem;
  
     [Space(10)]
     [Header("COLLECTIBLES")]
-
+    
     [SerializeField] public  GameObject[] collectibles;
-    [SerializeField] private Vector3      spawnPoint;
-    [SerializeField] private GameObject   spawnParent;
-    [SerializeField] private int          maxItemCount;
-    [SerializeField] private int          itemCountThreshold;
-    [SerializeField] private float        spawnFrequenzy;
+    
+    [Space(5)]
+    [Header("Spawner Settings")]
+    
+    [SerializeField] private Vector3      spawnPoint;           // Punto donde spawnean los coleccionables
+    [SerializeField] private GameObject   spawnParent;          // Los coleccionables, al spawnear serán hijos de este objeto
+    [SerializeField] private int          maxItemCount;         // cantidad máxima de objetos que pueden spawnear
+    [SerializeField] private int          itemCountThreshold;   // si "objetos en la máquina" < "itemCountThreshold" se hace una llamada a spawnItems() para rellenar la máquina 
+    [SerializeField] private float        spawnFrequenzy;       // tiempo entre spawn de un objeto y otro
 
-
+    [Space(30)]
     [Header("EVENTS")]
     [Space(5)]
     [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
@@ -168,16 +174,32 @@ public class EconomyManager : Singleton<EconomyManager>
 
     }
 
-    
+    /***
+    *
+    *  startLoop() es un método invocado desde el SceneManager al comienzo del
+    *  loop.
+    *
+    */ 
+
     public void startLoop()
     {
         isLoopStarted = true;
     }
 
+    /***
+    *
+    *  endLoop() es un método invocado desde el SceneManager al final del
+    *  loop.
+    * 
+    *  Se emplea basicamente que  no spawneen objetos fuera del loop
+    *
+    */ 
     public void endLoop()
     {
         isLoopStarted = false;
     }
+
+    // VARIABLES EN DESUSO 
 
     public bool checkCollectable(int id)
     {

@@ -487,6 +487,5 @@ public class SceneManager : MonoBehaviour
             habilityPoints += hpValue;
         }
         currentMoney += moneyValue;
-
     }
 }
