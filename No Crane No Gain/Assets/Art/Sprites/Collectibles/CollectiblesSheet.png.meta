@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 73c39ecf18a1a4f43b1e894dcd344a93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7430232590373012128
+    second: CollectiblesSheet_0
+  - first:
+      213: 2854588750792238977
+    second: CollectiblesSheet_1
+  - first:
+      213: 7284404409965308511
+    second: CollectiblesSheet_2
+  - first:
+      213: 6203172883292149034
+    second: CollectiblesSheet_3
+  - first:
+      213: -2678456949004513337
+    second: CollectiblesSheet_4
+  - first:
+      213: -1203429875387320353
+    second: CollectiblesSheet_5
+  - first:
+      213: 600384562254999660
+    second: CollectiblesSheet_6
+  - first:
+      213: -756039040138083409
+    second: CollectiblesSheet_7
+  - first:
+      213: -5725149460223656783
+    second: CollectiblesSheet_8
+  - first:
+      213: 7012536240253281601
+    second: CollectiblesSheet_9
+  - first:
+      213: -1194135857921842732
+    second: CollectiblesSheet_10
+  - first:
+      213: -390012233489617894
+    second: CollectiblesSheet_11
+  - first:
+      213: -7159725001709438480
+    second: CollectiblesSheet_12
+  - first:
+      213: -1306215791597638705
+    second: CollectiblesSheet_13
+  - first:
+      213: -285608433569557498
+    second: CollectiblesSheet_14
+  - first:
+      213: 2456809602724802062
+    second: CollectiblesSheet_15
+  - first:
+      213: 4024701011163545424
+    second: CollectiblesSheet_16
+  - first:
+      213: 4093681363717190746
+    second: CollectiblesSheet_17
+  - first:
+      213: 1765286972777303176
+    second: CollectiblesSheet_18
+  - first:
+      213: 5885492515956261230
+    second: CollectiblesSheet_19
+  - first:
+      213: -2422217422166677108
+    second: CollectiblesSheet_20
+  - first:
+      213: 2711119271334374645
+    second: CollectiblesSheet_21
+  - first:
+      213: -1183969657783245720
+    second: CollectiblesSheet_22
+  - first:
+      213: -8027080116225335395
+    second: CollectiblesSheet_23
+  - first:
+      213: 4530772004384281800
+    second: CollectiblesSheet_24
+  - first:
+      213: 8066830012532281375
+    second: CollectiblesSheet_25
+  - first:
+      213: 4755928347370340121
+    second: CollectiblesSheet_26
+  - first:
+      213: 4584269647629967417
+    second: CollectiblesSheet_27
+  - first:
+      213: -1129769973980735059
+    second: CollectiblesSheet_28
+  - first:
+      213: 5658969244528640287
+    second: CollectiblesSheet_29
+  - first:
+      213: -1965756242794700216
+    second: CollectiblesSheet_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CollectiblesSheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06d394c73d282e890800000000000000
+      internalID: -7430232590373012128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1872cc638598d9720800000000000000
+      internalID: 2854588750792238977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_2
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a65486737671560800000000000000
+      internalID: 7284404409965308511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_3
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25d6fc1fd8161650800000000000000
+      internalID: 6203172883292149034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_4
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 112
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfc860989534dad0800000000000000
+      internalID: -2678456949004513337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_5
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 107
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7327587ee8c4fe0800000000000000
+      internalID: -1203429875387320353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_6
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 104
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6076d1149ef45800800000000000000
+      internalID: 600384562254999660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_7
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 102
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa30e38af720285f0800000000000000
+      internalID: -756039040138083409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_8
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 102
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc795926ee2c80b0800000000000000
+      internalID: -5725149460223656783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_9
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 100
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145a9d67e88815160800000000000000
+      internalID: 7012536240253281601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_10
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 100
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1230793c39d6fe0800000000000000
+      internalID: -1194135857921842732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c6bc4a0f5669af0800000000000000
+      internalID: -390012233489617894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 85
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f930a77b0c83ac90800000000000000
+      internalID: -7159725001709438480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_13
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb21dd78a36fdde0800000000000000
+      internalID: -1306215791597638705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_14
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6041b3494a0590cf0800000000000000
+      internalID: -285608433569557498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_15
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 87
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e2e232157581220800000000000000
+      internalID: 2456809602724802062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_16
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 86
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ffe81fe3c9ad730800000000000000
+      internalID: 4024701011163545424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_17
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 88
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a54fff3d28dafc830800000000000000
+      internalID: 4093681363717190746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_18
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 85
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c040b162f8f7810800000000000000
+      internalID: 1765286972777303176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_19
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 84
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e610bc5b2487da150800000000000000
+      internalID: 5885492515956261230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 70
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c892ef6861e826ed0800000000000000
+      internalID: -2422217422166677108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_21
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 72
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fce997fc94df9520800000000000000
+      internalID: 2711119271334374645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_22
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 73
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8642df28ed1b19fe0800000000000000
+      internalID: -1183969657783245720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_23
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 69
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f99c0e9251a9090800000000000000
+      internalID: -8027080116225335395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_24
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 73
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c41c97022980ee30800000000000000
+      internalID: 4530772004384281800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_25
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 67
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f105270182323ff60800000000000000
+      internalID: 8066830012532281375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 54
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f383a42a3700240800000000000000
+      internalID: 4755928347370340121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_27
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 53
+        width: 39
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930e69db4f89e9f30800000000000000
+      internalID: 4584269647629967417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_28
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 9
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9d9f6c1304250f0800000000000000
+      internalID: -1129769973980735059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_29
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 1
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f118dfe9b82b88e40800000000000000
+      internalID: 5658969244528640287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CollectiblesSheet_30
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 1
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8422739bc1b38b4e0800000000000000
+      internalID: -1965756242794700216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CollectiblesSheet_0: -7430232590373012128
+      CollectiblesSheet_1: 2854588750792238977
+      CollectiblesSheet_10: -1194135857921842732
+      CollectiblesSheet_11: -390012233489617894
+      CollectiblesSheet_12: -7159725001709438480
+      CollectiblesSheet_13: -1306215791597638705
+      CollectiblesSheet_14: -285608433569557498
+      CollectiblesSheet_15: 2456809602724802062
+      CollectiblesSheet_16: 4024701011163545424
+      CollectiblesSheet_17: 4093681363717190746
+      CollectiblesSheet_18: 1765286972777303176
+      CollectiblesSheet_19: 5885492515956261230
+      CollectiblesSheet_2: 7284404409965308511
+      CollectiblesSheet_20: -2422217422166677108
+      CollectiblesSheet_21: 2711119271334374645
+      CollectiblesSheet_22: -1183969657783245720
+      CollectiblesSheet_23: -8027080116225335395
+      CollectiblesSheet_24: 4530772004384281800
+      CollectiblesSheet_25: 8066830012532281375
+      CollectiblesSheet_26: 4755928347370340121
+      CollectiblesSheet_27: 4584269647629967417
+      CollectiblesSheet_28: -1129769973980735059
+      CollectiblesSheet_29: 5658969244528640287
+      CollectiblesSheet_3: 6203172883292149034
+      CollectiblesSheet_30: -1965756242794700216
+      CollectiblesSheet_4: -2678456949004513337
+      CollectiblesSheet_5: -1203429875387320353
+      CollectiblesSheet_6: 600384562254999660
+      CollectiblesSheet_7: -756039040138083409
+      CollectiblesSheet_8: -5725149460223656783
+      CollectiblesSheet_9: 7012536240253281601
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

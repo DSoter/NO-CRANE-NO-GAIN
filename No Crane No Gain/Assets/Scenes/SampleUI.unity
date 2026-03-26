@@ -4550,6 +4550,7 @@ MonoBehaviour:
   ropeRenderer: {fileID: 3000076750577994157}
   cageSize: 9
   velocity: 5
+  velocitySecondary: 4
 --- !u!1 &4289320674419924412
 GameObject:
   m_ObjectHideFlags: 0
