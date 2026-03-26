@@ -245,6 +245,7 @@ public class ControllerManager : Singleton<ControllerManager>
     void lockCrane()
     {
         // set the trolley Velocity to 0 to lock the movement of the claw
+        trolleyVelocity = trolleyScript.velocity;
         trolleyScript.velocity = 0;
         clawScript.isReady = false;
     }
