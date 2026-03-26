@@ -253,6 +253,7 @@ public class ControllerManager : Singleton<ControllerManager>
     void unlockCrane()
     {
         // set the trolley Velocity to the startup velocity 
+        trolleyVelocity = trolleyScript.velocitySecondary;
         trolleyScript.velocity = trolleyVelocity;
         clawScript.isReady = true;
     }

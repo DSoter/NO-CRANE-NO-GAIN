@@ -9,7 +9,9 @@ public class TrolleyMovement : MonoBehaviour
     [SerializeField] private RopeRenderer ropeRenderer;
     [SerializeField] private float cageSize = 9f;
     [SerializeField] public float velocity = 4f;
+    [SerializeField] public float velocitySecondary = 4f;
 
+    /** Creo que esto es innecesario porque no se usa en ningún lado pero por si acaso no lo he borrado - Javi
     public float Velocity {
         set
         {
@@ -20,6 +22,7 @@ public class TrolleyMovement : MonoBehaviour
             return velocity;
         }
     }
+    */
 
     private Rigidbody2D rb;
     private float xInput;

@@ -452,7 +452,8 @@ public class SceneManager : MonoBehaviour
                         tempAbilities[id].updateLevel(craneSpeedLevel);
 
                         //float speed = Trolley.Velocity * speedMultiplier;
-                        Trolley.Velocity = craneSpeedLevel * speedMultiplier;
+                        Trolley.velocity = Trolley.velocity * speedMultiplier;
+                        Trolley.velocitySecondary = Trolley.velocitySecondary * speedMultiplier;
     
                         
                     }
