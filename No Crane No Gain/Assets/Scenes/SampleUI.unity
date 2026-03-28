@@ -5216,7 +5216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ropeVelocity: 4.53
   minDistance: 0.6
-  maxDistance: 8.7
+  maxDistance: 6.9
 --- !u!60 &5507349247937463168
 PolygonCollider2D:
   m_ObjectHideFlags: 0
