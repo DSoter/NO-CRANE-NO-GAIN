@@ -2,7 +2,7 @@
 - Project name: No Crane No Gain
 - Unity version: Unity 6000.0.52f1
 - Active game object:
-  - Name: Machine_1
+  - Name: 4_Earth
   - Tag: Untagged
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

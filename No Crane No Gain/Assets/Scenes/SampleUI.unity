@@ -2390,10 +2390,11 @@ MonoBehaviour:
   BucketList: {fileID: 1044988869}
   BucketItem: {fileID: 6596463488904137956, guid: 1b8eba9baaf7d283d8ad7ea6da861326, type: 3}
   collectibles:
-  - {fileID: 970769278947457411, guid: f64d3527842a7b4488f0d4b963e3d4f3, type: 3}
-  - {fileID: 970769278947457411, guid: 1363563161db9f147a91e48c9992611e, type: 3}
-  - {fileID: 970769278947457411, guid: 4612f3a76a251a8b4857bcd43a26b21b, type: 3}
-  - {fileID: 970769278947457411, guid: e1a417ed9a09ffa9a91ecbc8d35e63ff, type: 3}
+  - {fileID: 8626022796311526038, guid: 37e85af4876292f4c802627b03e6a3c4, type: 3}
+  - {fileID: 5625758251593420403, guid: 30350bf3e8d2e2c4f8577c8d9ad344cd, type: 3}
+  - {fileID: 3335948509696382239, guid: 0759321f88f74da438b83966c7d3b8f5, type: 3}
+  - {fileID: 9053993887916443991, guid: be88f8b3b249d804ea74f0fd73975946, type: 3}
+  - {fileID: 4794665915710725066, guid: bbc58134bd9d0344699a6a49d0cfa06b, type: 3}
   spawnPoint: {x: 4, y: 7, z: 0}
   spawnParent: {fileID: 1818282816}
   maxItemCount: 30
