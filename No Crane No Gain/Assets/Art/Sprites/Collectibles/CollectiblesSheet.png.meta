@@ -1,100 +1,106 @@
 fileFormatVersion: 2
-guid: 73c39ecf18a1a4f43b1e894dcd344a93
+guid: 6e88dc94fa85d3f44833669ecabdfa99
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7430232590373012128
-    second: CollectiblesSheet_0
+      213: 2179105191637409462
+    second: CollectiblesSheet 1_0
   - first:
-      213: 2854588750792238977
-    second: CollectiblesSheet_1
+      213: 3365961050790459659
+    second: CollectiblesSheet 1_1
   - first:
-      213: 7284404409965308511
-    second: CollectiblesSheet_2
+      213: -6459992370479018294
+    second: CollectiblesSheet 1_2
   - first:
-      213: 6203172883292149034
-    second: CollectiblesSheet_3
+      213: 4655124273466870892
+    second: CollectiblesSheet 1_3
   - first:
-      213: -2678456949004513337
-    second: CollectiblesSheet_4
+      213: 4197539941672997643
+    second: CollectiblesSheet 1_4
   - first:
-      213: -1203429875387320353
-    second: CollectiblesSheet_5
+      213: -2080953342092533204
+    second: CollectiblesSheet 1_5
   - first:
-      213: 600384562254999660
-    second: CollectiblesSheet_6
+      213: -1795138870264451279
+    second: CollectiblesSheet 1_6
   - first:
-      213: -756039040138083409
-    second: CollectiblesSheet_7
+      213: -244442310143076134
+    second: CollectiblesSheet 1_7
   - first:
-      213: -5725149460223656783
-    second: CollectiblesSheet_8
+      213: -213224734551553373
+    second: CollectiblesSheet 1_8
   - first:
-      213: 7012536240253281601
-    second: CollectiblesSheet_9
+      213: 5772938569669812353
+    second: CollectiblesSheet 1_9
   - first:
-      213: -1194135857921842732
-    second: CollectiblesSheet_10
+      213: 8538728098335479527
+    second: CollectiblesSheet 1_10
   - first:
-      213: -390012233489617894
-    second: CollectiblesSheet_11
+      213: 4329557248775066552
+    second: CollectiblesSheet 1_11
   - first:
-      213: -7159725001709438480
-    second: CollectiblesSheet_12
+      213: -4847412661222705506
+    second: CollectiblesSheet 1_12
   - first:
-      213: -1306215791597638705
-    second: CollectiblesSheet_13
+      213: -4324259624441154991
+    second: CollectiblesSheet 1_13
   - first:
-      213: -285608433569557498
-    second: CollectiblesSheet_14
+      213: -8063128728294868600
+    second: CollectiblesSheet 1_14
   - first:
-      213: 2456809602724802062
-    second: CollectiblesSheet_15
+      213: 2724117425149358729
+    second: CollectiblesSheet 1_15
   - first:
-      213: 4024701011163545424
-    second: CollectiblesSheet_16
+      213: -5594115679521089895
+    second: CollectiblesSheet 1_16
   - first:
-      213: 4093681363717190746
-    second: CollectiblesSheet_17
+      213: 267011686346382553
+    second: CollectiblesSheet 1_17
   - first:
-      213: 1765286972777303176
-    second: CollectiblesSheet_18
+      213: 1035024016552087793
+    second: CollectiblesSheet 1_18
   - first:
-      213: 5885492515956261230
-    second: CollectiblesSheet_19
+      213: 1934391372359886036
+    second: CollectiblesSheet 1_19
   - first:
-      213: -2422217422166677108
-    second: CollectiblesSheet_20
+      213: -6848189139023306445
+    second: CollectiblesSheet 1_20
   - first:
-      213: 2711119271334374645
-    second: CollectiblesSheet_21
+      213: 2857445295621538058
+    second: CollectiblesSheet 1_21
   - first:
-      213: -1183969657783245720
-    second: CollectiblesSheet_22
+      213: -3633134607020874915
+    second: CollectiblesSheet 1_22
   - first:
-      213: -8027080116225335395
-    second: CollectiblesSheet_23
+      213: 8944395722741047652
+    second: CollectiblesSheet 1_23
   - first:
-      213: 4530772004384281800
-    second: CollectiblesSheet_24
+      213: -1815980470170483550
+    second: CollectiblesSheet 1_24
   - first:
-      213: 8066830012532281375
-    second: CollectiblesSheet_25
+      213: 1453646314353972264
+    second: CollectiblesSheet 1_25
   - first:
-      213: 4755928347370340121
-    second: CollectiblesSheet_26
+      213: 5828025089463057091
+    second: CollectiblesSheet 1_26
   - first:
-      213: 4584269647629967417
-    second: CollectiblesSheet_27
+      213: 1374012412870843984
+    second: CollectiblesSheet 1_27
   - first:
-      213: -1129769973980735059
-    second: CollectiblesSheet_28
+      213: -2442219877863686660
+    second: CollectiblesSheet 1_28
   - first:
-      213: 5658969244528640287
-    second: CollectiblesSheet_29
+      213: 7090457049476605870
+    second: CollectiblesSheet 1_29
   - first:
-      213: -1965756242794700216
-    second: CollectiblesSheet_30
+      213: 6205161130892623402
+    second: CollectiblesSheet 1_30
+  - first:
+      213: -1186058442853745614
+    second: CollectiblesSheet 1_31
+  - first:
+      213: 464819917351585649
+    second: CollectiblesSheet 1_32
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -190,683 +196,1539 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CollectiblesSheet_0
+      name: 0_Basic_Yellow
       rect:
         serializedVersion: 2
-        x: 0
-        y: 112
-        width: 6
-        height: 6
+        x: 1
+        y: 163
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: -1}
+        - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+      - - {x: -1, y: 1}
+        - {x: -1, y: 1}
+        - {x: -1, y: 1}
+        - {x: -1, y: 1}
+      tessellationDetail: 1
       bones: []
-      spriteID: 06d394c73d282e890800000000000000
-      internalID: -7430232590373012128
+      spriteID: 6bed1cb50acbd3e10800000000000000
+      internalID: 2179105191637409462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_1
+      name: 0_Basic_Purple
       rect:
         serializedVersion: 2
-        x: 0
-        y: 107
-        width: 6
-        height: 6
+        x: 1
+        y: 158
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
       bones: []
-      spriteID: 1872cc638598d9720800000000000000
-      internalID: 2854588750792238977
+      spriteID: b097a28fdbb46be20800000000000000
+      internalID: 3365961050790459659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_2
+      name: 0_Basic_Orange
       rect:
         serializedVersion: 2
-        x: 5
-        y: 112
-        width: 6
-        height: 6
+        x: 6
+        y: 163
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 1
       bones: []
-      spriteID: f5a65486737671560800000000000000
-      internalID: 7284404409965308511
+      spriteID: ace4dd16a2f7956a0800000000000000
+      internalID: -6459992370479018294
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_3
+      name: 0_Basic_Pink
       rect:
         serializedVersion: 2
-        x: 5
-        y: 107
-        width: 6
-        height: 6
+        x: 6
+        y: 158
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
       bones: []
-      spriteID: a25d6fc1fd8161650800000000000000
-      internalID: 6203172883292149034
+      spriteID: c6c8a41ecd25a9040800000000000000
+      internalID: 4655124273466870892
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_4
+      name: 0_Basic_Red
       rect:
         serializedVersion: 2
-        x: 10
-        y: 112
-        width: 6
-        height: 6
+        x: 11
+        y: 163
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 1
       bones: []
-      spriteID: 7cfc860989534dad0800000000000000
-      internalID: -2678456949004513337
+      spriteID: b03dee16658a04a30800000000000000
+      internalID: 4197539941672997643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_5
+      name: 0_Basic_Lime
       rect:
         serializedVersion: 2
-        x: 10
-        y: 107
-        width: 6
-        height: 6
+        x: 11
+        y: 158
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
       bones: []
-      spriteID: fd7327587ee8c4fe0800000000000000
-      internalID: -1203429875387320353
+      spriteID: c22a962f5f7fe13e0800000000000000
+      internalID: -2080953342092533204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_6
+      name: 4_Earth
       rect:
         serializedVersion: 2
-        x: 18
-        y: 104
+        x: 19
+        y: 155
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 4, y: -3}
+        - {x: 5, y: -3}
+        - {x: 5, y: 3}
+        - {x: 4, y: 3}
+        - {x: 4, y: 4}
+        - {x: 3, y: 4}
+        - {x: 3, y: 5}
+        - {x: -3, y: 5}
+        - {x: -3, y: 4}
+        - {x: -4, y: 4}
+        - {x: -4, y: 3}
+        - {x: -5, y: 3}
+        - {x: -5, y: -3}
+        - {x: -4, y: -3}
+        - {x: -4, y: -4}
+        - {x: -3, y: -4}
+        - {x: -3, y: -5}
+        - {x: 3, y: -5}
+        - {x: 3, y: -4}
+        - {x: 4, y: -4}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 13f246365b26617e0800000000000000
+      internalID: -1795138870264451279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 1_Plushie_Bear
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 153
         width: 12
-        height: 12
+        height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 6, y: -6}
+        - {x: 6, y: -3}
+        - {x: 5, y: -3}
+        - {x: 5, y: -1}
+        - {x: 4, y: -1}
+        - {x: 4, y: 0}
+        - {x: 5, y: 0}
+        - {x: 5, y: 2}
+        - {x: 6, y: 2}
+        - {x: 6, y: 7}
+        - {x: 1, y: 7}
+        - {x: 1, y: 6}
+        - {x: -1, y: 6}
+        - {x: -1, y: 7}
+        - {x: -6, y: 7}
+        - {x: -6, y: 2}
+        - {x: -5, y: 2}
+        - {x: -5, y: 0}
+        - {x: -4, y: 0}
+        - {x: -4, y: -1}
+        - {x: -5, y: -1}
+        - {x: -5, y: -3}
+        - {x: -6, y: -3}
+        - {x: -6, y: -6}
+        - {x: -5, y: -6}
+        - {x: -5, y: -7}
+        - {x: 5, y: -7}
+        - {x: 5, y: -6}
+      tessellationDetail: 1
       bones: []
-      spriteID: c6076d1149ef45800800000000000000
-      internalID: 600384562254999660
+      spriteID: ad898d793019b9cf0800000000000000
+      internalID: -244442310143076134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_7
+      name: 2_Plushie_Penguin
       rect:
         serializedVersion: 2
-        x: 33
-        y: 102
-        width: 14
-        height: 16
+        x: 50
+        y: 153
+        width: 12
+        height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 5, y: -6}
+        - {x: 6, y: -6}
+        - {x: 6, y: -3}
+        - {x: 5, y: -3}
+        - {x: 5, y: -1}
+        - {x: 4, y: -1}
+        - {x: 4, y: 0}
+        - {x: 5, y: 0}
+        - {x: 5, y: 5}
+        - {x: 4, y: 5}
+        - {x: 4, y: 6}
+        - {x: 3, y: 6}
+        - {x: 3, y: 7}
+        - {x: -3, y: 7}
+        - {x: -3, y: 6}
+        - {x: -4, y: 6}
+        - {x: -4, y: 5}
+        - {x: -5, y: 5}
+        - {x: -5, y: 0}
+        - {x: -4, y: 0}
+        - {x: -4, y: -1}
+        - {x: -5, y: -1}
+        - {x: -5, y: -3}
+        - {x: -6, y: -3}
+        - {x: -6, y: -6}
+        - {x: -5, y: -6}
+        - {x: -5, y: -7}
+        - {x: 5, y: -7}
+      tessellationDetail: 1
       bones: []
-      spriteID: fa30e38af720285f0800000000000000
-      internalID: -756039040138083409
+      spriteID: 3aa4abfcb397a0df0800000000000000
+      internalID: -213224734551553373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_8
-      rect:
-        serializedVersion: 2
-        x: 49
-        y: 102
-        width: 14
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1bc795926ee2c80b0800000000000000
-      internalID: -5725149460223656783
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_9
-      rect:
-        serializedVersion: 2
-        x: 63
-        y: 100
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 145a9d67e88815160800000000000000
-      internalID: 7012536240253281601
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_10
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 100
-        width: 20
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d1230793c39d6fe0800000000000000
-      internalID: -1194135857921842732
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_11
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 102
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a1c6bc4a0f5669af0800000000000000
-      internalID: -390012233489617894
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_12
-      rect:
-        serializedVersion: 2
-        x: 2
-        y: 85
-        width: 11
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0f930a77b0c83ac90800000000000000
-      internalID: -7159725001709438480
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_13
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 102
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fcb21dd78a36fdde0800000000000000
-      internalID: -1306215791597638705
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_14
-      rect:
-        serializedVersion: 2
-        x: 10
-        y: 102
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6041b3494a0590cf0800000000000000
-      internalID: -285608433569557498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_15
-      rect:
-        serializedVersion: 2
-        x: 17
-        y: 87
-        width: 14
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e0e2e232157581220800000000000000
-      internalID: 2456809602724802062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_16
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 86
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 05ffe81fe3c9ad730800000000000000
-      internalID: 4024701011163545424
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_17
-      rect:
-        serializedVersion: 2
-        x: 51
-        y: 88
-        width: 11
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a54fff3d28dafc830800000000000000
-      internalID: 4093681363717190746
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_18
+      name: 3_Plushie_Lion
       rect:
         serializedVersion: 2
         x: 64
-        y: 85
+        y: 151
         width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 88c040b162f8f7810800000000000000
-      internalID: 1765286972777303176
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_19
-      rect:
-        serializedVersion: 2
-        x: 80
-        y: 84
-        width: 20
         height: 17
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 6, y: -7.5}
+        - {x: 6, y: -4.5}
+        - {x: 5, y: -4.5}
+        - {x: 5, y: -3.5}
+        - {x: 6, y: -3.5}
+        - {x: 6, y: -2.5}
+        - {x: 7, y: -2.5}
+        - {x: 7, y: -0.5}
+        - {x: 8, y: -0.5}
+        - {x: 8, y: 6.5}
+        - {x: 7, y: 6.5}
+        - {x: 7, y: 7.5}
+        - {x: 6, y: 7.5}
+        - {x: 6, y: 8.5}
+        - {x: -6, y: 8.5}
+        - {x: -6, y: 7.5}
+        - {x: -7, y: 7.5}
+        - {x: -7, y: 6.5}
+        - {x: -8, y: 6.5}
+        - {x: -8, y: -0.5}
+        - {x: -7, y: -0.5}
+        - {x: -7, y: -2.5}
+        - {x: -6, y: -2.5}
+        - {x: -6, y: -3.5}
+        - {x: -5, y: -3.5}
+        - {x: -5, y: -4.5}
+        - {x: -6, y: -4.5}
+        - {x: -6, y: -7.5}
+        - {x: -5, y: -7.5}
+        - {x: -5, y: -8.5}
+        - {x: 5, y: -8.5}
+        - {x: 5, y: -7.5}
+      tessellationDetail: 0
       bones: []
-      spriteID: e610bc5b2487da150800000000000000
-      internalID: 5885492515956261230
+      spriteID: 1802253fa099d1050800000000000000
+      internalID: 5772938569669812353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_20
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 70
-        width: 15
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c892ef6861e826ed0800000000000000
-      internalID: -2422217422166677108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_21
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 72
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5fce997fc94df9520800000000000000
-      internalID: 2711119271334374645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_22
-      rect:
-        serializedVersion: 2
-        x: 36
-        y: 73
-        width: 9
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8642df28ed1b19fe0800000000000000
-      internalID: -1183969657783245720
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_23
-      rect:
-        serializedVersion: 2
-        x: 47
-        y: 69
-        width: 18
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d9f99c0e9251a9090800000000000000
-      internalID: -8027080116225335395
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_24
-      rect:
-        serializedVersion: 2
-        x: 67
-        y: 73
-        width: 10
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c41c97022980ee30800000000000000
-      internalID: 4530772004384281800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_25
+      name: 5_Cool_Star
       rect:
         serializedVersion: 2
         x: 81
-        y: 67
-        width: 16
+        y: 151
+        width: 18
         height: 17
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 6, y: -7.5}
+        - {x: 7, y: -7.5}
+        - {x: 7, y: -2.5}
+        - {x: 8, y: -2.5}
+        - {x: 8, y: -1.5}
+        - {x: 9, y: -1.5}
+        - {x: 9, y: 2.5}
+        - {x: 8, y: 2.5}
+        - {x: 8, y: 3.5}
+        - {x: 5, y: 3.5}
+        - {x: 5, y: 4.5}
+        - {x: 4, y: 4.5}
+        - {x: 4, y: 5.5}
+        - {x: 3, y: 5.5}
+        - {x: 3, y: 7.5}
+        - {x: 2, y: 7.5}
+        - {x: 2, y: 8.5}
+        - {x: -2, y: 8.5}
+        - {x: -2, y: 7.5}
+        - {x: -3, y: 7.5}
+        - {x: -3, y: 5.5}
+        - {x: -4, y: 5.5}
+        - {x: -4, y: 4.5}
+        - {x: -5, y: 4.5}
+        - {x: -5, y: 3.5}
+        - {x: -8, y: 3.5}
+        - {x: -8, y: 2.5}
+        - {x: -9, y: 2.5}
+        - {x: -9, y: -1.5}
+        - {x: -8, y: -1.5}
+        - {x: -8, y: -2.5}
+        - {x: -7, y: -2.5}
+        - {x: -7, y: -7.5}
+        - {x: -6, y: -7.5}
+        - {x: -6, y: -8.5}
+        - {x: -2, y: -8.5}
+        - {x: -2, y: -7.5}
+        - {x: 2, y: -7.5}
+        - {x: 2, y: -8.5}
+        - {x: 6, y: -8.5}
+      tessellationDetail: 1
       bones: []
-      spriteID: f105270182323ff60800000000000000
-      internalID: 8066830012532281375
+      spriteID: 7e6deee17f7af7670800000000000000
+      internalID: 8538728098335479527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_26
+      name: 0_Basic_Green
       rect:
         serializedVersion: 2
-        x: 0
-        y: 54
-        width: 26
-        height: 16
+        x: 1
+        y: 153
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
       bones: []
-      spriteID: 91f383a42a3700240800000000000000
-      internalID: 4755928347370340121
+      spriteID: 8b394f7f06da51c30800000000000000
+      internalID: 4329557248775066552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_27
-      rect:
-        serializedVersion: 2
-        x: 25
-        y: 53
-        width: 39
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 930e69db4f89e9f30800000000000000
-      internalID: 4584269647629967417
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: CollectiblesSheet_28
+      name: 6_Hourglass
       rect:
         serializedVersion: 2
         x: 3
-        y: 9
-        width: 42
-        height: 44
+        y: 136
+        width: 9
+        height: 15
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 3.5, y: -6.5}
+        - {x: 4.5, y: -6.5}
+        - {x: 4.5, y: -3.5}
+        - {x: 3.5, y: -3.5}
+        - {x: 3.5, y: -1.5}
+        - {x: 2.5, y: -1.5}
+        - {x: 2.5, y: 1.5}
+        - {x: 3.5, y: 1.5}
+        - {x: 3.5, y: 3.5}
+        - {x: 4.5, y: 3.5}
+        - {x: 4.5, y: 6.5}
+        - {x: 3.5, y: 6.5}
+        - {x: 3.5, y: 7.5}
+        - {x: -3.5, y: 7.5}
+        - {x: -3.5, y: 6.5}
+        - {x: -4.5, y: 6.5}
+        - {x: -4.5, y: 3.5}
+        - {x: -3.5, y: 3.5}
+        - {x: -3.5, y: 1.5}
+        - {x: -2.5, y: 1.5}
+        - {x: -2.5, y: -1.5}
+        - {x: -3.5, y: -1.5}
+        - {x: -3.5, y: -3.5}
+        - {x: -4.5, y: -3.5}
+        - {x: -4.5, y: -6.5}
+        - {x: -3.5, y: -6.5}
+        - {x: -3.5, y: -7.5}
+        - {x: 3.5, y: -7.5}
+      tessellationDetail: 1
       bones: []
-      spriteID: da9d9f6c1304250f0800000000000000
-      internalID: -1129769973980735059
+      spriteID: e96f6180ed78abcb0800000000000000
+      internalID: -4847412661222705506
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_29
+      name: 0_Basic_Blue
       rect:
         serializedVersion: 2
-        x: 84
-        y: 1
-        width: 7
-        height: 10
+        x: 6
+        y: 153
+        width: 4
+        height: 4
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
       bones: []
-      spriteID: f118dfe9b82b88e40800000000000000
-      internalID: 5658969244528640287
+      spriteID: 152fe9058c42df3c0800000000000000
+      internalID: -4324259624441154991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CollectiblesSheet_30
+      name: 0_Basic_White
       rect:
         serializedVersion: 2
-        x: 90
-        y: 1
-        width: 10
+        x: 11
+        y: 153
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 2, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 2}
+        - {x: -1, y: 2}
+        - {x: -1, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -1, y: -1}
+        - {x: -1, y: -2}
+        - {x: 1, y: -2}
+        - {x: 1, y: -1}
+        - {x: 2, y: -1}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 889bcb354230a1090800000000000000
+      internalID: -8063128728294868600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 8_Mushroom_Red
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 138
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 3, y: -4.5}
+        - {x: 4, y: -4.5}
+        - {x: 4, y: -2.5}
+        - {x: 5, y: -2.5}
+        - {x: 5, y: -1.5}
+        - {x: 6, y: -1.5}
+        - {x: 6, y: 3.5}
+        - {x: 5, y: 3.5}
+        - {x: 5, y: 4.5}
+        - {x: 4, y: 4.5}
+        - {x: 4, y: 5.5}
+        - {x: -4, y: 5.5}
+        - {x: -4, y: 4.5}
+        - {x: -5, y: 4.5}
+        - {x: -5, y: 3.5}
+        - {x: -6, y: 3.5}
+        - {x: -6, y: -1.5}
+        - {x: -5, y: -1.5}
+        - {x: -5, y: -2.5}
+        - {x: -4, y: -2.5}
+        - {x: -4, y: -4.5}
+        - {x: -3, y: -4.5}
+        - {x: -3, y: -5.5}
+        - {x: 3, y: -5.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 982ba7c7d520ec520800000000000000
+      internalID: 2724117425149358729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 9_Mushroom_Blue
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 137
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 1.5, y: -5.5}
+        - {x: 2.5, y: -5.5}
+        - {x: 2.5, y: -0.5}
+        - {x: 5.5, y: -0.5}
+        - {x: 5.5, y: 0.5}
+        - {x: 6.5, y: 0.5}
+        - {x: 6.5, y: 3.5}
+        - {x: 5.5, y: 3.5}
+        - {x: 5.5, y: 4.5}
+        - {x: 4.5, y: 4.5}
+        - {x: 4.5, y: 5.5}
+        - {x: 2.5, y: 5.5}
+        - {x: 2.5, y: 6.5}
+        - {x: -2.5, y: 6.5}
+        - {x: -2.5, y: 5.5}
+        - {x: -4.5, y: 5.5}
+        - {x: -4.5, y: 4.5}
+        - {x: -5.5, y: 4.5}
+        - {x: -5.5, y: 3.5}
+        - {x: -6.5, y: 3.5}
+        - {x: -6.5, y: 0.5}
+        - {x: -5.5, y: 0.5}
+        - {x: -5.5, y: -0.5}
+        - {x: -2.5, y: -0.5}
+        - {x: -2.5, y: -5.5}
+        - {x: -1.5, y: -5.5}
+        - {x: -1.5, y: -6.5}
+        - {x: 1.5, y: -6.5}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 996d3b9ad65bd52b0800000000000000
+      internalID: -5594115679521089895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 7_Pocket_Clock
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 139
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 4.5, y: 1.5}
+        - {x: 3.5, y: 1.5}
+        - {x: 3.5, y: 2.5}
+        - {x: 2.5, y: 2.5}
+        - {x: 2.5, y: 3.5}
+        - {x: -2.5, y: 3.5}
+        - {x: -2.5, y: 2.5}
+        - {x: -3.5, y: 2.5}
+        - {x: -3.5, y: 1.5}
+        - {x: -4.5, y: 1.5}
+        - {x: -4.5, y: -3.5}
+        - {x: -3.5, y: -3.5}
+        - {x: -3.5, y: -4.5}
+        - {x: -2.5, y: -4.5}
+        - {x: -2.5, y: -5.5}
+        - {x: 2.5, y: -5.5}
+        - {x: 2.5, y: -4.5}
+        - {x: 3.5, y: -4.5}
+        - {x: 3.5, y: -3.5}
+        - {x: 4.5, y: -3.5}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 9dcdd8bc6bd94b300800000000000000
+      internalID: 267011686346382553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Ton
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 136
+        width: 14
         height: 14
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 7, y: -2}
+        - {x: 6, y: -2}
+        - {x: 6, y: 1}
+        - {x: 5, y: 1}
+        - {x: 5, y: 3}
+        - {x: 4, y: 3}
+        - {x: 4, y: 4}
+        - {x: 3, y: 4}
+        - {x: 3, y: 6}
+        - {x: 2, y: 6}
+        - {x: 2, y: 7}
+        - {x: -2, y: 7}
+        - {x: -2, y: 6}
+        - {x: -3, y: 6}
+        - {x: -3, y: 4}
+        - {x: -4, y: 4}
+        - {x: -4, y: 3}
+        - {x: -5, y: 3}
+        - {x: -5, y: 1}
+        - {x: -6, y: 1}
+        - {x: -6, y: -2}
+        - {x: -7, y: -2}
+        - {x: -7, y: -7}
+        - {x: 7, y: -7}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 1f0d598fbd42d5e00800000000000000
+      internalID: 1035024016552087793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 11_Hollow_Knight
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 135
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 4, y: -6.5}
+        - {x: 5, y: -6.5}
+        - {x: 5, y: -5.5}
+        - {x: 6, y: -5.5}
+        - {x: 6, y: -4.5}
+        - {x: 7, y: -4.5}
+        - {x: 7, y: -0.5}
+        - {x: 8, y: -0.5}
+        - {x: 8, y: 0.5}
+        - {x: 9, y: 0.5}
+        - {x: 9, y: 5.5}
+        - {x: 8, y: 5.5}
+        - {x: 8, y: 6.5}
+        - {x: 7, y: 6.5}
+        - {x: 7, y: 7.5}
+        - {x: 4, y: 7.5}
+        - {x: 4, y: 6.5}
+        - {x: 3, y: 6.5}
+        - {x: 3, y: 4.5}
+        - {x: -3, y: 4.5}
+        - {x: -3, y: 6.5}
+        - {x: -4, y: 6.5}
+        - {x: -4, y: 7.5}
+        - {x: -7, y: 7.5}
+        - {x: -7, y: 6.5}
+        - {x: -8, y: 6.5}
+        - {x: -8, y: 5.5}
+        - {x: -9, y: 5.5}
+        - {x: -9, y: 0.5}
+        - {x: -8, y: 0.5}
+        - {x: -8, y: -0.5}
+        - {x: -7, y: -0.5}
+        - {x: -7, y: -4.5}
+        - {x: -6, y: -4.5}
+        - {x: -6, y: -5.5}
+        - {x: -5, y: -5.5}
+        - {x: -5, y: -6.5}
+        - {x: -4, y: -6.5}
+        - {x: -4, y: -7.5}
+        - {x: 4, y: -7.5}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 4d4671e44b658da10800000000000000
+      internalID: 1934391372359886036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_8_Pool
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 121
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 3.5, y: -5.5}
+        - {x: 4.5, y: -5.5}
+        - {x: 4.5, y: -4.5}
+        - {x: 5.5, y: -4.5}
+        - {x: 5.5, y: -3.5}
+        - {x: 6.5, y: -3.5}
+        - {x: 6.5, y: 3.5}
+        - {x: 5.5, y: 3.5}
+        - {x: 5.5, y: 4.5}
+        - {x: 4.5, y: 4.5}
+        - {x: 4.5, y: 5.5}
+        - {x: 3.5, y: 5.5}
+        - {x: 3.5, y: 6.5}
+        - {x: -3.5, y: 6.5}
+        - {x: -3.5, y: 5.5}
+        - {x: -4.5, y: 5.5}
+        - {x: -4.5, y: 4.5}
+        - {x: -5.5, y: 4.5}
+        - {x: -5.5, y: 3.5}
+        - {x: -6.5, y: 3.5}
+        - {x: -6.5, y: -3.5}
+        - {x: -5.5, y: -3.5}
+        - {x: -5.5, y: -4.5}
+        - {x: -4.5, y: -4.5}
+        - {x: -4.5, y: -5.5}
+        - {x: -3.5, y: -5.5}
+        - {x: -3.5, y: -6.5}
+        - {x: 3.5, y: -6.5}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 331e3d5e24856f0a0800000000000000
+      internalID: -6848189139023306445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mars
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 123
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8422739bc1b38b4e0800000000000000
-      internalID: -1965756242794700216
+      spriteID: a0102a26b5fa7a720800000000000000
+      internalID: 2857445295621538058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 124
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d53a757f253849dc0800000000000000
+      internalID: -3633134607020874915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 120
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 461e0883580e02c70800000000000000
+      internalID: 8944395722741047652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mercury
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 124
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a4017442675cc6e0800000000000000
+      internalID: -1815980470170483550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 13_Strawberry
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 118
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 3, y: -6.5}
+        - {x: 4, y: -6.5}
+        - {x: 4, y: -5.5}
+        - {x: 5, y: -5.5}
+        - {x: 5, y: -4.5}
+        - {x: 6, y: -4.5}
+        - {x: 6, y: -3.5}
+        - {x: 7, y: -3.5}
+        - {x: 7, y: 4.5}
+        - {x: 6, y: 4.5}
+        - {x: 6, y: 5.5}
+        - {x: 4, y: 5.5}
+        - {x: 4, y: 6.5}
+        - {x: 0, y: 6.5}
+        - {x: 0, y: 7.5}
+        - {x: -5, y: 7.5}
+        - {x: -5, y: 6.5}
+        - {x: -6, y: 6.5}
+        - {x: -6, y: 5.5}
+        - {x: -7, y: 5.5}
+        - {x: -7, y: 1.5}
+        - {x: -6, y: 1.5}
+        - {x: -6, y: -3.5}
+        - {x: -5, y: -3.5}
+        - {x: -5, y: -4.5}
+        - {x: -4, y: -4.5}
+        - {x: -4, y: -5.5}
+        - {x: -3, y: -5.5}
+        - {x: -3, y: -6.5}
+        - {x: -2, y: -6.5}
+        - {x: -2, y: -7.5}
+        - {x: 3, y: -7.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 824df140f936c2410800000000000000
+      internalID: 1453646314353972264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 14_Anvil
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 105
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 4, y: -6}
+        - {x: 4, y: -4}
+        - {x: 3, y: -4}
+        - {x: 3, y: -3}
+        - {x: 2, y: -3}
+        - {x: 2, y: -1}
+        - {x: 3, y: -1}
+        - {x: 3, y: 0}
+        - {x: 4, y: 0}
+        - {x: 4, y: 1}
+        - {x: 7, y: 1}
+        - {x: 7, y: 2}
+        - {x: 9, y: 2}
+        - {x: 9, y: 3}
+        - {x: 11, y: 3}
+        - {x: 11, y: 4}
+        - {x: 12, y: 4}
+        - {x: 12, y: 6}
+        - {x: 11, y: 6}
+        - {x: 11, y: 7}
+        - {x: -11, y: 7}
+        - {x: -11, y: 6}
+        - {x: -12, y: 6}
+        - {x: -12, y: 2}
+        - {x: -11, y: 2}
+        - {x: -11, y: 1}
+        - {x: -8, y: 1}
+        - {x: -8, y: 0}
+        - {x: -7, y: 0}
+        - {x: -7, y: -1}
+        - {x: -6, y: -1}
+        - {x: -6, y: -3}
+        - {x: -7, y: -3}
+        - {x: -7, y: -4}
+        - {x: -8, y: -4}
+        - {x: -8, y: -6}
+        - {x: -7, y: -6}
+        - {x: -7, y: -7}
+        - {x: 3, y: -7}
+        - {x: 3, y: -6}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ca728fc0fd41e050800000000000000
+      internalID: 5828025089463057091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 15_Sword
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 104
+        width: 37
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -4.5, y: -7}
+        - {x: -3.5, y: -7}
+        - {x: -3.5, y: -5}
+        - {x: -0.5, y: -5}
+        - {x: -0.5, y: -4}
+        - {x: 0.5, y: -4}
+        - {x: 0.5, y: -3}
+        - {x: 2.5, y: -3}
+        - {x: 2.5, y: -4}
+        - {x: 4.5, y: -4}
+        - {x: 4.5, y: -5}
+        - {x: 14.5, y: -5}
+        - {x: 14.5, y: -4}
+        - {x: 15.5, y: -4}
+        - {x: 15.5, y: -3}
+        - {x: 16.5, y: -3}
+        - {x: 16.5, y: -2}
+        - {x: 17.5, y: -2}
+        - {x: 17.5, y: -1}
+        - {x: 18.5, y: -1}
+        - {x: 18.5, y: 1}
+        - {x: 17.5, y: 1}
+        - {x: 17.5, y: 2}
+        - {x: 16.5, y: 2}
+        - {x: 16.5, y: 3}
+        - {x: 15.5, y: 3}
+        - {x: 15.5, y: 4}
+        - {x: 14.5, y: 4}
+        - {x: 14.5, y: 5}
+        - {x: 12.5, y: 5}
+        - {x: 12.5, y: 4}
+        - {x: 11.5, y: 4}
+        - {x: 11.5, y: 3}
+        - {x: 10.5, y: 3}
+        - {x: 10.5, y: 2}
+        - {x: 8.5, y: 2}
+        - {x: 8.5, y: 3}
+        - {x: 7.5, y: 3}
+        - {x: 7.5, y: 4}
+        - {x: 6.5, y: 4}
+        - {x: 6.5, y: 5}
+        - {x: -3.5, y: 5}
+        - {x: -3.5, y: 7}
+        - {x: -4.5, y: 7}
+        - {x: -4.5, y: 8}
+        - {x: -8.5, y: 8}
+        - {x: -8.5, y: 7}
+        - {x: -9.5, y: 7}
+        - {x: -9.5, y: 3}
+        - {x: -12.5, y: 3}
+        - {x: -12.5, y: 4}
+        - {x: -17.5, y: 4}
+        - {x: -17.5, y: 3}
+        - {x: -18.5, y: 3}
+        - {x: -18.5, y: -3}
+        - {x: -17.5, y: -3}
+        - {x: -17.5, y: -4}
+        - {x: -12.5, y: -4}
+        - {x: -12.5, y: -3}
+        - {x: -9.5, y: -3}
+        - {x: -9.5, y: -7}
+        - {x: -8.5, y: -7}
+        - {x: -8.5, y: -8}
+        - {x: -4.5, y: -8}
+      tessellationDetail: 1
+      bones: []
+      spriteID: 05ed42a7209711310800000000000000
+      internalID: 1374012412870843984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_Crown
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 94
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 7.5, y: -11}
+        - {x: 11.5, y: -11}
+        - {x: 11.5, y: -10}
+        - {x: 12.5, y: -10}
+        - {x: 12.5, y: -9}
+        - {x: 13.5, y: -9}
+        - {x: 13.5, y: -7}
+        - {x: 14.5, y: -7}
+        - {x: 14.5, y: -6}
+        - {x: 15.5, y: -6}
+        - {x: 15.5, y: -1}
+        - {x: 14.5, y: -1}
+        - {x: 14.5, y: 4}
+        - {x: 15.5, y: 4}
+        - {x: 15.5, y: 8}
+        - {x: 14.5, y: 8}
+        - {x: 14.5, y: 9}
+        - {x: 13.5, y: 9}
+        - {x: 13.5, y: 10}
+        - {x: 9.5, y: 10}
+        - {x: 9.5, y: 9}
+        - {x: 8.5, y: 9}
+        - {x: 8.5, y: 8}
+        - {x: 7.5, y: 8}
+        - {x: 7.5, y: 2}
+        - {x: 6.5, y: 2}
+        - {x: 6.5, y: 0}
+        - {x: 5.5, y: 0}
+        - {x: 5.5, y: 2}
+        - {x: 4.5, y: 2}
+        - {x: 4.5, y: 10}
+        - {x: 3.5, y: 10}
+        - {x: 3.5, y: 11}
+        - {x: 2.5, y: 11}
+        - {x: 2.5, y: 12}
+        - {x: -2.5, y: 12}
+        - {x: -2.5, y: 11}
+        - {x: -3.5, y: 11}
+        - {x: -3.5, y: 10}
+        - {x: -4.5, y: 10}
+        - {x: -4.5, y: 2}
+        - {x: -5.5, y: 2}
+        - {x: -5.5, y: 0}
+        - {x: -6.5, y: 0}
+        - {x: -6.5, y: 2}
+        - {x: -7.5, y: 2}
+        - {x: -7.5, y: 8}
+        - {x: -8.5, y: 8}
+        - {x: -8.5, y: 9}
+        - {x: -9.5, y: 9}
+        - {x: -9.5, y: 10}
+        - {x: -13.5, y: 10}
+        - {x: -13.5, y: 9}
+        - {x: -14.5, y: 9}
+        - {x: -14.5, y: 8}
+        - {x: -15.5, y: 8}
+        - {x: -15.5, y: 4}
+        - {x: -14.5, y: 4}
+        - {x: -14.5, y: -1}
+        - {x: -15.5, y: -1}
+        - {x: -15.5, y: -6}
+        - {x: -14.5, y: -6}
+        - {x: -14.5, y: -7}
+        - {x: -13.5, y: -7}
+        - {x: -13.5, y: -9}
+        - {x: -12.5, y: -9}
+        - {x: -12.5, y: -10}
+        - {x: -11.5, y: -10}
+        - {x: -11.5, y: -11}
+        - {x: -7.5, y: -11}
+        - {x: -7.5, y: -12}
+        - {x: 7.5, y: -12}
+      tessellationDetail: 1
+      bones: []
+      spriteID: cfd7984e5fd7b1ed0800000000000000
+      internalID: -2442219877863686660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 17_Anchor
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 51
+        width: 40
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 14, y: -1}
+        - {x: 14, y: -2}
+        - {x: 13, y: -2}
+        - {x: 13, y: -3}
+        - {x: 12, y: -3}
+        - {x: 12, y: -4}
+        - {x: 11, y: -4}
+        - {x: 11, y: -5}
+        - {x: 10, y: -5}
+        - {x: 10, y: -9}
+        - {x: 8, y: -9}
+        - {x: 8, y: -10}
+        - {x: 4, y: -10}
+        - {x: 4, y: -9}
+        - {x: 3, y: -9}
+        - {x: 3, y: 2}
+        - {x: 7, y: 2}
+        - {x: 7, y: 1}
+        - {x: 9, y: 1}
+        - {x: 9, y: 0}
+        - {x: 13, y: 0}
+        - {x: 13, y: 1}
+        - {x: 15, y: 1}
+        - {x: 15, y: 3}
+        - {x: 16, y: 3}
+        - {x: 16, y: 7}
+        - {x: 15, y: 7}
+        - {x: 15, y: 9}
+        - {x: 13, y: 9}
+        - {x: 13, y: 10}
+        - {x: 9, y: 10}
+        - {x: 9, y: 9}
+        - {x: 7, y: 9}
+        - {x: 7, y: 8}
+        - {x: 3, y: 8}
+        - {x: 3, y: 10}
+        - {x: 4, y: 10}
+        - {x: 4, y: 11}
+        - {x: 5, y: 11}
+        - {x: 5, y: 12}
+        - {x: 6, y: 12}
+        - {x: 6, y: 18}
+        - {x: 5, y: 18}
+        - {x: 5, y: 19}
+        - {x: 4, y: 19}
+        - {x: 4, y: 20}
+        - {x: 3, y: 20}
+        - {x: 3, y: 21}
+        - {x: -3, y: 21}
+        - {x: -3, y: 20}
+        - {x: -4, y: 20}
+        - {x: -4, y: 19}
+        - {x: -5, y: 19}
+        - {x: -5, y: 18}
+        - {x: -6, y: 18}
+        - {x: -6, y: 12}
+        - {x: -5, y: 12}
+        - {x: -5, y: 11}
+        - {x: -4, y: 11}
+        - {x: -4, y: 10}
+        - {x: -3, y: 10}
+        - {x: -3, y: 8}
+        - {x: -7, y: 8}
+        - {x: -7, y: 9}
+        - {x: -9, y: 9}
+        - {x: -9, y: 10}
+        - {x: -13, y: 10}
+        - {x: -13, y: 9}
+        - {x: -15, y: 9}
+        - {x: -15, y: 7}
+        - {x: -16, y: 7}
+        - {x: -16, y: 3}
+        - {x: -15, y: 3}
+        - {x: -15, y: 1}
+        - {x: -13, y: 1}
+        - {x: -13, y: 0}
+        - {x: -9, y: 0}
+        - {x: -9, y: 1}
+        - {x: -7, y: 1}
+        - {x: -7, y: 2}
+        - {x: -3, y: 2}
+        - {x: -3, y: -9}
+        - {x: -4, y: -9}
+        - {x: -4, y: -10}
+        - {x: -8, y: -10}
+        - {x: -8, y: -9}
+        - {x: -10, y: -9}
+        - {x: -10, y: -8}
+        - {x: -9, y: -8}
+        - {x: -9, y: -6}
+        - {x: -10, y: -6}
+        - {x: -10, y: -5}
+        - {x: -11, y: -5}
+        - {x: -11, y: -4}
+        - {x: -12, y: -4}
+        - {x: -12, y: -3}
+        - {x: -13, y: -3}
+        - {x: -13, y: -2}
+        - {x: -14, y: -2}
+        - {x: -14, y: -1}
+        - {x: -19, y: -1}
+        - {x: -19, y: -4}
+        - {x: -20, y: -4}
+        - {x: -20, y: -10}
+        - {x: -19, y: -10}
+        - {x: -19, y: -11}
+        - {x: -16, y: -11}
+        - {x: -16, y: -12}
+        - {x: -15, y: -12}
+        - {x: -15, y: -13}
+        - {x: -14, y: -13}
+        - {x: -14, y: -14}
+        - {x: -13, y: -14}
+        - {x: -13, y: -15}
+        - {x: -11, y: -15}
+        - {x: -11, y: -16}
+        - {x: -7, y: -16}
+        - {x: -7, y: -17}
+        - {x: -5, y: -17}
+        - {x: -5, y: -18}
+        - {x: -4, y: -18}
+        - {x: -4, y: -19}
+        - {x: -2, y: -19}
+        - {x: -2, y: -20}
+        - {x: -1, y: -20}
+        - {x: -1, y: -21}
+        - {x: 1, y: -21}
+        - {x: 1, y: -20}
+        - {x: 2, y: -20}
+        - {x: 2, y: -19}
+        - {x: 4, y: -19}
+        - {x: 4, y: -18}
+        - {x: 5, y: -18}
+        - {x: 5, y: -17}
+        - {x: 7, y: -17}
+        - {x: 7, y: -16}
+        - {x: 11, y: -16}
+        - {x: 11, y: -15}
+        - {x: 13, y: -15}
+        - {x: 13, y: -14}
+        - {x: 14, y: -14}
+        - {x: 14, y: -13}
+        - {x: 15, y: -13}
+        - {x: 15, y: -12}
+        - {x: 16, y: -12}
+        - {x: 16, y: -11}
+        - {x: 19, y: -11}
+        - {x: 19, y: -10}
+        - {x: 20, y: -10}
+        - {x: 20, y: -4}
+        - {x: 19, y: -4}
+        - {x: 19, y: -1}
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea7a731ae1d566260800000000000000
+      internalID: 7090457049476605870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 18_Big_Cheese
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 53
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e7ae41c292d1650800000000000000
+      internalID: 6205161130892623402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Question_Small
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 1
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23c79d651264a8fe0800000000000000
+      internalID: -1186058442853745614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Question_Big
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 1
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 177844a804f537600800000000000000
+      internalID: 464819917351585649
       vertices: []
       indices: 
       edges: []
@@ -875,7 +1737,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5c72b0624e5a2bd4b8c1c1180b7cfba0
     internalID: 0
     vertices: []
     indices: 
@@ -885,37 +1747,40 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CollectiblesSheet_0: -7430232590373012128
-      CollectiblesSheet_1: 2854588750792238977
-      CollectiblesSheet_10: -1194135857921842732
-      CollectiblesSheet_11: -390012233489617894
-      CollectiblesSheet_12: -7159725001709438480
-      CollectiblesSheet_13: -1306215791597638705
-      CollectiblesSheet_14: -285608433569557498
-      CollectiblesSheet_15: 2456809602724802062
-      CollectiblesSheet_16: 4024701011163545424
-      CollectiblesSheet_17: 4093681363717190746
-      CollectiblesSheet_18: 1765286972777303176
-      CollectiblesSheet_19: 5885492515956261230
-      CollectiblesSheet_2: 7284404409965308511
-      CollectiblesSheet_20: -2422217422166677108
-      CollectiblesSheet_21: 2711119271334374645
-      CollectiblesSheet_22: -1183969657783245720
-      CollectiblesSheet_23: -8027080116225335395
-      CollectiblesSheet_24: 4530772004384281800
-      CollectiblesSheet_25: 8066830012532281375
-      CollectiblesSheet_26: 4755928347370340121
-      CollectiblesSheet_27: 4584269647629967417
-      CollectiblesSheet_28: -1129769973980735059
-      CollectiblesSheet_29: 5658969244528640287
-      CollectiblesSheet_3: 6203172883292149034
-      CollectiblesSheet_30: -1965756242794700216
-      CollectiblesSheet_4: -2678456949004513337
-      CollectiblesSheet_5: -1203429875387320353
-      CollectiblesSheet_6: 600384562254999660
-      CollectiblesSheet_7: -756039040138083409
-      CollectiblesSheet_8: -5725149460223656783
-      CollectiblesSheet_9: 7012536240253281601
+      0_Basic_Blue: -4324259624441154991
+      0_Basic_Green: 4329557248775066552
+      0_Basic_Lime: -2080953342092533204
+      0_Basic_Orange: -6459992370479018294
+      0_Basic_Pink: 4655124273466870892
+      0_Basic_Purple: 3365961050790459659
+      0_Basic_Red: 4197539941672997643
+      0_Basic_White: -8063128728294868600
+      0_Basic_Yellow: 2179105191637409462
+      10_Ton: 1035024016552087793
+      11_Hollow_Knight: 1934391372359886036
+      12_8_Pool: -6848189139023306445
+      13_Strawberry: 1453646314353972264
+      14_Anvil: 5828025089463057091
+      15_Sword: 1374012412870843984
+      16_Crown: -2442219877863686660
+      17_Anchor: 7090457049476605870
+      18_Big_Cheese: 6205161130892623402
+      1_Plushie_Bear: -244442310143076134
+      2_Plushie_Penguin: -213224734551553373
+      3_Plushie_Lion: 5772938569669812353
+      4_Earth: -1795138870264451279
+      5_Cool_Star: 8538728098335479527
+      6_Hourglass: -4847412661222705506
+      7_Pocket_Clock: 267011686346382553
+      8_Mushroom_Red: 2724117425149358729
+      9_Mushroom_Blue: -5594115679521089895
+      Jupiter: 8944395722741047652
+      Mars: 2857445295621538058
+      Mercury: -1815980470170483550
+      Moon: -3633134607020874915
+      Question_Big: 464819917351585649
+      Question_Small: -1186058442853745614
+      qBasic_Orange: -6459992370479018294
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

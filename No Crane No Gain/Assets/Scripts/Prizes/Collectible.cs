@@ -6,5 +6,5 @@ public class Collectible : MonoBehaviour
 
         [SerializeField] public int ID;
         [SerializeField] public int value; 
-        [SerializeField] public int habilityPointsValue;
+        [SerializeField] public int habilityPointsValue = 1;
 }
