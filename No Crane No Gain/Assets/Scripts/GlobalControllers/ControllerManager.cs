@@ -55,9 +55,9 @@ public class ControllerManager : Singleton<ControllerManager>
 
     [Space(10)]
     [Header("TIMINGS")]
-    [SerializeField] private int highlightsFreq = 60;
-    [SerializeField] private float transitionTime = 1.0f;
-    [SerializeField] private float timeBeforeClosing = 0.5f;
+    [SerializeField] private int highlightsFreq;
+    [SerializeField] private float transitionTime;
+    [SerializeField] private float timeBeforeClosing;
 
 
     private States currState;
@@ -108,17 +108,14 @@ public class ControllerManager : Singleton<ControllerManager>
     {
 
         configureHighlight();
-        checkButtonPressDown();
+
 
 
         if (currState != States.NOT_PLAYING)
         {
             updateStick();
         }
-        /*
-        bool isActionPressed = (playButtonScript.state == PlayButton.e_ButtonStates.released) || 
-            Input.GetKeyDown(KeyCode.Space) || 
-            Input.GetKeyUp(KeyCode.Mouse2);*/
+        
 
         switch (currState)
         {
@@ -129,7 +126,38 @@ public class ControllerManager : Singleton<ControllerManager>
                     coinTriggerScript.state = CoinTrigger.e_TriggerStates.LOCKED;
                     currState = States.PLAYING;
                 }
-                break;       
+                break;
+
+            case States.PLAYING:
+                if (isActionPressed())
+                {
+                    if (isClosed && !isLocked)
+                    {
+                        StartCoroutine(OpenClaw());
+                    }
+                    else if (!isLocked)
+                    {
+                        rope.ropeDown();
+                        currState = States.CRANE_DOWN;
+                    }
+                }
+                break;
+
+            case States.CRANE_DOWN:
+                
+                if ((isActionPressed() || rope.isWaiting()) && !isLocked)
+                {
+                    StartCoroutine(CloseClaw());
+                }
+                break;
+
+            case States.CRANE_UP:
+                if (rope.isWaiting() && isActionPressed())
+                {
+                    
+                    currState = States.FINISHED;
+                }
+                break;
 
             case States.FINISHED:
                 if (!isLocked)
@@ -143,6 +171,12 @@ public class ControllerManager : Singleton<ControllerManager>
 
         }
 
+    }
+
+
+    private bool isActionPressed()
+    {
+        return playButtonScript.state == PlayButton.e_ButtonStates.released;
     }
 
     void configureHighlight()
@@ -176,59 +210,12 @@ public class ControllerManager : Singleton<ControllerManager>
     }
     
         
-    /***
-    *
-    *   checkButtonPressDown() Comprueba si el Botón del gamepad ha sido pulsado
-    *   observando el cambio en la bariable del botón "state".
-    *   
-    *   Si el estado del boton se muestra en "release", eso significa un cambio de fase.
-    *   Los diferentes estados están descritos arriba del todo, y este método solo será 
-    *   vigente cuando checkCoinTrigger() cambie el estado a STARTED
-    */
-    void checkButtonPressDown()
-    {
-        if(playButtonScript.state != PlayButton.e_ButtonStates.released ) {return;}
 
-        switch(currState)
-        {
-            case States.PLAYING:
-                
-                    if (isClosed && !isLocked)
-                    {
-                        StartCoroutine(OpenClaw());
-                    }
-                    else if (!isLocked)
-                    {
-                        rope.ropeDown();
-                        currState = States.CRANE_DOWN;
-                    }
-                
-                break;
-
-            case States.CRANE_DOWN:
-                if (rope.isWaiting() && !isLocked)
-                {
-                    StartCoroutine(CloseClaw());
-                }
-                break;
-
-            case States.CRANE_UP:
-                if (rope.isWaiting())
-                {
-                    currState = States.FINISHED;
-                }
-                break;
-        }
-
-        //Debug.Log(currState);
-
-    }
-    
 
 
     void updateStick()
     {
-        // I
+        
         if (Input.GetKey("a") || Input.GetButton("Fire1")) 
         {
             controllerStickSprite.sprite = controllerStickScript.Sprites[1];
@@ -259,7 +246,7 @@ public class ControllerManager : Singleton<ControllerManager>
         // set the trolley Velocity to 0 to lock the movement of the claw
         trolleyVelocity = trolleyScript.velocity;
         trolleyScript.velocity = 0;
-        //clawScript.isReady = false;
+        
     }
 
     void unlockCrane()
@@ -267,7 +254,7 @@ public class ControllerManager : Singleton<ControllerManager>
         // set the trolley Velocity to the startup velocity 
         trolleyVelocity = trolleyScript.velocitySecondary;
         trolleyScript.velocity = trolleyVelocity;
-        //clawScript.isReady = true;
+        
     }
     
 

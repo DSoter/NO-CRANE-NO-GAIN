@@ -1595,9 +1595,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5a455ec66efdaa85960a8e4044a36fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 788712228}
-  claw: {fileID: 3779452693252850531}
-  highlightsFreq: 50
+  playButtonScript: {fileID: 6017658517934991533}
+  coinTriggerScript: {fileID: 6017658519104873396}
+  controllerStickScript: {fileID: 473211698}
+  controllerStickSprite: {fileID: 473211696}
+  coinHighlight: {fileID: 1797873323}
+  rope: {fileID: 5391831263336707803}
+  trolleyScript: {fileID: 4255741438196727136}
+  leftHinge: {fileID: 2722424583651315182}
+  rightHinge: {fileID: 5864093161736556138}
+  highlightsFreq: 60
+  transitionTime: 1
+  timeBeforeClosing: 0.5
 --- !u!1 &1140641704
 GameObject:
   m_ObjectHideFlags: 0
