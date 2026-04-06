@@ -3079,7 +3079,7 @@ GameObject:
   - component: {fileID: 8405111900735743089}
   - component: {fileID: 2385231076259485415}
   - component: {fileID: 3000076750577994157}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3205,8 +3205,8 @@ Transform:
   m_GameObject: {fileID: 3867923676582960804}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.529231, y: -9.000322, z: 0}
-  m_LocalScale: {x: 14.3, y: 0.1, z: 1}
+  m_LocalPosition: {x: 11.4304, y: -8.9619, z: 0}
+  m_LocalScale: {x: 14.49734, y: 0.023196807, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4195218891342592259}
@@ -3367,7 +3367,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4195218891342592259}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Cage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3387,7 +3387,7 @@ GameObject:
   - component: {fileID: 1499014459987474663}
   - component: {fileID: 3247727851283948096}
   - component: {fileID: 4255741438196727136}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Trolley
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3523,7 +3523,7 @@ GameObject:
   - component: {fileID: 1924632306931318498}
   - component: {fileID: 4677286675021548302}
   - component: {fileID: 7736521324130220460}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3629,7 +3629,7 @@ GameObject:
   - component: {fileID: 3238919245319297130}
   - component: {fileID: 5207180098731377213}
   - component: {fileID: 8994683628071586510}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4480,7 +4480,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9214911774882711359}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Claw
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4498,7 +4498,7 @@ GameObject:
   - component: {fileID: 386226814619225240}
   - component: {fileID: 5022243450448753039}
   - component: {fileID: 494598634890766325}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4609,7 +4609,7 @@ GameObject:
   - component: {fileID: 8743270125170768152}
   - component: {fileID: 221320855140785920}
   - component: {fileID: 2766637360056604676}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4681,7 +4681,7 @@ GameObject:
   - component: {fileID: 7459554712714107849}
   - component: {fileID: 9104454667148727089}
   - component: {fileID: 5391831263336707803}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ClawAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4913,7 +4913,7 @@ GameObject:
   - component: {fileID: 4536051612803855471}
   - component: {fileID: 158140451404968998}
   - component: {fileID: 8630987388179081211}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Square (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6585,7 +6585,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4517083515676071325}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68594bc9c94d84e46967c9946c3759f6, type: 3}
   m_Name: 
