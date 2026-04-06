@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 562709850480604356}
   - component: {fileID: 3537676335085653427}
   - component: {fileID: 6704397857137403237}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 13_Strawberry
   m_TagString: Untagged
   m_Icon: {fileID: 0}

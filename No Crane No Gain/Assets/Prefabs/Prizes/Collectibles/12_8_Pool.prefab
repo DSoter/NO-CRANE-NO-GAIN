@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4741130584613808998}
   - component: {fileID: 7344284358712775975}
   - component: {fileID: 8382416731463284781}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 12_8_Pool
   m_TagString: Untagged
   m_Icon: {fileID: 0}

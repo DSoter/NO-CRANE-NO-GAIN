@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2502044272768605880}
   - component: {fileID: 9142572129793703633}
   - component: {fileID: 5408453685750493631}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 6_Hourglass
   m_TagString: Untagged
   m_Icon: {fileID: 0}

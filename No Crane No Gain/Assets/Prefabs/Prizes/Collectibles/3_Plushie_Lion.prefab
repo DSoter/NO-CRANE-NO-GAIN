@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2512257780378110027}
   - component: {fileID: 4175529371041384178}
   - component: {fileID: 9091534443928304187}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 3_Plushie_Lion
   m_TagString: Untagged
   m_Icon: {fileID: 0}

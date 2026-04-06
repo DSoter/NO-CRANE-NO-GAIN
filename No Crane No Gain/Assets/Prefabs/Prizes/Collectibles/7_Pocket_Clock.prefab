@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1673796149341313409}
   - component: {fileID: 2839005249440840418}
   - component: {fileID: 6034721248886477607}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: 7_Pocket_Clock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
