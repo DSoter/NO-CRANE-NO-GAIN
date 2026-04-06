@@ -2,7 +2,7 @@
 - Project name: No Crane No Gain
 - Unity version: Unity 6000.0.52f1
 - Active game object:
-  - Name: 4_Earth
+  - Name: Basquet
   - Tag: Untagged
-  - Layer: Default
+  - Layer: Basket
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
