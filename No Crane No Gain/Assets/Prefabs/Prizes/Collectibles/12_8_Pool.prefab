@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4741130584613808998}
   - component: {fileID: 7344284358712775975}
   - component: {fileID: 8382416731463284781}
+  - component: {fileID: -384590638948529243}
   m_Layer: 3
   m_Name: 12_8_Pool
   m_TagString: Untagged
@@ -179,3 +180,30 @@ PolygonCollider2D:
       - {x: -0.21875, y: -0.40625}
       - {x: 0.21875, y: -0.40625}
   m_UseDelaunayMesh: 0
+--- !u!50 &-384590638948529243
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272569431274681470}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 6200000, guid: b80cc784a4eae0e47bc432f79f07fe9e, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
