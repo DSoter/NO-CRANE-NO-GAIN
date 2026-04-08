@@ -22,11 +22,11 @@ public class SceneManager : MonoBehaviour
     */
     private enum e_Scenes 
     {
-        MAIN_MENU,
-        MACHINE_ELECTION,
-        PAUSE,
-        PITONISE,
-        MACHINE,
+        MAIN_MENU           = 0,
+        PAUSE               = 1,
+        PITONISE            = 2,
+        MACHINE_ELECTION    = 3,
+        MACHINE             = 4,
         
     } 
 
@@ -160,31 +160,44 @@ public class SceneManager : MonoBehaviour
 
         switch(currentScene)
         {
+            // Menú principal
+            case e_Scenes.MAIN_MENU:
+            {
+                break;
+            }
+            // Menu de pausa
+            case e_Scenes.PAUSE:
+            {
+                break;
+            }
             // selección de máquinas
             case e_Scenes.MACHINE_ELECTION:
             {
                 selectedMachine = e_MachineNumber.MACHINE1;
+                // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
                 {
                     StartLoop();
                 }
                 break;
             }
-            // escena de la máquina
+            // Escena de la máquina donde ocurre el game loop
             case e_Scenes.MACHINE:
             {
-                //if (prevScene == e_Scenes.MACHINE_ELECTION ) {StartLoop();}
-                //StartLoop();
-                //CheckEndLoopButton();
+                
+
                 break;
             }
             case e_Scenes.PITONISE:
             {
                 Debug.Log("Loop Ended");
+                EnableScene(Scenes[(int) e_Scenes.PITONISE]);
+
                 break;
             }
         }
 
+        // Si está en loop, actualizar el tiempo
         if(isInLoop)
         {
             CheckTime();
@@ -321,14 +334,12 @@ public class SceneManager : MonoBehaviour
 
     
 
-
     /***
     *
     *   configureActiveAbilities() se encarga de cargar y mostrar las abilidades que el 
     *   jugador ha desbloqueado de forma permanente  
     *
     */ 
-
     void configureActiveAbilities()
     {
         foreach(KeyValuePair<ActiveAbility.e_AbilityID, GameObject> active in activeAbilities)
@@ -348,12 +359,6 @@ public class SceneManager : MonoBehaviour
             }
         }
         
-    }
-
-    void CheckEndLoopButton()
-    {
-        if( endLoopScript.state != GenericButton.e_ButtonStates.released) {return;}
-        EndLoop();
     }
 
     /***

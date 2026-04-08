@@ -46,8 +46,6 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [SerializeField] GameObject SkillTreeParent;
     [SerializeField] GameObject buttonPrefav;
 
-    [SerializeField] float angleOffset;
-    [SerializeField] float distanceOffset;
  
     [SerializeField] SceneManager sceneScript;
 
