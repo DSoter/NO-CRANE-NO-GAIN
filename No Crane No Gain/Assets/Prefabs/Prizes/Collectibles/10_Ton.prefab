@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5849559293049755614}
   - component: {fileID: 6986937033477123904}
   - component: {fileID: 1371092466025185996}
+  - component: {fileID: -1104703073839254828}
   m_Layer: 3
   m_Name: 10_Ton
   m_TagString: Untagged
@@ -175,3 +176,30 @@ PolygonCollider2D:
       - {x: -0.4375, y: -0.4375}
       - {x: 0.4375, y: -0.4375}
   m_UseDelaunayMesh: 0
+--- !u!50 &-1104703073839254828
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976137315609211936}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 6200000, guid: b80cc784a4eae0e47bc432f79f07fe9e, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
