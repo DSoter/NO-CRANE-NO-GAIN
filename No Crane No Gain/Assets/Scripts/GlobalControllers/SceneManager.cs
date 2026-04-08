@@ -90,6 +90,7 @@ public class SceneManager : MonoBehaviour
 
     [Header("Skills")]
 
+    [SerializeField] bool isFirstMachineUnlocked;
     [SerializeField] bool isLastMinuteUnlocked;
     [SerializeField] bool isBonusTimeUnlocked;
     [SerializeField] bool isMagnetUnlocked;
@@ -488,5 +489,34 @@ public class SceneManager : MonoBehaviour
             habilityPoints += hpValue;
         }
         currentMoney += moneyValue;
+    }
+
+
+    public void unlockHability(int skill_ID, int skill_cost)
+    {
+
+        // CADA HABILIDAD EN EL ARBOL DE HABILIDADES TIENE UN ID
+        // CHECKEAR "defaultSkillTree.json" en el directorio
+        // "Assets/Resources/Persistence/SkillTree/defaultSkillTree.json"
+        switch(skill_ID)
+        {   
+            // SKILL 1
+            case 1:
+                {
+                    isFirstMachineUnlocked = true;
+                    break;
+                }
+            default: 
+                {
+                    Debug.Log("Skill Not Implemented");
+                    break;
+                }
+        }
+
+    }
+
+    public int GetHabilityPoints()
+    {
+        return habilityPoints;
     }
 }

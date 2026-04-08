@@ -1,0 +1,100 @@
+{
+    "skills": [
+        {
+            "name": "FreeMachine",
+            "description": "La Primera Máquina pasa a no costar dinero",
+            "position": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "ID": 1,
+            "adyacentSkillIDs": [
+                2,
+                6,
+                7
+            ],
+            "maxLevel": 1,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "blablabla",
+            "position": [
+                -2.6079187393188478,
+                0.8731248378753662,
+                0.0
+            ],
+            "ID": 2,
+            "adyacentSkillIDs": [
+                5
+            ],
+            "maxLevel": 3,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "blablabla",
+            "position": [
+                3.480210304260254,
+                1.577082633972168,
+                0.0
+            ],
+            "ID": 5,
+            "adyacentSkillIDs": [],
+            "maxLevel": 3,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "blablabla",
+            "position": [
+                1.0845832824707032,
+                2.317187786102295,
+                0.0
+            ],
+            "ID": 6,
+            "adyacentSkillIDs": [],
+            "maxLevel": 3,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "blablabla",
+            "position": [
+                0.1814556121826172,
+                -2.3410465717315676,
+                0.0
+            ],
+            "ID": 7,
+            "adyacentSkillIDs": [],
+            "maxLevel": 3,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "blablabla",
+            "position": [
+                -2.4194858074188234,
+                -1.7278164625167847,
+                0.0
+            ],
+            "ID": 8,
+            "adyacentSkillIDs": [],
+            "maxLevel": 3,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false
+        }
+    ]
+}
