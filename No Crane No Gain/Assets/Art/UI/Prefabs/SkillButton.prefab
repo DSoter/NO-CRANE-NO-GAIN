@@ -158,10 +158,36 @@ MonoBehaviour:
   isUnlocked: 0
   onReleaseEnter:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11500000, guid: e850e398f0c535d3f8e1aad0214592cf, type: 3}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onHoverEnter:
     m_PersistentCalls:
-      m_Calls: []
-  defaultSprite: {fileID: 0}
-  sprites: []
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  defaultSprite: {fileID: 6768575779816122371, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+  sprites:
+  - {fileID: 6768575779816122371, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+  - {fileID: -6177080119924875401, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   state: 0

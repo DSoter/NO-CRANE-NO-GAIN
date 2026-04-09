@@ -29,7 +29,7 @@ public class SkillButton : MonoBehaviour
     [Header("EVENTS")]
     [Header("OnRelease")]
     [SerializeField] UnityEvent<int, int> onReleaseEnter; 
-    [SerializeField] UnityEvent onHoverEnter; 
+    [SerializeField] UnityEvent<GameObject> onHoverEnter; 
 
     [SerializeField] Sprite defaultSprite;
     [SerializeField] Sprite[] sprites; // Differents types of sprites for diferent states
@@ -55,7 +55,7 @@ public class SkillButton : MonoBehaviour
 
     void OnMouseOver()
     {
-        onHoverEnter?.Invoke();
+        onHoverEnter?.Invoke(transform.gameObject);
         // on click 
         if(Input.GetButton("Fire1"))
         {
