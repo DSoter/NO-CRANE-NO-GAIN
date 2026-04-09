@@ -177,6 +177,7 @@ public class SceneManager : MonoBehaviour
                 // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
                 {
+                    Debug.Log("Start Loop");
                     StartLoop();
                 }
                 break;
@@ -190,8 +191,14 @@ public class SceneManager : MonoBehaviour
             }
             case e_Scenes.PITONISE:
             {
-                Debug.Log("Loop Ended");
-                EnableScene(Scenes[(int) e_Scenes.PITONISE]);
+                // Solo se ejecuta cuando se cambia de escena
+                if(prevScene == e_Scenes.MACHINE)
+                {
+                    changeScene(e_Scenes.PITONISE);
+
+                    Debug.Log("Loop Ended");
+                    EnableScene(Scenes[(int) e_Scenes.PITONISE]);
+                }
 
                 break;
             }
@@ -373,7 +380,9 @@ public class SceneManager : MonoBehaviour
         changeScene(e_Scenes.MACHINE);
         isInLoop = true; 
 
+        // Muestra la UI del juego y habilita la escena de las máquinas, y la máquina que se ha seleccionado
         EnableUI(); 
+        EnableScene(Scenes[(int)e_Scenes.MACHINE]);
         EnableScene(Machines[(int)selectedMachine]);
 
         currentTime = startingTime * startingTimeMultiplier;

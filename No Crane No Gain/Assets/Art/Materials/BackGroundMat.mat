@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: BackGroundMat
-  m_Shader: {fileID: -6465566751694194690, guid: a02a2dc3d61daad83a123813b4b3186c, type: 3}
+  m_Shader: {fileID: 4800000, guid: 8c308b8f0f69bc5e2903644e480d949e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -54,15 +54,26 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Amplitude: 0.6
     - _EnableExternalAlpha: 0
+    - _Frequency: 8
+    - _LineThickness: 0.18
+    - _PixelSize: 70
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _Speed: 1.5
+    - _Steps: 3
+    - _WaveCount: 3
     - _ZWrite: 0
     - _amplitude: 0
     - _frequenzy: 0
     - _speed: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ColorA: {r: 0, g: 0, b: 0, a: 1}
+    - _ColorB: {r: 1, g: 0, b: 0, a: 1}
+    - _ColorBg: {r: 0.38679248, g: 0.0018244971, b: 0.22638904, a: 1}
+    - _ColorLine: {r: 0.16862746, g: 0.078431375, b: 0.1659232, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
