@@ -404,6 +404,7 @@ public class SceneManager : MonoBehaviour
         isInLoop = false;
 
         DisableUI();
+        DisableScene(Scenes[(int)e_Scenes.MACHINE]);
         DisableScene(Machines[(int)selectedMachine]);
 
         currentTime = 0;

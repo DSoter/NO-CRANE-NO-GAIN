@@ -34,49 +34,57 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         public Skill[] skills;
         
     }
-
+    private Skills skillTree;
 
 
     // MANAGER VARIABLES
 
-    public enum e_CursorState {
-
-        start,
-        pressed,
-        released,  
-
-    } 
-
-    private Skills skillTree;
+    [Header("REFERENCES")]
+    [Header("Json Files")]
 
     [SerializeField] string defaultSkillTreeName = "defaultSkillTree";
     [SerializeField] string saveFileName = "playerSkillTree";
 
+    [Space(10)]
+    [Header("Scene References")]
+
     [SerializeField] GameObject SkillTreeParent;
     [SerializeField] GameObject buttonPrefav;
-
- 
     [SerializeField] SceneManager sceneScript;
 
-    [SerializeField] UnityEvent<int,int> onUnlokedSkill;
+    [Space(10)]
+    [Header("UI Interface")]
 
     [SerializeField] TextMeshProUGUI SkillNameText;
     [SerializeField] TextMeshProUGUI SkillDescriptionText;
     [SerializeField] TextMeshProUGUI SkillCostText;
 
-    [SerializeField] float velocity = 3.0f;
+    //////////////////////////////////////////////////////
+
+    [Space(20)]
+    [Header("PARAMETERS")]
+
+    [SerializeField] float s_ScrollVelocity = 3.0f;
+
+    /////////////////////////////////////////////////////
+
+    [Space(20)]
+    [Header("EVENTS")]
+    [SerializeField] UnityEvent<int,int> onUnlokedSkill;
+
+    ////////////////////////////////////////////////////
+    
+    // Private Variables
 
     // Diccionario utilidad para la creación del arbol de habilidades (DSF)
-    Dictionary<int, bool> visited = new Dictionary<int,bool>();
-
+    private Dictionary<int, bool> visited = new Dictionary<int,bool>();
     // Diccionario que relaciona los ids de las habilidades con su gameobject
-    Dictionary<int, GameObject> gameObjects = new Dictionary<int, GameObject>();    
-
-
-    private e_CursorState cursorState = e_CursorState.start;
+    //private Dictionary<int, GameObject> gameObjects = new Dictionary<int, GameObject>();    
 
     private Vector3 current_mousePos = new Vector3(0.0f,0.0f,0.0f);
     private Vector3 prev_mousePos = new Vector3(0.0f,0.0f,0.0f);
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -97,7 +105,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         {
             Vector3 current_world_mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector3 prev_world_mousePos = Camera.main.ScreenToWorldPoint(prev_mousePos);
-            
+
             Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
 
             Debug.Log("Current Pos: " + current_world_mousePos + "\nPrevious Pos: " + prev_world_mousePos + "\nOffset: " + offset);
@@ -111,23 +119,23 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             // Movimiento hacia arriba
             if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow))
             {
-                SkillTreeParent.transform.position += new Vector3(0.0f, velocity * Time.deltaTime, 0.0f);
+                SkillTreeParent.transform.position += new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
             }
             // Hacia abajo
             if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow))
             {
-                SkillTreeParent.transform.position -= new Vector3(0.0f, velocity * Time.deltaTime, 0.0f);
+                SkillTreeParent.transform.position -= new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
             }
             // izquierda
             if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow))
             {
-                SkillTreeParent.transform.position -=  new Vector3(velocity * Time.deltaTime, 0.0f, 0.0f);
+                SkillTreeParent.transform.position -=  new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
 
             }
             // derecha
             if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow))
             {
-                SkillTreeParent.transform.position += new Vector3(velocity * Time.deltaTime, 0.0f, 0.0f);
+                SkillTreeParent.transform.position += new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
 
             }
         }
@@ -171,15 +179,6 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
                 skillTree = JsonUtility.FromJson<Skills>(saveFile.text);
             }
         }
-
-        
-        foreach (Skill skill in skillTree.skills)
-        {
-
-            visited[skill.ID] = false;
-            //Debug.Log("Name: " + skill.name + " ID: " + skill.ID + " MaxLevel: " + skill.maxLevel);
-        }
-
     }
 
     /***
@@ -208,6 +207,13 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     */ 
     void CreateSkillTree()
     {
+        foreach (Skill skill in skillTree.skills)
+        {
+
+            visited[skill.ID] = false;
+            //Debug.Log("Name: " + skill.name + " ID: " + skill.ID + " MaxLevel: " + skill.maxLevel);
+        }
+
         // Recorre todas las habilidades
         foreach(Skill skill in skillTree.skills)
         {
