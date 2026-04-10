@@ -550,8 +550,6 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
             }
         }
-        
-
     }
 
 

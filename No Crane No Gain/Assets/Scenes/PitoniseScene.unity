@@ -189,7 +189,7 @@ MonoBehaviour:
   SkillDescriptionText: {fileID: 1712383334}
   SkillCostText: {fileID: 183322359}
   s_freeHabilities: 1
-  s_ScrollVelocity: 3
+  s_ScrollVelocity: 10
   onUnlokedSkill:
     m_PersistentCalls:
       m_Calls: []
@@ -370,6 +370,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 683596062060126480, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.1951447
+      objectReference: {fileID: 0}
+    - target: {fileID: 683596062060126480, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.175406
+      objectReference: {fileID: 0}
     - target: {fileID: 907230062825149785, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -408,6 +416,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 907230062825149785, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153225231128824495, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153225231128824495, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1153225231128824495, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2774287743723199163, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
