@@ -25,7 +25,11 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         public int currentLevel;
         public int cost;
 
+        
         public bool isUnlocked;
+        public bool isUnlockable;
+        public bool isVisible;
+
     }
 
     [System.Serializable]
@@ -50,6 +54,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     [SerializeField] GameObject SkillTreeParent;
     [SerializeField] GameObject buttonPrefav;
+    [SerializeField] GameObject skillLevelPrefav;
     [SerializeField] SceneManager sceneScript;
 
     [Space(10)]
@@ -77,9 +82,9 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     // Private Variables
 
     // Diccionario utilidad para la creación del arbol de habilidades (DSF)
-    private Dictionary<int, bool> visited = new Dictionary<int,bool>();
-    // Diccionario que relaciona los ids de las habilidades con su gameobject
-    //private Dictionary<int, GameObject> gameObjects = new Dictionary<int, GameObject>();    
+    [HideInInspector] public Dictionary<int, bool> visited = new Dictionary<int,bool>();
+    // Diccionario que relaciona los ids de las habilidades con el script de su gameobject
+    [HideInInspector] public Dictionary<int, SkillButton> gameObjects = new Dictionary<int, SkillButton>();    
 
     private Vector3 current_mousePos = new Vector3(0.0f,0.0f,0.0f);
     private Vector3 prev_mousePos = new Vector3(0.0f,0.0f,0.0f);
@@ -285,9 +290,12 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     {
         //Debug.Log(offset);
         Vector3 skillPos = new Vector3(skill.position[0], skill.position[1], skill.position[2]);
-        GameObject obj = Instantiate(buttonPrefav, skillPos, Quaternion.identity, SkillTreeParent.transform);
-        SkillButton script = obj.GetComponent<SkillButton>();
+        
+        GameObject skillObj = Instantiate(buttonPrefav, skillPos, Quaternion.identity, SkillTreeParent.transform);
+        
+        SkillButton script = skillObj.GetComponent<SkillButton>();
 
+        // Configura el botón para que contenga la información de la habilidad
         script.m_name           = skill.name;
         script.description      = skill.description;
         script.position         = skill.position;
@@ -297,6 +305,40 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         script.currentLevel     = skill.currentLevel;
         script.cost             = skill.cost;
         script.isUnlocked       = skill.isUnlocked;
+        script.isUnlockable     = skill.isUnlockable;
+        script.isVisible        = skill.isVisible;
+
+        // configuación visual del botón 
+
+        if(!script.isVisible)
+        {
+            skillObj.SetActive(false);
+        }
+        script.idleSprite = 2;
+        script.pressedSprite = 3;
+        script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+
+
+        // Configuracion visual de los botones que representan los niveles de la habilidad
+        List<MultiSprite> auxList = new List<MultiSprite>();
+        for(int i = 1; i <= script.maxLevel; i++ ) // [1, maxLevel]
+        {
+            // TODO --> Calcular el offset para que aparezcan al rededor del botón
+
+            Vector3 childPos = new Vector3(0.0f,0.0f,0.0f);
+            childPos = skillPos; // Cambiar
+
+            // Crea el objeto que representa un nivel de la habilidad
+            GameObject child = Instantiate(skillLevelPrefav, childPos, Quaternion.identity, skillObj.transform); 
+
+            MultiSprite child_Script = child.GetComponent<MultiSprite>();
+            auxList.Add(child_Script);
+        }  
+        script.skillLevels = auxList.ToArray();
+
+        // añadir el script a el diccionario gameObjects
+        gameObjects[skill.ID] = script;
+
     }
 
     /***
@@ -305,14 +347,20 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *   la pitonisa. Este método se encarga de mostrar todos los gameobjects (botones) que representarán 
     *   a las habilidades desbloqueadas, o las cercanas.
     *
-    +   Basicamente Recorre la lista global "skillTree" en busca de habilidades desbloqueadas. Si encuentra
-    *   una habilidad desbloqueada, tambien mostrara todas sus habilidades adyacentes para que sean visibles.
-    *   El resto de habilidades que no estén habilitadas quedarán inhabilitadas. 
+    *   Basicamente Recorre el diccionario gameObjects y lee el estado de cada habilidad en busca de habilidades desbloqueadas.
+    *   Si encuentra una habilidad desbloqueada o desbloqueable, tambien mostrará todas sus habilidades adyacentes para que sean visibles.
+    *   El resto de habilidades que no estén habilitadas no se mostrarán. 
     *
     */
     void DrawSkillTree()
     {
+        foreach(Skill skill in skillTree.skills)
+        {
+            SkillButton reference = gameObjects[skill.ID];
 
+            if(reference.isVisible) {reference.gameObject.SetActive(true);}
+            else {reference.gameObject.SetActive(false);}
+        }
     }
 
 
@@ -325,40 +373,85 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     public void TryUnlockSkill(int skill_ID, int skill_cost)
     {
-        // Recorre el array de skills en busqueda del ID del skill
-        foreach(Skill skill in skillTree.skills)
-        {
-            if (skill.ID == skill_ID && !skill.isUnlocked)
-            {   
-                // si el coste de la habilidad es menor que la cantidad de
-                // puntos de habilidades disponibles se desbloquea la habilidad
-                if( skill_cost <= sceneScript.GetHabilityPoints())
+        // Recupera la referencia al botón skill  
+        SkillButton skill = gameObjects[skill_ID];
+
+        // Si es POSIBLE desbloquearla Y (el nivel de la habilidad es menor que su nivel máximo (nivel 0 es bloqueada))
+        if (skill.isUnlockable && (skill.currentLevel < skill.maxLevel))
+        {   
+            
+            // si el coste de la habilidad es menor que la cantidad de
+            // puntos de habilidades disponibles se desbloquea la habilidad
+            if( skill_cost <= sceneScript.GetHabilityPoints())
+            {
+                // si la habilidad no habia sido desbloqueada
+                if(!skill.isUnlocked)
                 {
+
                     skill.isUnlocked = true;
-                    onUnlokedSkill?.Invoke(skill_ID, skill_cost);
-                    
 
-                    // TODO
-                    // Hacer el sonido de desbloqueado
-                    // Cambiar el sprite del botón para mostrar que está desbloqueado
+                    // cambiar el sprite del boton a los sprites de botón desbloqueado (botón amaillo)
+                    skill.currentSprite.sprite = gameObjects[skill.ID].sprites[4];
+                    skill.idleSprite = 4;
+                    skill.pressedSprite = 5;
+
+                    // muestra los nodos adyacentes a esta habilidad ( ya que en teoria están ocultos )
+                    foreach(int id in skill.adyacentSkillIDs)
+                    {
+                        
+                        gameObjects[id].isUnlockable = true;
+
+                        // actualizar los sprites del objetos al boton blanco (habilidad bloqueada, pero desbloqueable)
+                        gameObjects[id].currentSprite.sprite = gameObjects[id].sprites[0];
+                        gameObjects[id].idleSprite = 0;
+                        gameObjects[id].pressedSprite = 1;
+
+                        // mostrar los botones de las skills al rededor de esta 
+                        foreach(int _id in gameObjects[id].adyacentSkillIDs)
+                        {   
+
+                            // activar los botones para que se rendericen
+                            gameObjects[_id].gameObject.SetActive(true);
+
+                            gameObjects[_id].isVisible = true;
+                            gameObjects[_id].isUnlockable = false;
+
+                            gameObjects[_id].currentSprite.sprite = gameObjects[_id].sprites[2];
+                            gameObjects[_id].idleSprite = 2;
+                            gameObjects[_id].pressedSprite = 3;
+                        
+                        }  // Fin Foreach
+
+                    } // Fin Foreach
+        
+                } // Fin isUnloked
+
+                skill.currentLevel++;
 
 
-                } 
-                else
-                {  
-                    // TODO 
-                    // Hacer un sonido de error o algo
+                // TODO -> Actualizar los objetos que representan los niveles de la habilidad (si los hay)
+                
+                // TODO -> Hacer el sonido de desbloqueado
 
-                }
-                return;
+                // invocamos el evento 
+                onUnlokedSkill?.Invoke(skill_ID, skill_cost);
+            } 
+            else
+            {  
+                // TODO -> Hacer un sonido de error o algo
+
             }
         }
+        
 
     }
 
 
     public void ShowSkillDescription(GameObject skill_instance)
     {
+
+        // CAMBIAR -> que el evento envie solo el ID del objeto, ya que ahora almacenamos 
+        // el script en un diccionario 
         SkillButton script = skill_instance.GetComponent<SkillButton>();
 
         SkillNameText.text = script.m_name;

@@ -510,12 +510,19 @@ public class SceneManager : MonoBehaviour
     public void unlockHability(int skill_ID, int skill_cost)
     {
 
+        // podemos hacer esta operación sin comprobación ya que en el
+        // script "SkillTreeManager" (que es el que invoca este método)
+        // ya hacemos la comprobación de saber si tenemos los suficientes
+        // puntos de habilidad para desbloquear la habilidad.
+
+        habilityPoints -= skill_cost;
+        
         // CADA HABILIDAD EN EL ARBOL DE HABILIDADES TIENE UN ID
         // CHECKEAR "defaultSkillTree.json" en el directorio
         // "Assets/Resources/Persistence/SkillTree/defaultSkillTree.json"
         switch(skill_ID)
         {   
-            // SKILL 1
+            // SKILL ID -> 1
             case 1:
                 {
                     isFirstMachineUnlocked = true;

@@ -16,6 +16,10 @@ public class SkillButton : MonoBehaviour
     public int cost;
 
     public bool isUnlocked;
+    public bool isUnlockable;
+    public bool isVisible;
+
+    public MultiSprite[] skillLevels;
 
     public enum e_ButtonStates {
 
@@ -26,18 +30,31 @@ public class SkillButton : MonoBehaviour
 
     } 
 
+    // SPRITES
+    // sprite[0] --> Desbloqueable           (blanco)
+    // sprite[1] --> Desbloqueable <Pulsado> (blanco)
+    // sprite[2] --> Bloqueado               (gris)
+    // sprite[3] --> Bloqueado     <pulsado> (gris)
+    // sprite[4] --> Desbloqueado            (amarillo)
+    // sprite[5] --> Desbloqueado  <pulsado> (amarillo)
+ 
+    [SerializeField] public Sprite defaultSprite;
+    [SerializeField] public Sprite[] sprites; // Differents types of sprites for diferent states
+
+
+    [Space(20)]
     [Header("EVENTS")]
     [Header("OnRelease")]
     [SerializeField] UnityEvent<int, int> onReleaseEnter; 
     [SerializeField] UnityEvent<GameObject> onHoverEnter; 
 
-    [SerializeField] Sprite defaultSprite;
-    [SerializeField] Sprite[] sprites; // Differents types of sprites for diferent states
+    /////////////////////////////////////////
 
-    [HideInInspector]
-    public e_ButtonStates state;
+    [HideInInspector] public e_ButtonStates state;
 
-    private SpriteRenderer currentSprite;
+    [HideInInspector] public SpriteRenderer currentSprite;
+    [HideInInspector] public int idleSprite;
+    [HideInInspector] public int pressedSprite; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -45,12 +62,12 @@ public class SkillButton : MonoBehaviour
         currentSprite = GetComponent<SpriteRenderer>();  
         GetComponent<Collider2D>().enabled = true;
         state = e_ButtonStates.start; 
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        // Configurar los sprites iniciales
+        idleSprite    = 2; 
+        pressedSprite = 3;
+
+        currentSprite.sprite = sprites[idleSprite];
     }
 
     void OnMouseOver()
@@ -60,7 +77,7 @@ public class SkillButton : MonoBehaviour
         if(Input.GetButton("Fire1"))
         {
             // change state to pressed
-            currentSprite.sprite = sprites[1];
+            currentSprite.sprite = sprites[pressedSprite];
             state = e_ButtonStates.pressed;
         }
         // if only hovering
@@ -78,13 +95,17 @@ public class SkillButton : MonoBehaviour
             {
                 state = e_ButtonStates.hovering;
             }
-            currentSprite.sprite = sprites[0];
+
+            // cambia el sprite al botón por defecto (idle)
+            // si tuviesemos sprites para el stado hover, 
+            // habría que cambiarlo a ese estado 
+            currentSprite.sprite = sprites[idleSprite]; 
         }
     }   
 
     void OnMouseExit()
     {
-        currentSprite.sprite = sprites[0];
+        currentSprite.sprite = sprites[idleSprite];
 
         // if the button was pressed in the previous frame 
         // then now the button resets

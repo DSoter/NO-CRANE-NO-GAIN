@@ -24,7 +24,11 @@ public class SkillTreeEditor : MonoBehaviour
         public int currentLevel;
         public int cost;
 
+        
         public bool isUnlocked;
+        public bool isUnlockable;
+        public bool isVisible;
+
     }
 
     [System.Serializable]
@@ -43,12 +47,13 @@ public class SkillTreeEditor : MonoBehaviour
     [SerializeField] GameObject SkillTreeParent;
 
     [SerializeField] GameObject buttonPrefav;
+    [SerializeField] GameObject skillLevelPrefav;
  
     // Diccionario utilidad para la creación del arbol de habilidades (DSF)
     Dictionary<int, bool> visited = new Dictionary<int,bool>();
 
     // Diccionario que relaciona los ids de las habilidades con su gameobject
-    Dictionary<int, GameObject> gameObjects = new Dictionary<int, GameObject>();    
+    Dictionary<int, SkillButton> gameObjects = new Dictionary<int, SkillButton>();    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -130,6 +135,8 @@ public class SkillTreeEditor : MonoBehaviour
             skill.currentLevel     = skill_description.currentLevel;
             skill.cost             = skill_description.cost;
             skill.isUnlocked       = skill_description.isUnlocked;
+            skill.isUnlockable     = skill_description.isUnlockable;
+            skill.isVisible        = skill_description.isVisible;
 
             skillList.Add(skill);
 
@@ -183,10 +190,7 @@ public class SkillTreeEditor : MonoBehaviour
             {
                 visited[skill.ID] = true;
 
-                Vector3 position = new Vector3(skill.position[0], skill.position[1], skill.position[2]);
-                
-                _SpawnSkillInstance(skill.ID, position, skill);
-                
+                _SpawnSkillInstance(skill);
 
                 foreach(int ID in skill.adyacentSkillIDs)
                 {   
@@ -199,9 +203,8 @@ public class SkillTreeEditor : MonoBehaviour
             // si el nodo no ha sido visitado
             if (!visited[skill.ID])
             {
-                Vector3 position = new Vector3(skill.position[0], skill.position[1], skill.position[2]);
 
-                _SpawnSkillInstance(skill.ID, position, skill);
+                _SpawnSkillInstance(skill);
 
                 foreach(int ID in skill.adyacentSkillIDs)
                 {
@@ -227,7 +230,7 @@ public class SkillTreeEditor : MonoBehaviour
             if(ID == skill.ID && visited[ID] == false)
             {
                 visited[ID] = true;
-                _SpawnSkillInstance(ID, new Vector3(skill.position[0], skill.position[1], skill.position[2]), skill);
+                _SpawnSkillInstance(skill);
 
 
                 foreach(int id in skill.adyacentSkillIDs)
@@ -240,18 +243,21 @@ public class SkillTreeEditor : MonoBehaviour
         }
     }
 
-    /***
+     /***
     *
     *   Función auxiliar que espawnea y configura un gameobject 
     *
     */
-    private void _SpawnSkillInstance(int ID, Vector3 position, Skill skill)
+    private void _SpawnSkillInstance(Skill skill)
     {
         //Debug.Log(offset);
+        Vector3 skillPos = new Vector3(skill.position[0], skill.position[1], skill.position[2]);
         
-        GameObject obj = Instantiate(buttonPrefav, position, Quaternion.identity, SkillTreeParent.transform);
-        SkillButton script = obj.GetComponent<SkillButton>();
+        GameObject skillObj = Instantiate(buttonPrefav, skillPos, Quaternion.identity, SkillTreeParent.transform);
+        
+        SkillButton script = skillObj.GetComponent<SkillButton>();
 
+        // Configura el botón para que contenga la información de la habilidad
         script.m_name           = skill.name;
         script.description      = skill.description;
         script.position         = skill.position;
@@ -261,6 +267,33 @@ public class SkillTreeEditor : MonoBehaviour
         script.currentLevel     = skill.currentLevel;
         script.cost             = skill.cost;
         script.isUnlocked       = skill.isUnlocked;
+        script.isUnlockable     = skill.isUnlockable;
+        script.isVisible        = skill.isVisible;
+
+
+        script.idleSprite = 2;
+        script.pressedSprite = 3;
+        script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+
+        // Configuracion visual de los botones que representan los niveles de la habilidad
+        List<MultiSprite> auxList = new List<MultiSprite>();
+        for(int i = 1; i <= script.maxLevel; i++ ) // [1, maxLevel]
+        {
+            // TODO --> Calcular el offset para que aparezcan al rededor del botón
+
+            Vector3 childPos = new Vector3(0.0f,0.0f,0.0f);
+            childPos = skillPos; // Cambiar
+
+            // Crea el objeto que representa un nivel de la habilidad
+            GameObject child = Instantiate(skillLevelPrefav, childPos, Quaternion.identity, skillObj.transform); 
+
+            MultiSprite child_Script = child.GetComponent<MultiSprite>();
+            auxList.Add(child_Script);
+        }  
+        script.skillLevels = auxList.ToArray();
+
+        // añadir el script a el diccionario gameObjects
+        gameObjects[skill.ID] = script;
 
     }
 
