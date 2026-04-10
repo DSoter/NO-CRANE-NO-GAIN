@@ -4,8 +4,8 @@
             "name": "FreeMachine",
             "description": "La Primera Máquina pasa a no costar dinero",
             "position": [
-                0.0,
-                0.0,
+                2.437809944152832,
+                -1.7744603157043458,
                 0.0
             ],
             "ID": 1,
@@ -14,34 +14,39 @@
                 6,
                 7
             ],
-            "maxLevel": 1,
+            "maxLevel": 5,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": true,
+            "isVisible": true
         },
         {
             "name": "other OTHER thingy",
             "description": "blablabla",
             "position": [
-                -2.6079187393188478,
-                0.8731248378753662,
+                -0.9201087951660156,
+                0.058664560317993167,
                 0.0
             ],
             "ID": 2,
             "adyacentSkillIDs": [
-                5
+                5,
+                9
             ],
-            "maxLevel": 3,
+            "maxLevel": 7,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": true
         },
         {
             "name": "other OTHER thingy",
-            "description": "blablabla",
+            "description": "dammshawty",
             "position": [
-                3.480210304260254,
-                1.577082633972168,
+                -4.661979675292969,
+                1.6526222229003907,
                 0.0
             ],
             "ID": 5,
@@ -49,14 +54,33 @@
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
+        },
+        {
+            "name": "waoh",
+            "description": "dammshawty",
+            "position": [
+                -1.951979637145996,
+                2.752622127532959,
+                0.0
+            ],
+            "ID": 9,
+            "adyacentSkillIDs": [],
+            "maxLevel": 2,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
         },
         {
             "name": "other OTHER thingy",
             "description": "blablabla",
             "position": [
-                1.0845832824707032,
-                2.317187786102295,
+                4.172393321990967,
+                0.6027274131774902,
                 0.0
             ],
             "ID": 6,
@@ -64,14 +88,16 @@
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": true
         },
         {
             "name": "other OTHER thingy",
             "description": "blablabla",
             "position": [
-                0.1814556121826172,
-                -2.3410465717315676,
+                1.4692656993865967,
+                1.8944928646087647,
                 0.0
             ],
             "ID": 7,
@@ -79,14 +105,16 @@
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": true
         },
         {
             "name": "other OTHER thingy",
             "description": "blablabla",
             "position": [
-                -2.4194858074188234,
-                -1.7278164625167847,
+                7.048324108123779,
+                -1.0322768688201905,
                 0.0
             ],
             "ID": 8,
@@ -94,7 +122,9 @@
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": false
+            "isUnlocked": false,
+            "isUnlockable": true,
+            "isVisible": true
         }
     ]
 }

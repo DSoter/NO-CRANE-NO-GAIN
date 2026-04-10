@@ -119,6 +119,22 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &183322359 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6092676598327693316, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &449760255 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9108543589850786686, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &470681774
 GameObject:
   m_ObjectHideFlags: 0
@@ -165,16 +181,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   defaultSkillTreeName: defaultSkillTree
   saveFileName: playerSkillTree
-  SkillTreeParent: {fileID: 7041373315079555097}
-  buttonPrefav: {fileID: 7657950461488415026}
+  SkillTreeParent: {fileID: 449760255}
+  buttonPrefav: {fileID: 1344885831}
+  skillLevelPrefav: {fileID: 1215183574}
   sceneScript: {fileID: 0}
+  SkillNameText: {fileID: 588064146}
+  SkillDescriptionText: {fileID: 1712383334}
+  SkillCostText: {fileID: 183322359}
+  s_freeHabilities: 1
+  s_ScrollVelocity: 3
   onUnlokedSkill:
     m_PersistentCalls:
       m_Calls: []
-  SkillNameText: {fileID: 5199789373200789663}
-  SkillDescriptionText: {fileID: 8002417733144177976}
-  SkillCostText: {fileID: 6298956000972829452}
-  velocity: 3
+--- !u!114 &588064146 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7133247136924916609, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &1215183574 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8260976955563428871, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1344885831 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1919811264285621058, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1712383334 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 550468695764697472, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+  m_PrefabInstance: {fileID: 4149815011375192284}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2060872943
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,54 +422,31 @@ PrefabInstance:
       propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 470681776}
+    - target: {fileID: 7672827710192886811, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: onHoverEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 470681776}
+    - target: {fileID: 7672827710192886811, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 470681776}
+    - target: {fileID: 7672827710192886811, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: onHoverEnter.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672827710192886811, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: onHoverEnter.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ShowSkillDescription
+      objectReference: {fileID: 0}
+    - target: {fileID: 7672827710192886811, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TryUnlockSkill
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
---- !u!114 &5199789373200789663 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5953398092722725016, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
-  m_PrefabInstance: {fileID: 4149815011375192284}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &6298956000972829452 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2940096534710468345, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
-  m_PrefabInstance: {fileID: 4149815011375192284}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &7041373315079555097 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3649827963682616831, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
-  m_PrefabInstance: {fileID: 4149815011375192284}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7657950461488415026 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8963208686959824305, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
-  m_PrefabInstance: {fileID: 4149815011375192284}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8002417733144177976 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8703071900757238795, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
-  m_PrefabInstance: {fileID: 4149815011375192284}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

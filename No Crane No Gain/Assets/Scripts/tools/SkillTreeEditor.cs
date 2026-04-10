@@ -49,11 +49,21 @@ public class SkillTreeEditor : MonoBehaviour
     [SerializeField] GameObject buttonPrefav;
     [SerializeField] GameObject skillLevelPrefav;
  
+    [SerializeField] float distance;
+    [SerializeField] int maxLevelPosible;
+
     // Diccionario utilidad para la creación del arbol de habilidades (DSF)
     Dictionary<int, bool> visited = new Dictionary<int,bool>();
 
     // Diccionario que relaciona los ids de las habilidades con su gameobject
     Dictionary<int, SkillButton> gameObjects = new Dictionary<int, SkillButton>();    
+
+
+    [SerializeField] float s_ScrollVelocity = 3.0f;
+
+    private Vector3 current_mousePos = new Vector3(0.0f,0.0f,0.0f);
+    private Vector3 prev_mousePos = new Vector3(0.0f,0.0f,0.0f);
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,6 +71,53 @@ public class SkillTreeEditor : MonoBehaviour
         LoadSkillTree();
         CreateSkillTree();
 
+    }
+
+    void Update()
+    {
+        current_mousePos = Input.mousePosition;
+
+        // Si el botón del ratón ha sido pulsado se emplea el movimiento 
+        // por ratón, de lo contrario será por teclado
+        if (Input.GetButton("Fire1"))
+        {
+            Vector3 current_world_mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3 prev_world_mousePos = Camera.main.ScreenToWorldPoint(prev_mousePos);
+
+            Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
+
+            SkillTreeParent.transform.position += offset;
+
+
+        }
+        else{
+
+            // MOVIMIENTO POR TECLADO
+            // Movimiento hacia arriba
+            if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow))
+            {
+                SkillTreeParent.transform.position += new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
+            }
+            // Hacia abajo
+            if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow))
+            {
+                SkillTreeParent.transform.position -= new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
+            }
+            // izquierda
+            if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow))
+            {
+                SkillTreeParent.transform.position -=  new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
+
+            }
+            // derecha
+            if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow))
+            {
+                SkillTreeParent.transform.position += new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
+
+            }
+        }
+        
+        prev_mousePos = current_mousePos;
     }
 
   
@@ -86,14 +143,6 @@ public class SkillTreeEditor : MonoBehaviour
             skillTree = JsonUtility.FromJson<Skills>(saveFile.text);
         
         }
-        
-        foreach (Skill skill in skillTree.skills)
-        {
-
-            visited[skill.ID] = false;
-            //Debug.Log("Name: " + skill.name + " ID: " + skill.ID + " MaxLevel: " + skill.maxLevel);
-        }
-
     }
 
 
@@ -150,25 +199,6 @@ public class SkillTreeEditor : MonoBehaviour
     }   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     /***
     *
     *   CreateSkillTree() se llamará justo despues de LoadSkillTree(). A diferencia de este,
@@ -182,6 +212,14 @@ public class SkillTreeEditor : MonoBehaviour
     */ 
     void CreateSkillTree()
     {
+        foreach (Skill skill in skillTree.skills)
+        {
+
+            visited[skill.ID] = false;
+            //Debug.Log("Name: " + skill.name + " ID: " + skill.ID + " MaxLevel: " + skill.maxLevel);
+        }
+
+
         // Recorre todas las habilidades
         foreach(Skill skill in skillTree.skills)
         {
@@ -203,7 +241,7 @@ public class SkillTreeEditor : MonoBehaviour
             // si el nodo no ha sido visitado
             if (!visited[skill.ID])
             {
-
+                visited[skill.ID] = true;
                 _SpawnSkillInstance(skill);
 
                 foreach(int ID in skill.adyacentSkillIDs)
@@ -270,19 +308,45 @@ public class SkillTreeEditor : MonoBehaviour
         script.isUnlockable     = skill.isUnlockable;
         script.isVisible        = skill.isVisible;
 
+        // CONFIGURACIÓN VISUAL
 
-        script.idleSprite = 2;
-        script.pressedSprite = 3;
-        script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+        // Deshabilitado en editor
+        // if (!script.isVisible){ skillObj.SetActive(false); }
+
+        if(script.isUnlockable) {
+            if(script.isUnlocked){
+                script.idleSprite = 4;
+                script.pressedSprite = 5;
+                script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+            }
+            else
+            {
+                script.idleSprite = 0;
+                script.pressedSprite = 1;
+                script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+            }
+        }
+        else
+        {
+            script.idleSprite = 2;
+            script.pressedSprite = 3;
+            script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+        }
+        
 
         // Configuracion visual de los botones que representan los niveles de la habilidad
         List<MultiSprite> auxList = new List<MultiSprite>();
-        for(int i = 1; i <= script.maxLevel; i++ ) // [1, maxLevel]
+
+
+        float angle = 0.0f;
+        float angleOffset = 360.0f/ maxLevelPosible; 
+
+        for(int i = 2; i <= script.maxLevel; i++ ) // [2, maxLevel]
         {
             // TODO --> Calcular el offset para que aparezcan al rededor del botón
+            angle += angleOffset;
 
-            Vector3 childPos = new Vector3(0.0f,0.0f,0.0f);
-            childPos = skillPos; // Cambiar
+            Vector3 childPos = new Vector3(skillPos.x + (Mathf.Cos(angle * Mathf.Deg2Rad) * distance), skillPos.y + (Mathf.Sin(angle * Mathf.Deg2Rad) * distance) ,0.0f);
 
             // Crea el objeto que representa un nivel de la habilidad
             GameObject child = Instantiate(skillLevelPrefav, childPos, Quaternion.identity, skillObj.transform); 
@@ -298,6 +362,16 @@ public class SkillTreeEditor : MonoBehaviour
     }
 
 
+    void flushTree()
+    {
+        
+        foreach(Transform child in SkillTreeParent.transform)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    // Guarda el estado del arbol y lo vuelve a crear
     public void save()
     {
         SaveSkillTreeState();

@@ -333,7 +333,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   defaultSkillTreeName: defaultSkillTree
   SkillTreeParent: {fileID: 202619084}
-  buttonPrefav: {fileID: 4592529434105487066}
+  buttonPrefav: {fileID: 2098096436}
+  skillLevelPrefav: {fileID: 4516849520892661444, guid: 3d45bd4df43374cbd879613b84bdecd9, type: 3}
+  distance: 1
+  maxLevelPosible: 8
+  s_ScrollVelocity: 3
+--- !u!1 &2098096436 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8129135856944903340, guid: 3327631671a958306a201984ffae5f7d, type: 3}
+  m_PrefabInstance: {fileID: 3118678177917686745}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3118678177917686745
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -478,11 +487,6 @@ MonoBehaviour:
   - {fileID: 6768575779816122371, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   - {fileID: -6177080119924875401, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
   state: 0
---- !u!1 &4592529434105487066 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7898338919977467321, guid: 3327631671a958306a201984ffae5f7d, type: 3}
-  m_PrefabInstance: {fileID: 3118678177917686745}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4592529434156618985
 GameObject:
   m_ObjectHideFlags: 0

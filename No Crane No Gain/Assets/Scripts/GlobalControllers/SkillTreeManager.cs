@@ -69,6 +69,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [Space(20)]
     [Header("PARAMETERS")]
 
+    [SerializeField] bool s_freeHabilities;
     [SerializeField] float s_ScrollVelocity = 3.0f;
 
     /////////////////////////////////////////////////////
@@ -113,7 +114,6 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
             Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
 
-            Debug.Log("Current Pos: " + current_world_mousePos + "\nPrevious Pos: " + prev_world_mousePos + "\nOffset: " + offset);
             SkillTreeParent.transform.position += offset;
 
 
@@ -281,6 +281,9 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     }
 
 
+    int maxLevelPosible = 8;
+    float distance = 1.0f;
+
     /***
     *
     *   Función auxiliar que espawnea y configura un gameobject 
@@ -310,31 +313,76 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
         // configuación visual del botón 
 
-        if(!script.isVisible)
-        {
-            skillObj.SetActive(false);
+        if(script.isUnlockable) {
+            if(script.isUnlocked){
+                script.idleSprite = 4;
+                script.pressedSprite = 5;
+                script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+            }
+            else
+            {
+                script.idleSprite = 0;
+                script.pressedSprite = 1;
+                script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+            }
         }
-        script.idleSprite = 2;
-        script.pressedSprite = 3;
-        script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
-
+        else
+        {
+            script.idleSprite = 2;
+            script.pressedSprite = 3;
+            script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
+        }
+        
 
         // Configuracion visual de los botones que representan los niveles de la habilidad
         List<MultiSprite> auxList = new List<MultiSprite>();
-        for(int i = 1; i <= script.maxLevel; i++ ) // [1, maxLevel]
+
+
+        float angle = 0.0f;
+        float angleOffset = 360.0f/ maxLevelPosible; 
+
+        for(int i = 2; i <= script.maxLevel; i++ ) // [2, maxLevel]
         {
             // TODO --> Calcular el offset para que aparezcan al rededor del botón
+            angle += angleOffset;
 
-            Vector3 childPos = new Vector3(0.0f,0.0f,0.0f);
-            childPos = skillPos; // Cambiar
+            Vector3 childPos = new Vector3(skillPos.x + (Mathf.Cos(angle * Mathf.Deg2Rad) * distance), skillPos.y + (Mathf.Sin(angle * Mathf.Deg2Rad) * distance) ,0.0f);
 
             // Crea el objeto que representa un nivel de la habilidad
             GameObject child = Instantiate(skillLevelPrefav, childPos, Quaternion.identity, skillObj.transform); 
 
             MultiSprite child_Script = child.GetComponent<MultiSprite>();
+
+            // si la skill no ha sido desbloqueada entonces hay que esconder todos los hijos
+            if (script.currentLevel == 0)
+            {
+                child.SetActive(false);
+            }
+
             auxList.Add(child_Script);
         }  
         script.skillLevels = auxList.ToArray();
+
+        // si el skill esta desbloqueado entonces se podrán mostrar los hijos
+        if (script.currentLevel != 0)
+        {
+            for (int i = 2; i <= script.maxLevel; i++)
+            {
+                if (i <= script.currentLevel)
+                {
+                    script.skillLevels[i-2].gameObject.SetActive(true); 
+                    script.skillLevels[i-2].GetComponent<SpriteRenderer>().sprite = script.skillLevels[i-2].Sprites[2];
+
+                }
+            }
+
+            if(script.currentLevel < script.maxLevel)
+                script.skillLevels[script.currentLevel-1].GetComponent<SpriteRenderer>().sprite = script.skillLevels[script.currentLevel-1].Sprites[1];
+        }
+
+        // Si no es visible entonces se desactiva
+
+        if(!script.isVisible) { skillObj.SetActive(false); }
 
         // añadir el script a el diccionario gameObjects
         gameObjects[skill.ID] = script;
@@ -382,7 +430,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             
             // si el coste de la habilidad es menor que la cantidad de
             // puntos de habilidades disponibles se desbloquea la habilidad
-            if( skill_cost <= sceneScript.GetHabilityPoints())
+            if(s_freeHabilities || skill_cost <= sceneScript.GetHabilityPoints())
             {
                 // si la habilidad no habia sido desbloqueada
                 if(!skill.isUnlocked)
@@ -434,7 +482,10 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
                 // TODO -> Hacer el sonido de desbloqueado
 
                 // invocamos el evento 
-                onUnlokedSkill?.Invoke(skill_ID, skill_cost);
+                if(!s_freeHabilities)
+                {
+                    onUnlokedSkill?.Invoke(skill_ID, skill_cost);
+                }
             } 
             else
             {  
