@@ -14,7 +14,7 @@
                 6,
                 7
             ],
-            "maxLevel": 5,
+            "maxLevel": 1,
             "currentLevel": 0,
             "cost": 1,
             "isUnlocked": false,
