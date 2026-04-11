@@ -43,6 +43,16 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     // MANAGER VARIABLES
 
+    struct Line {
+        public SkillButton button1;
+        public SkillButton button2;
+
+        public LineRenderer renderer;
+
+    }
+
+    List<Line> lines = new List<Line>();
+
     [Header("REFERENCES")]
     [Header("Json Files")]
 
@@ -53,8 +63,11 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [Header("Scene References")]
 
     [SerializeField] GameObject SkillTreeParent;
+
     [SerializeField] GameObject buttonPrefav;
     [SerializeField] GameObject skillLevelPrefav;
+    [SerializeField] GameObject GenericButtonPrefav;
+    [SerializeField] GameObject p_linePrefav;
     [SerializeField] SceneManager sceneScript;
 
     [Space(10)]
@@ -63,20 +76,22 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [SerializeField] TextMeshProUGUI SkillNameText;
     [SerializeField] TextMeshProUGUI SkillDescriptionText;
     [SerializeField] TextMeshProUGUI SkillCostText;
+    [SerializeField] TextMeshProUGUI SkillPointsText;
 
     //////////////////////////////////////////////////////
 
     [Space(20)]
     [Header("PARAMETERS")]
 
-    [SerializeField] bool s_freeHabilities;
+    [SerializeField] bool  s_inEditor;
+    [SerializeField] bool  s_freeHabilities;
     [SerializeField] float s_ScrollVelocity = 3.0f;
 
     /////////////////////////////////////////////////////
 
     [Space(20)]
     [Header("EVENTS")]
-    [SerializeField] UnityEvent<int,int> onUnlokedSkill;
+    [SerializeField] UnityEvent<int,int,int> onUnlokedSkill;
 
     ////////////////////////////////////////////////////
     
@@ -86,20 +101,34 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [HideInInspector] public Dictionary<int, bool> visited = new Dictionary<int,bool>();
     // Diccionario que relaciona los ids de las habilidades con el script de su gameobject
     [HideInInspector] public Dictionary<int, SkillButton> gameObjects = new Dictionary<int, SkillButton>();    
+    [HideInInspector] Dictionary <int, LineRenderer> Lines = new Dictionary<int, LineRenderer>();
+
 
     private Vector3 current_mousePos = new Vector3(0.0f,0.0f,0.0f);
     private Vector3 prev_mousePos = new Vector3(0.0f,0.0f,0.0f);
 
 
+    private bool isInLoop;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         LoadSkillTree();
-        CreateSkillTree();
+
+        if (s_inEditor) {
+             InitializeSkillTree();
+
+            GameObject saveButton = Instantiate(GenericButtonPrefav, new Vector3(7.898893f,-3.949447f,0.0f), Quaternion.identity);
+            GenericButton script = saveButton.GetComponent<GenericButton>();
+            script.onReleaseEnter.AddListener(save);
+        }
 
         current_mousePos = Input.mousePosition;
         prev_mousePos = current_mousePos;
+
+        isInLoop = true;
+
+
     }
 
     // Update is called once per frame
@@ -107,49 +136,72 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     void Update()
     {
         current_mousePos = Input.mousePosition;
-
-        // Si el botón del ratón ha sido pulsado se emplea el movimiento 
-        // por ratón, de lo contrario será por teclado
-        if (Input.GetButton("Fire1"))
-        {
-            Vector3 current_world_mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3 prev_world_mousePos = Camera.main.ScreenToWorldPoint(prev_mousePos);
-
-            Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
-
-            SkillTreeParent.transform.position += offset;
-
-
-        }
-        else{
-
-            // MOVIMIENTO POR TECLADO
-            // Movimiento hacia arriba
-            if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow))
-            {
-                SkillTreeParent.transform.position -= new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
-            }
-            // Hacia abajo
-            if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow))
-            {
-                SkillTreeParent.transform.position += new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
-            }
-            // izquierda
-            if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow))
-            {
-                SkillTreeParent.transform.position +=  new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
-
-            }
-            // derecha
-            if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow))
-            {
-                SkillTreeParent.transform.position -= new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
-
-            }
-        }
         
+        if(!isInLoop || s_inEditor)
+        {
+            if (Input.GetButton("Fire1"))
+            {
+                Vector3 current_world_mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Vector3 prev_world_mousePos = Camera.main.ScreenToWorldPoint(prev_mousePos);
+
+                Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
+
+                SkillTreeParent.transform.position += offset;  
+                
+                UpdateLines();
+
+
+            }
+            else{
+
+                // MOVIMIENTO POR TECLADO
+                // Movimiento hacia arriba
+                if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow))
+                {
+                    SkillTreeParent.transform.position -= new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
+                    UpdateLines();
+                }
+                // Hacia abajo
+                if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow))
+                {
+                    SkillTreeParent.transform.position += new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
+                    UpdateLines();
+                }
+                // izquierda
+                if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow))
+                {
+                    SkillTreeParent.transform.position +=  new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
+                    UpdateLines();
+                }
+                // derecha
+                if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow))
+                {
+                    SkillTreeParent.transform.position -= new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
+                    UpdateLines();
+                }
+            }
+        }
         prev_mousePos = current_mousePos;
+
+        if(!s_inEditor)
+        {
+            SkillPointsText.text = sceneScript?.GetHabilityPoints().ToString() + " HP";
+        }
     }
+
+    void OnApplicationQuit()
+    {
+        SaveSkillTreeState();
+    }
+
+
+    void InitializeSkillTree()
+    {
+        SkillTreeParent.transform.position = new Vector3(0.0f,0.0f,0.0f);
+        CreateSkillTree();
+        DrawLines();
+    }
+
 
     /***
     *
@@ -168,11 +220,9 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         {
             DirectoryInfo dirInf = new DirectoryInfo(persistencePath);
 
-            // si no encunetra el saveFile en el directorio "/Resources" entonces busca el .json por defecto
-            if ((dirInf.GetFiles(saveFileName)).Length == 0 )
+            // si no se encuentra en modo editor, o si no encunetra el saveFile en el directorio "/Resources" entonces busca el .json por defecto 
+            if (s_inEditor || (dirInf.GetFiles(saveFileName)).Length == 0 )
             {
-                Debug.Log("SaveFile Not found, Reading Default state");
-
                 // obtiene el TextAsset desde el directorio "/Resources"
                 TextAsset saveFile = Resources.Load<TextAsset>("Persistence/SkillTree/" + defaultSkillTreeName);
                 skillTree = JsonUtility.FromJson<Skills>(saveFile.text);
@@ -198,6 +248,55 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     */
     void SaveSkillTreeState()
     {
+        List<Skill> skillList = new List<Skill>();  
+        Skills newSkillTree = new Skills();    
+            
+        foreach(Transform child in SkillTreeParent.transform)
+        {
+            if(child.gameObject.name == "LinePrefab(Clone)") {continue;}
+
+            Skill skill = new Skill();
+
+            GameObject obj = child.gameObject;
+            SkillButton skill_description = obj.GetComponent<SkillButton>();
+
+            List<float> pos = new List<float>();
+            // update skill position to match the gameObject position
+            pos.Add(obj.transform.position.x);
+            pos.Add(obj.transform.position.y);
+            pos.Add(obj.transform.position.z);
+
+            skill.position = pos.ToArray();
+            
+            // get information of the skill
+
+            skill.name        = skill_description.m_name;
+            skill.description = skill_description.description;
+            skill.ID          = skill_description.ID;
+            skill.adyacentSkillIDs = skill_description.adyacentSkillIDs;
+            skill.maxLevel         = skill_description.maxLevel;
+            skill.currentLevel     = skill_description.currentLevel;
+            skill.cost             = skill_description.cost;
+            skill.isUnlocked       = skill_description.isUnlocked;
+            skill.isUnlockable     = skill_description.isUnlockable;
+            skill.isVisible        = skill_description.isVisible;
+
+            skillList.Add(skill);
+
+        }
+        newSkillTree.skills = skillList.ToArray();
+
+        string newFile = JsonUtility.ToJson(newSkillTree, true);
+
+        if(s_inEditor)
+        {
+            File.WriteAllText(Application.dataPath + "/Resources/Persistence/SkillTree/" + defaultSkillTreeName + ".json", newFile);
+        }
+        else
+        {
+            File.WriteAllText(Application.dataPath + "/Resources/Persistence/SkillTree/" + saveFileName + ".json", newFile);
+        }
+
 
     }
 
@@ -225,25 +324,11 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         // Recorre todas las habilidades
         foreach(Skill skill in skillTree.skills)
         {
-            // Caso especial por ser la primera habilidad (siempre se renderizará)
-            if(skill.ID == 1)
-            {
-                visited[skill.ID] = true;
-
-
-                _SpawnSkillInstance(skill);
-                
-                foreach(int ID in skill.adyacentSkillIDs)
-                {   
-                    if(!visited[ID])
-                        _CreateSkillTree(ID);
-                }
-                continue;
-            }
-        
             // si el nodo no ha sido visitado
             if (!visited[skill.ID])
             {
+                visited[skill.ID] = true;
+
                 _SpawnSkillInstance(skill);
 
                 foreach(int ID in skill.adyacentSkillIDs)
@@ -344,6 +429,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             }
             else
             {
+
                 script.idleSprite = 0;
                 script.pressedSprite = 1;
                 script.currentSprite.sprite  = script.sprites[script.idleSprite]; // sprite de objeto sin desbloquear (gris)
@@ -373,40 +459,42 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             // Crea el objeto que representa un nivel de la habilidad
             GameObject child = Instantiate(skillLevelPrefav, childPos, Quaternion.identity, skillObj.transform); 
             MultiSprite child_Script = child.GetComponent<MultiSprite>();
-
             child.GetComponent<SpriteRenderer>().sprite = child_Script.Sprites[0];
-            child.SetActive(false);
+
+            if(!s_inEditor){ child.SetActive(false); }
 
             auxList.Add(child_Script);
         }  
         script.skillLevels = auxList.ToArray();
 
-        for (int i = 2; i <= script.currentLevel; ++i )
+        if(!s_inEditor)
         {
-            script.skillLevels[i-2].gameObject.SetActive(true);
-            script.skillLevels[i-2].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[i-2].Sprites[2];
-
-            if (i < script.maxLevel)
+            for (int i = 2; i <= script.currentLevel; ++i )
             {
-                script.skillLevels[i-1].gameObject.SetActive(true);
-                script.skillLevels[i-1].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[i-1].Sprites[0];
+                script.skillLevels[i-2].gameObject.SetActive(true);
+                script.skillLevels[i-2].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[i-2].Sprites[2];
+
+                if (i < script.maxLevel)
+                {
+                    script.skillLevels[i-1].gameObject.SetActive(true);
+                    script.skillLevels[i-1].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[i-1].Sprites[0];
+                }
+
             }
 
+            if (script.currentLevel == 1)
+            {
+                script.skillLevels[0].gameObject.SetActive(true);
+                script.skillLevels[0].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[0].Sprites[0];
+
+            }
+
+            // Si no es visible entonces se desactiva
+
+            if(!script.isVisible) { skillObj.SetActive(false); }
         }
 
-        if (script.currentLevel == 1)
-        {
-            script.skillLevels[0].gameObject.SetActive(true);
-            script.skillLevels[0].gameObject.GetComponent<SpriteRenderer>().sprite = script.skillLevels[0].Sprites[0];
-
-        }
-
-        // Si no es visible entonces se desactiva
-
-        if(!script.isVisible) { skillObj.SetActive(false); }
-
-
-        gameObjects[skill.ID] = script;
+        gameObjects[script.ID] = script;
 
     }
 
@@ -421,12 +509,53 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *   El resto de habilidades que no estén habilitadas no se mostrarán. 
     *
     */
-    void DrawSkillTree()
+    void DrawLines()
     {
+        foreach(Skill skill in skillTree.skills)
+        {
+            visited[skill.ID] = false;
+        }
 
+        foreach(Skill skill in skillTree.skills)
+        {
+            SkillButton button = gameObjects[skill.ID];
+
+            foreach (int ID in button.adyacentSkillIDs)
+            {
+                Line newLine = new Line();
+
+                SkillButton adyacentButton = gameObjects[ID];
+
+                GameObject line = Instantiate(p_linePrefav, SkillTreeParent.transform);
+                LineRenderer lineRenderer = line.GetComponent<LineRenderer>(); 
+
+                newLine.button1 = button;
+                newLine.button2 = adyacentButton;
+                newLine.renderer = lineRenderer;
+
+
+                
+
+                lineRenderer.SetPosition(0, button.gameObject.transform.position);
+                lineRenderer.SetPosition(1, adyacentButton.gameObject.transform.position);
+
+                if (!s_inEditor && !adyacentButton.isVisible) { line.SetActive(false);}
+
+                lines.Add(newLine);
+
+            }
+        }
     }
 
-
+    void UpdateLines()    
+    {
+        foreach(Line line in lines)
+        {
+            line.renderer.SetPosition(0, line.button1.gameObject.transform.position);
+            line.renderer.SetPosition(1, line.button2.gameObject.transform.position);
+        }
+    }
+    
     /***
     *
     *   Método invocado por el evento OnReleaseEnter() de un boton SkillButton. 
@@ -453,22 +582,28 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *     desbloqueads), aunque estas aparecerán bloqueadas hasta que sus precesoras se 
     *     desbloqueen. 
     *
-    *   - Se sube de nivel la habilidad 
+    *   - Se sube de nivel la habilidad y se actualizan los sprites del botón que representa
+    *     a la habilidad en la escena
+    *
+    *   - Se invoca al evento Upgradehability() del sceneManager, que actualizará el estado 
+    *     del jugador.
     *   
     */
 
-    public void TryUnlockSkill(int skill_ID, int skill_cost)
+    public void TryUnlockSkill(int skill_ID)
     {
+        if(s_inEditor) {return;}
+
         // Recupera la referencia al botón skill  
         SkillButton skill = gameObjects[skill_ID];
 
         // Si es POSIBLE desbloquearla Y (el nivel de la habilidad es menor que su nivel máximo (nivel 0 es bloqueada))
-        if (skill.isUnlockable && (skill.currentLevel < skill.maxLevel))
+        if (!isInLoop && skill.isUnlockable && (skill.currentLevel < skill.maxLevel))
         {   
             
             // si el coste de la habilidad es menor que la cantidad de
             // puntos de habilidades disponibles se desbloquea la habilidad
-            if(s_freeHabilities || skill_cost <= sceneScript.GetHabilityPoints())
+            if(s_freeHabilities || skill.cost <= sceneScript.GetHabilityPoints())
             {
                 // si la habilidad no habia sido desbloqueada
                 if(!skill.isUnlocked)
@@ -505,6 +640,15 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
                             gameObjects[_id].currentSprite.sprite = gameObjects[_id].sprites[2];
                             gameObjects[_id].idleSprite = 2;
                             gameObjects[_id].pressedSprite = 3;
+
+                            foreach(Line line in lines)
+                            {
+                                // mach
+                                if(line.button1.ID == gameObjects[id].ID && line.button2.ID == gameObjects[_id].ID)
+                                {
+                                    line.renderer.gameObject.SetActive(true);
+                                }
+                            }
                         
                         }  // Fin Foreach
 
@@ -539,10 +683,8 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
 
                 // invocamos el evento (no se envia si s_feeHabilities está activado)
-                if(!s_freeHabilities)
-                {
-                    onUnlokedSkill?.Invoke(skill_ID, skill_cost);
-                }
+                onUnlokedSkill?.Invoke(skill.ID, skill.cost, skill.currentLevel);
+                
             } 
             else
             {  
@@ -564,4 +706,59 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         SkillDescriptionText.text = script.description;
         SkillCostText.text = script.cost + "P";
     }
+
+
+    // EVENT METHODS
+
+
+    public void enterPitoniseScene()
+    {
+        InitializeSkillTree();
+        isInLoop = false;
+    }
+
+    public void exitPitoniseScene()
+    {
+        isInLoop = true;
+        
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // EDITOR METHODS
+
+    void flushTree()
+    {
+        
+        foreach(Transform child in SkillTreeParent.transform)
+        {
+            Destroy(child.gameObject);
+        }
+
+        lines.Clear();
+           
+    }
+
+  
+
+    // Guarda el estado del arbol y lo vuelve a crear ( NO VA)
+    public void save( )
+    {
+        SaveSkillTreeState();
+        flushTree();
+        LoadSkillTree();
+        InitializeSkillTree();
+    }
+
 }

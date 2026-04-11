@@ -45,7 +45,7 @@ public class SkillButton : MonoBehaviour
     [Space(20)]
     [Header("EVENTS")]
     [Header("OnRelease")]
-    [SerializeField] UnityEvent<int, int> onReleaseEnter; 
+    [SerializeField] public UnityEvent<int> onReleaseEnter; 
     [SerializeField] UnityEvent<GameObject> onHoverEnter; 
 
     /////////////////////////////////////////
@@ -53,8 +53,8 @@ public class SkillButton : MonoBehaviour
     [HideInInspector] public e_ButtonStates state;
 
     [HideInInspector] public SpriteRenderer currentSprite;
-    [HideInInspector] public int idleSprite;
-    [HideInInspector] public int pressedSprite; 
+    [HideInInspector] public int idleSprite = 2;
+    [HideInInspector] public int pressedSprite = 3; 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -64,8 +64,8 @@ public class SkillButton : MonoBehaviour
         state = e_ButtonStates.start; 
 
         // Configurar los sprites iniciales
-        idleSprite    = 2; 
-        pressedSprite = 3;
+        //idleSprite    = 2; 
+        //pressedSprite = 3;
 
         currentSprite.sprite = sprites[idleSprite];
     }
@@ -88,7 +88,7 @@ public class SkillButton : MonoBehaviour
             if(state == e_ButtonStates.pressed)
             {
                 state = e_ButtonStates.released;
-                onReleaseEnter?.Invoke(ID, cost);
+                onReleaseEnter?.Invoke(ID);
             }
             // otherwise the cursor is just hovering the button 
             else

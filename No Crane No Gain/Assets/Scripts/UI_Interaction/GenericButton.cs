@@ -15,7 +15,7 @@ public class GenericButton : MonoBehaviour
 
     [Header("EVENTS")]
     [Header("OnRelease")]
-    [SerializeField] UnityEvent onReleaseEnter; 
+    [SerializeField] public UnityEvent onReleaseEnter; 
 
     [SerializeField] Sprite defaultSprite;
     [SerializeField] Sprite[] sprites; // Differents types of sprites for diferent states

@@ -507,9 +507,10 @@ public class SceneManager : MonoBehaviour
     }
 
 
-    public void unlockHability(int skill_ID, int skill_cost)
+    public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 
+        Debug.Log("Unlocking Skill with ID: " + skill_ID);
         // podemos hacer esta operación sin comprobación ya que en el
         // script "SkillTreeManager" (que es el que invoca este método)
         // ya hacemos la comprobación de saber si tenemos los suficientes
