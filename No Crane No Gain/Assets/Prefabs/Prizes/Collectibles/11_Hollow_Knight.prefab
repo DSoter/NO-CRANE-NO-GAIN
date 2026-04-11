@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7936538474737295342}
   - component: {fileID: 3612511445086119891}
   - component: {fileID: 7559043476224282633}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 11_Hollow_Knight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

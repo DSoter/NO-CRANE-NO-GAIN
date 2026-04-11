@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1532269581799579343}
   - component: {fileID: 6171651594193193941}
   - component: {fileID: -7685326826390183093}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 16_Crown
   m_TagString: Untagged
   m_Icon: {fileID: 0}

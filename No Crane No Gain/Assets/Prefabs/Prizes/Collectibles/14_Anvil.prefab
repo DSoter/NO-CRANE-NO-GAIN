@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4597660181989002480}
   - component: {fileID: 8515623487990057433}
   - component: {fileID: -8455567600291784174}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 14_Anvil
   m_TagString: Untagged
   m_Icon: {fileID: 0}

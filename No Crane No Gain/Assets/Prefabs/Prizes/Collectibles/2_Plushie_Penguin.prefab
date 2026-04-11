@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2517605322152024302}
   - component: {fileID: 8319243760166950135}
   - component: {fileID: 4448316518919572864}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 2_Plushie_Penguin
   m_TagString: Untagged
   m_Icon: {fileID: 0}

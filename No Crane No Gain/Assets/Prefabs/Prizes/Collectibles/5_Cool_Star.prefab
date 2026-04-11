@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7459855126919095101}
   - component: {fileID: 4537374568515113889}
   - component: {fileID: -6974073170107352078}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 5_Cool_Star
   m_TagString: Untagged
   m_Icon: {fileID: 0}

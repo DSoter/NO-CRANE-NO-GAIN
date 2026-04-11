@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 658996154343893029}
   - component: {fileID: 1410904480798166515}
   - component: {fileID: 5978787190401751736}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 9_Mushroom_Blue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
