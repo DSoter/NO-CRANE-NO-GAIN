@@ -14,10 +14,10 @@
                 6,
                 7
             ],
-            "maxLevel": 7,
-            "currentLevel": 5,
+            "maxLevel": 1,
+            "currentLevel": 0,
             "cost": 1,
-            "isUnlocked": true,
+            "isUnlocked": false,
             "isUnlockable": true,
             "isVisible": true
         },

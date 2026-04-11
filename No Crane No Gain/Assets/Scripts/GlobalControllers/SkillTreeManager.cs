@@ -86,6 +86,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     [SerializeField] bool  s_inEditor;
     [SerializeField] bool  s_overrideEvents;
+    [SerializeField] bool  s_dontSave;
 
     [SerializeField] bool  s_freeHabilities;
     [SerializeField] float s_ScrollVelocity = 3.0f;
@@ -191,6 +192,8 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     void OnApplicationQuit()
     {
+        if (!inPitoniseScene || s_inEditor) { return; }
+
         SaveSkillTreeState();
     }
 
@@ -253,6 +256,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     */
     void SaveSkillTreeState()
     {
+        if (s_dontSave) {return;}
         List<Skill> skillList = new List<Skill>();  
         Skills newSkillTree   = new Skills();    
             
