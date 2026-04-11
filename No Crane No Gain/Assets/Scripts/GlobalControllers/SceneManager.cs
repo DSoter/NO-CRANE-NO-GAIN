@@ -178,7 +178,7 @@ public class SceneManager : MonoBehaviour
                     changeScene(e_Scenes.MACHINE_ELECTION);
                     EnableScene(Scenes[(int) currentScene]);
                 }
-                
+
                 selectedMachine = e_MachineNumber.MACHINE1;
                 // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
