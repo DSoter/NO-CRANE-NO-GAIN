@@ -173,6 +173,12 @@ public class SceneManager : MonoBehaviour
             // selección de máquinas
             case e_Scenes.MACHINE_ELECTION:
             {
+                if(prevScene == e_Scenes.PITONISE)
+                {
+                    changeScene(e_Scenes.MACHINE_ELECTION);
+                    EnableScene(Scenes[(int) currentScene]);
+                }
+                
                 selectedMachine = e_MachineNumber.MACHINE1;
                 // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
@@ -420,6 +426,13 @@ public class SceneManager : MonoBehaviour
         destroyBucketList?.Invoke(); // destruye la lista de coleccionables
     }
 
+    public void ExitPitoniseScene()
+    {
+        DisableScene(Scenes[(int) e_Scenes.PITONISE]);
+        changeScene(e_Scenes.MACHINE_ELECTION);
+
+    }
+
     /**
     *   Mantener el contexto de la escena previa es importante 
     *   para cambiar a la escena correcta en función a la 
@@ -542,4 +555,5 @@ public class SceneManager : MonoBehaviour
     {
         return habilityPoints;
     }
+
 }
