@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 576261551930921562}
   - component: {fileID: 1102218904394912241}
   - component: {fileID: 167763904704306875}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 1_Plushie_Bear
   m_TagString: Untagged
   m_Icon: {fileID: 0}

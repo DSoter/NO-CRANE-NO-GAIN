@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 8783223321596114410}
   - component: {fileID: 575255831896300775}
   - component: {fileID: -7838372822681422942}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: 8_Mushroom_Red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
