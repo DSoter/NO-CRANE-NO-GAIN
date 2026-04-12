@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2086840998913414535}
   - component: {fileID: 2586405122707785817}
+  - component: {fileID: 6001406069697002315}
   - component: {fileID: 7499895065297030406}
   m_Layer: 0
   m_Name: 15_Sword
@@ -88,6 +89,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &6001406069697002315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701205290543842601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ID: 15
+  value: 0
+  habilityPointsValue: 1
 --- !u!50 &7499895065297030406
 Rigidbody2D:
   serializedVersion: 5

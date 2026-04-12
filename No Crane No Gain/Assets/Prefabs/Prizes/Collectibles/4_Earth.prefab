@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 351750885311308264}
   - component: {fileID: 1903078919402902205}
-  - component: {fileID: 3692911420469873520}
   - component: {fileID: 268907826296102322}
+  - component: {fileID: 3692911420469873520}
   - component: {fileID: 3124530239890278407}
   m_Layer: 0
   m_Name: 4_Earth
@@ -90,6 +90,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &268907826296102322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4794665915710725066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ID: 4
+  value: 15
+  habilityPointsValue: 1
 --- !u!50 &3692911420469873520
 Rigidbody2D:
   serializedVersion: 5
@@ -117,21 +132,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &268907826296102322
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4794665915710725066}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: 4
-  value: 15
-  habilityPointsValue: 1
 --- !u!60 &3124530239890278407
 PolygonCollider2D:
   m_ObjectHideFlags: 0

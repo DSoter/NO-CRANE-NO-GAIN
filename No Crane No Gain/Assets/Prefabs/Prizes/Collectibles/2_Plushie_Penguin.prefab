@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1833799985555618951}
   - component: {fileID: 813999964525334140}
-  - component: {fileID: 2517605322152024302}
   - component: {fileID: 8319243760166950135}
+  - component: {fileID: 2517605322152024302}
   - component: {fileID: 4448316518919572864}
   m_Layer: 0
   m_Name: 2_Plushie_Penguin
@@ -90,6 +90,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8319243760166950135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3335948509696382239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ID: 2
+  value: 5
+  habilityPointsValue: 1
 --- !u!50 &2517605322152024302
 Rigidbody2D:
   serializedVersion: 5
@@ -117,21 +132,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &8319243760166950135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3335948509696382239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ID: 2
-  value: 5
-  habilityPointsValue: 1
 --- !u!60 &4448316518919572864
 PolygonCollider2D:
   m_ObjectHideFlags: 0
