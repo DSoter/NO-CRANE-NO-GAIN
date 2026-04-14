@@ -80,11 +80,13 @@ public class SceneManager : MonoBehaviour
 
     [Header("Initial Values")]
     // Valores iniciales y niveles base
-    [SerializeField] float startingTime;
-    [SerializeField] int initialMoney;
-    [SerializeField] int craneSizeLevel;
-    [SerializeField] int craneSpeedLevel;
-    [SerializeField] int bonusTime;
+
+    [SerializeField] e_Scenes startingScene;
+    [SerializeField] float  startingTime;
+    [SerializeField] int    initialMoney;
+    [SerializeField] int    craneSizeLevel;
+    [SerializeField] int    craneSpeedLevel;
+    [SerializeField] int    bonusTime;
 
     [Space(10)]
 
@@ -103,6 +105,9 @@ public class SceneManager : MonoBehaviour
     [SerializeField] bool isKeepMoneyUnlocked;
     [SerializeField] bool bonusTimeEnable;
     [SerializeField] bool LastMinuteEnabled;
+
+    [Space(5)]
+    [SerializeField] bool s_disableTimer;
 
     [Space(30)]
     [Header("EVENTS")]
@@ -143,8 +148,9 @@ public class SceneManager : MonoBehaviour
     {
         endLoopScript = EndLoopButton.GetComponent<GenericButton>();
 
-        prevScene    = e_Scenes.MAIN_MENU;
-        currentScene = e_Scenes.MACHINE_ELECTION;
+        currentScene = startingScene;
+        prevScene    = (e_Scenes) ((int) currentScene - 1);
+
         currentTime  = startingTime;
         SetUpShopOnStartup();
         SetUpStats();
@@ -183,15 +189,20 @@ public class SceneManager : MonoBehaviour
                 // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
                 {
-                    Debug.Log("Start Loop");
-                    StartLoop();
+                    changeScene(e_Scenes.MACHINE);
                 }
                 break;
             }
             // Escena de la máquina donde ocurre el game loop
             case e_Scenes.MACHINE:
             {
-                
+                if (prevScene == e_Scenes.MACHINE_ELECTION)
+                {
+                    changeScene(e_Scenes.MAIN_MENU);
+                    StartLoop();
+                    Debug.Log("LoopStarted");
+                }
+                // hacer cosas relacionadas con 
 
                 break;
             }
@@ -211,7 +222,7 @@ public class SceneManager : MonoBehaviour
         }
 
         // Si está en loop, actualizar el tiempo
-        if(isInLoop)
+        if(isInLoop && !s_disableTimer)
         {
             CheckTime();
         }

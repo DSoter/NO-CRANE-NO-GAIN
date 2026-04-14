@@ -50,7 +50,9 @@
                 0.0
             ],
             "ID": 5,
-            "adyacentSkillIDs": [],
+            "adyacentSkillIDs": [
+                11
+            ],
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
@@ -67,7 +69,9 @@
                 0.0
             ],
             "ID": 9,
-            "adyacentSkillIDs": [],
+            "adyacentSkillIDs": [
+                11
+            ],
             "maxLevel": 2,
             "currentLevel": 0,
             "cost": 1,
@@ -84,13 +88,50 @@
                 0.0
             ],
             "ID": 6,
-            "adyacentSkillIDs": [],
+            "adyacentSkillIDs": [
+                13,
+                14
+            ],
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": true
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "dammshawty",
+            "position": [
+                1.873162865638733,
+                6.599003314971924,
+                0.0
+            ],
+            "ID": 13,
+            "adyacentSkillIDs": [],
+            "maxLevel": 5,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "dammshawty",
+            "position": [
+                6.433162689208984,
+                8.029003143310547,
+                0.0
+            ],
+            "ID": 14,
+            "adyacentSkillIDs": [],
+            "maxLevel": 4,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
         },
         {
             "name": "other OTHER thingy",
@@ -101,13 +142,32 @@
                 0.0
             ],
             "ID": 7,
-            "adyacentSkillIDs": [],
+            "adyacentSkillIDs": [
+                12
+            ],
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": true
+        },
+        {
+            "name": "other OTHER thingy",
+            "description": "dammshawty",
+            "position": [
+                -1.7568371295928956,
+                8.23900318145752,
+                0.0
+            ],
+            "ID": 12,
+            "adyacentSkillIDs": [],
+            "maxLevel": 9,
+            "currentLevel": 0,
+            "cost": 1,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
         },
         {
             "name": "other OTHER thingy",

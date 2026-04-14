@@ -64,17 +64,10 @@ Shader "Unlit/Background"
 
                 float lineMask = 0.0;
 
-                // 🌊 Dibujar múltiples líneas de onda
-                for (int j = 0; j < 5; j++)
-                {
-                    if (j >= _WaveCount) break;
-
-                    float fj = (float)j;
-
-                    float waveY = 0.5 +
-                        sin(uv.x * _Frequency * (1.0 + fj * 0.3)
-                        + time * _Speed * (1.0 + fj * 0.5)
-                        + fj * 2.0)
+                float waveY = 0.5 +
+                        sin(uv.x * _Frequency * (1.0 * 0.3)
+                        + time * _Speed * (1.0 * 0.5)
+                        )
                         * _Amplitude;
 
                     // 📏 distancia a la línea
@@ -83,7 +76,6 @@ Shader "Unlit/Background"
                     // ✏️ línea fina (sin suavizado)
                     if (dist < _LineThickness)
                         lineMask = 1.0;
-                }
 
                 // 🎨 color sólido
                 if (lineMask > 0.5)

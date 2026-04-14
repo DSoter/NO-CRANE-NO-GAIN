@@ -19,6 +19,16 @@ public class EconomyManager : Singleton<EconomyManager>
     [Header("Bucket List")]
     [SerializeField] GameObject BucketList;
     [SerializeField] GameObject BucketItem;
+
+    [Header("Pitonise Events")]
+    [SerializeField] GameObject EventPrefavSmall;
+    [SerializeField] GameObject EventPrefavBig;
+    [SerializeField] GameObject ItemListPrefav;
+    [SerializeField] GameObject PitoniseEventsParent;
+
+    [SerializeField] int MaxPitoniseEvents;
+    [SerializeField] float EventSpawnRate;
+    [SerializeField] int HabilityPointsReward;
  
     [Space(10)]
     [Header("COLLECTIBLES")]
@@ -42,10 +52,14 @@ public class EconomyManager : Singleton<EconomyManager>
 
     private int itemCount;
     private bool isLoopStarted;
+    private int current_machine;
+
+    private IEnumerator pitonise_Coroutine;
+
 
     private Dictionary<int, bool> collection = new Dictionary<int, bool>(); // pareja {ID, unloked} que relaciona el ID de un objeto con saber si está desbloqueado o no
-
     private Dictionary<int, GameObject[]> itemReference = new Dictionary<int, GameObject[]>(); // pareja {ID, BucketListItem} relaciona el ID de un objeto con su representación en el BucketList
+    private List<PrizeEvent> Event_List = new List<PrizeEvent>();
 
     public void Start()
     {
@@ -59,6 +73,10 @@ public class EconomyManager : Singleton<EconomyManager>
         spawnParent.transform.localPosition = spawnPoint;
         itemCount = 0;
         isLoopStarted = false;
+        current_machine = 0;
+
+        pitonise_Coroutine = _spawnPitoniseEvents();
+
     }
 
 
@@ -71,12 +89,15 @@ public class EconomyManager : Singleton<EconomyManager>
     *   objeto y otro.
     *
     */
-    public void SpawnItems()
+    public void SpawnItems(int currentMachine)
     {
-        if(isLoopStarted){ StartCoroutine(_spawnItems());}
+        current_machine = currentMachine;
+        if(isLoopStarted){ 
+            StartCoroutine(_spawnItems());
+        }
     }
 
-
+    
     IEnumerator _spawnItems()
     {
         while (itemCount <= maxItemCount)
@@ -86,6 +107,89 @@ public class EconomyManager : Singleton<EconomyManager>
 
             yield return new WaitForSeconds(spawnFrequenzy);
         }    
+    }
+
+
+
+    int event_Count = 0;
+    IEnumerator _spawnPitoniseEvents()
+    {
+        while(true)
+        {
+            yield return new WaitForSeconds(EventSpawnRate);
+
+            if(event_Count <= MaxPitoniseEvents)
+            {
+                Spawn_Pitonise_Event();
+                event_Count++;
+            }
+        }
+    }
+
+    void Spawn_Pitonise_Event()
+    {
+
+        int item_count = Random.Range(2,3);
+
+        GameObject obj;
+        if(item_count == 2)
+        {
+            obj = Instantiate(EventPrefavSmall, PitoniseEventsParent.transform);
+        }
+        else 
+        {
+            obj = Instantiate(EventPrefavBig, PitoniseEventsParent.transform);
+
+
+        }
+        PrizeEvent script = obj.GetComponent<PrizeEvent>();
+
+        Event_List.Add(script);
+
+        // TODO -> randomize item count
+
+        List<int> already_Spawned = new List<int>();
+        // Creacion de los objetos
+        for (int i = 0; i < item_count; i++)
+        {
+            int  random_item = 0;
+            bool random_item_found = false;
+            while (!random_item_found)
+            {
+                random_item_found = true;
+                random_item = Random.Range(0,collectibles.Length);
+
+                foreach(int id in already_Spawned)
+                {
+                    if(random_item == id)
+                    {
+                        random_item_found = false;
+                    }
+                }
+            }
+            already_Spawned.Add(random_item);
+
+
+            Collectible item_info = collectibles[random_item].GetComponent<Collectible>();
+            SpriteRenderer item_renderer = collectibles[random_item].GetComponent<SpriteRenderer>();
+
+            GameObject item = Instantiate(ItemListPrefav, script.s_Item_List.transform); 
+
+            ItemList item_script = item.GetComponent<ItemList>();
+            item_script.ID = item_info.ID;
+            item.GetComponent<SpriteRenderer>().sprite = collectibles[random_item].GetComponent<SpriteRenderer>().sprite;
+
+            script.items[item_info.ID] = item;
+
+        }  
+    }
+
+        void Destroy_Pitonise_Events()
+        {
+            foreach (PrizeEvent pitonise_event in Event_List)
+            {
+                Destroy(pitonise_event.gameObject);
+        }
     }
 
     /***
@@ -180,13 +284,31 @@ public class EconomyManager : Singleton<EconomyManager>
     */
     public void collectableEarned(GameObject obj)
     {
-        
         Debug.Log("Collectible earned");
         // para acceder a sus atributos
         Collectible script = obj.GetComponent<Collectible>();
-        bool found = collection[script.ID];
+
+
+        // Busca en la lista de eventos si el objeto obtenido está en uno de estos eventos
+        foreach(PrizeEvent pitonise_event in Event_List)
+        {
+            if(pitonise_event.items.ContainsKey(script.ID))
+            {
+                GameObject item = pitonise_event.items[script.ID];
+
+                pitonise_event.item_count--;
+                Destroy(item);
+            }
+
+            if (pitonise_event.item_count <= 0)
+            {
+                Destroy(pitonise_event.gameObject);
+                onCollectibleEarned?.Invoke(false, 0, HabilityPointsReward);
+            }
+        }
 
         // Comprueba si el objeto ha sido desbloqueado
+        bool found = collection[script.ID];
         if (!found)
         {
             collection[script.ID] = true;
@@ -195,7 +317,7 @@ public class EconomyManager : Singleton<EconomyManager>
         onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
         
         itemCount--;
-        if(itemCount <= itemCountThreshold) {SpawnItems();}
+        if(itemCount <= itemCountThreshold) {SpawnItems(current_machine);}
         Destroy(obj);
 
     }
@@ -210,6 +332,8 @@ public class EconomyManager : Singleton<EconomyManager>
     public void startLoop()
     {
         isLoopStarted = true;
+        StartCoroutine(pitonise_Coroutine);
+
     }
 
     /***
@@ -223,7 +347,38 @@ public class EconomyManager : Singleton<EconomyManager>
     public void endLoop()
     {
         isLoopStarted = false;
+        StopCoroutine(pitonise_Coroutine);
+        Destroy_Pitonise_Events();
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // VARIABLES EN DESUSO 
 
