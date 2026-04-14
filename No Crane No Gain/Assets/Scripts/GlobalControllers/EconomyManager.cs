@@ -129,7 +129,7 @@ public class EconomyManager : Singleton<EconomyManager>
     void Spawn_Pitonise_Event()
     {
 
-        int item_count = Random.Range(2,3);
+        int item_count = Random.Range(2,4);
 
         GameObject obj;
         if(item_count == 2)
@@ -144,13 +144,14 @@ public class EconomyManager : Singleton<EconomyManager>
         }
         PrizeEvent script = obj.GetComponent<PrizeEvent>();
 
+        script.item_count = item_count;
         Event_List.Add(script);
 
         // TODO -> randomize item count
 
         List<int> already_Spawned = new List<int>();
         // Creacion de los objetos
-        for (int i = 0; i < item_count; i++)
+        for (int i = 0; i < script.item_count; i++)
         {
             int  random_item = 0;
             bool random_item_found = false;
@@ -303,8 +304,12 @@ public class EconomyManager : Singleton<EconomyManager>
             if (pitonise_event.item_count <= 0)
             {
                 Destroy(pitonise_event.gameObject);
+                Event_List.Remove(pitonise_event);
                 onCollectibleEarned?.Invoke(false, 0, HabilityPointsReward);
+
+                
             }
+            break;
         }
 
         // Comprueba si el objeto ha sido desbloqueado
