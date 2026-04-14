@@ -2853,6 +2853,7 @@ MonoBehaviour:
   - {fileID: 2870947461122624743}
   - {fileID: 113693372}
   - {fileID: 19056256}
+  - {fileID: 822901283}
   Machines:
   - {fileID: 1090603656}
   Abilities:
@@ -2962,6 +2963,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  StartTransitionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   spawnObjects:
     m_PersistentCalls:
       m_Calls:
@@ -4835,7 +4839,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 43592627961784618, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_MaskInteraction
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 278756881408371278, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.size
@@ -4883,7 +4887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1706208148713213025, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_MaskInteraction
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3500210984156036423, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_MaskInteraction

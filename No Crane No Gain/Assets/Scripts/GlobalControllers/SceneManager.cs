@@ -27,6 +27,7 @@ public class SceneManager : MonoBehaviour
         PITONISE            = 2,
         MACHINE_ELECTION    = 3,
         MACHINE             = 4,
+        TRANSITION          = 5
         
     } 
 
@@ -117,6 +118,9 @@ public class SceneManager : MonoBehaviour
     [SerializeField] UnityEvent startLoop;
     [SerializeField] UnityEvent endLoop;
 
+    [SerializeField] UnityEvent<int> StartTransitionEvent;
+
+
     [Space(5)]
     [Header("Spawn/Destro objects")]
     [SerializeField] UnityEvent<int> spawnObjects; 
@@ -203,6 +207,12 @@ public class SceneManager : MonoBehaviour
                     Debug.Log("LoopStarted");
                 }
                 // hacer cosas relacionadas con 
+
+                if(currentTime <= 0)
+                {
+                    EndLoop();
+                    StartTransition((int) e_Scenes.PITONISE);
+                }
 
                 break;
             }
@@ -444,6 +454,32 @@ public class SceneManager : MonoBehaviour
 
     }
 
+
+    /**
+    *
+    *   El método StartTransition() es invocado cada vez que se cambie de escena, y 
+    *   es el encargado de realizar la transición entre una escena y otra.
+    *   
+    *   Llamará al script de transición para que realice la transición, y además 
+    *   Se comunique con la escena a cargar para que esta realice las operaciones
+    *   necesarias (cargar objetos, destruir objetos, etc.)
+    *
+    *   Cuando el periodo de transición se pase, se invocará el método EndTransition(),
+    *   Que cambiará la escena a la correspondiente.
+    */
+
+    public void StartTransition(int targetScene)
+    {
+
+        StartTransitionEvent?.Invoke(targetScene);
+
+    }
+
+    public void EndTransition(int targetScene)
+    {
+
+    }
+
     /**
     *   Mantener el contexto de la escena previa es importante 
     *   para cambiar a la escena correcta en función a la 
@@ -469,12 +505,6 @@ public class SceneManager : MonoBehaviour
     */
     void CheckTime()
     {
-        if(currentTime <= 0)
-        {
-            EndLoop();
-            return;
-        }
-
         currentTime -= 1.0f * Time.deltaTime;
 
         timer.text = ((int) currentTime).ToString();
@@ -568,3 +598,5 @@ public class SceneManager : MonoBehaviour
     }
 
 }
+
+
