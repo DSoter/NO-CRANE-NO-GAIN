@@ -113,9 +113,9 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     void Start()
     {
         LoadSkillTree();
+        InitializeSkillTree();
 
         if (s_inEditor || s_overrideEvents) {
-             InitializeSkillTree();
 
             GameObject saveButton = Instantiate(GenericButtonPrefav, new Vector3(7.898893f,2.949447f,0.0f), Quaternion.identity);
             GenericButton script = saveButton.GetComponent<GenericButton>();
@@ -127,6 +127,11 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
         inPitoniseScene = false;
 
+        // Muestra los Puntos de habilidad
+        if(!s_inEditor)
+        {
+            SkillPointsText.text = sceneScript?.GetHabilityPoints().ToString() + " HP";
+        }
 
     }
 
@@ -183,11 +188,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         prev_mousePos = current_mousePos;
 
 
-        // Muestra los Puntos de habilidad
-        if(!s_inEditor)
-        {
-            SkillPointsText.text = sceneScript?.GetHabilityPoints().ToString() + " HP";
-        }
+        
     }
 
     void OnApplicationQuit()
@@ -225,7 +226,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             DirectoryInfo dirInf = new DirectoryInfo(persistencePath);
 
             // si no se encuentra en modo editor, o si no encunetra el saveFile en el directorio "/Resources" entonces busca el .json por defecto 
-            if (s_inEditor || (dirInf.GetFiles(saveFileName)).Length == 0 )
+            if (s_dontSave || s_inEditor || (dirInf.GetFiles(saveFileName)).Length == 0 )
             {
 
                 string filepath = Application.dataPath + "/Resources/Persistence/SkillTree/" + defaultSkillTreeName + ".json";
@@ -690,7 +691,13 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
                 // invocamos el evento (no se envia si s_feeHabilities está activado)
                 onUnlokedSkill?.Invoke(skill.ID, skill.cost, skill.currentLevel);
-                
+
+                // Actualiza los Puntos de habilidad
+                if(!s_inEditor)
+                {
+                    SkillPointsText.text = sceneScript?.GetHabilityPoints().ToString() + " HP";
+                }
+                        
             } 
             else
             {  
@@ -719,18 +726,25 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     public void enterPitoniseScene()
     {
-        InitializeSkillTree();
+        SkillNameText.enabled = true;
+        SkillDescriptionText.enabled = true;
+        SkillCostText.enabled = true;
+        SkillPointsText.enabled = true;
+
         inPitoniseScene = true;
     }
 
     public void exitPitoniseScene()
     {
+        SkillNameText.enabled = false;
+        SkillDescriptionText.enabled = false;
+        SkillCostText.enabled = false;
+        SkillPointsText.enabled = false;
+
         inPitoniseScene = false;
         
 
     }
-
-
 
 
 

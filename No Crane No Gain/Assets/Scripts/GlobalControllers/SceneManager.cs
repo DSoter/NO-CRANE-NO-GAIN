@@ -26,9 +26,7 @@ public class SceneManager : MonoBehaviour
         PAUSE               = 1,
         PITONISE            = 2,
         MACHINE_ELECTION    = 3,
-        MACHINE             = 4,
-        TRANSITION          = 5
-        
+        MACHINE             = 4,        
     } 
 
     private enum e_MachineNumber
@@ -119,6 +117,8 @@ public class SceneManager : MonoBehaviour
     [SerializeField] UnityEvent endLoop;
 
     [SerializeField] UnityEvent<int> StartTransitionEvent;
+    [SerializeField] UnityEvent      EndTransitionEvent;
+
 
 
     [Space(5)]
@@ -173,6 +173,7 @@ public class SceneManager : MonoBehaviour
             // Menú principal
             case e_Scenes.MAIN_MENU:
             {
+                EnableScene(Scenes[(int) currentScene]);
                 break;
             }
             // Menu de pausa
@@ -183,35 +184,34 @@ public class SceneManager : MonoBehaviour
             // selección de máquinas
             case e_Scenes.MACHINE_ELECTION:
             {
-                if(prevScene == e_Scenes.PITONISE)
+                if(prevScene != currentScene)
                 {
-                    changeScene(e_Scenes.MACHINE_ELECTION);
-                    EnableScene(Scenes[(int) currentScene]);
+                    prevScene = currentScene;
                 }
 
                 selectedMachine = e_MachineNumber.MACHINE1;
                 // al pulsar "enter" se inicia el loop
                 if(Input.GetKeyDown(KeyCode.Return))  
                 {
-                    changeScene(e_Scenes.MACHINE);
+                    goToScene((int) e_Scenes.MACHINE);
                 }
                 break;
             }
             // Escena de la máquina donde ocurre el game loop
             case e_Scenes.MACHINE:
             {
-                if (prevScene == e_Scenes.MACHINE_ELECTION)
+                if (prevScene != currentScene)
                 {
-                    changeScene(e_Scenes.MAIN_MENU);
+                    prevScene = currentScene;
+                    
                     StartLoop();
-                    Debug.Log("LoopStarted");
+                    Debug.Log("Loop Started");
                 }
-                // hacer cosas relacionadas con 
 
-                if(currentTime <= 0)
+                if(currentTime <= 0 && isInLoop)
                 {
                     EndLoop();
-                    StartTransition((int) e_Scenes.PITONISE);
+                    goToScene((int) e_Scenes.PITONISE);
                 }
 
                 break;
@@ -219,9 +219,9 @@ public class SceneManager : MonoBehaviour
             case e_Scenes.PITONISE:
             {
                 // Solo se ejecuta cuando se cambia de escena
-                if(prevScene == e_Scenes.MACHINE)
+                if(prevScene != currentScene)
                 {
-                    changeScene(e_Scenes.PITONISE);
+                    prevScene = currentScene;
 
                     Debug.Log("Loop Ended");
                     EnableScene(Scenes[(int) e_Scenes.PITONISE]);
@@ -235,9 +235,10 @@ public class SceneManager : MonoBehaviour
         if(isInLoop && !s_disableTimer)
         {
             CheckTime();
+            money.text =  currentMoney.ToString();
+
         }
 
-        money.text =  currentMoney.ToString();
     }
 
     /***
@@ -404,12 +405,10 @@ public class SceneManager : MonoBehaviour
     */ 
     void StartLoop()
     {
-        changeScene(e_Scenes.MACHINE);
         isInLoop = true; 
 
-        // Muestra la UI del juego y habilita la escena de las máquinas, y la máquina que se ha seleccionado
+        // Muestra la UI del juego y la máquina que se ha seleccionado
         EnableUI(); 
-        EnableScene(Scenes[(int)e_Scenes.MACHINE]);
         EnableScene(Machines[(int)selectedMachine]);
 
         currentTime = startingTime * startingTimeMultiplier;
@@ -427,11 +426,9 @@ public class SceneManager : MonoBehaviour
 
     public void EndLoop()
     {
-        changeScene(e_Scenes.PITONISE);
         isInLoop = false;
 
         DisableUI();
-        DisableScene(Scenes[(int)e_Scenes.MACHINE]);
         DisableScene(Machines[(int)selectedMachine]);
 
         currentTime = 0;
@@ -445,13 +442,13 @@ public class SceneManager : MonoBehaviour
         // Economy manager
         destroyObjects?.Invoke(); // destruye los objetos
         destroyBucketList?.Invoke(); // destruye la lista de coleccionables
+
+        goToScene((int) e_Scenes.PITONISE);
     }
 
     public void ExitPitoniseScene()
     {
-        DisableScene(Scenes[(int) e_Scenes.PITONISE]);
-        changeScene(e_Scenes.MACHINE_ELECTION);
-
+        goToScene((int) e_Scenes.MACHINE_ELECTION);
     }
 
 
@@ -465,19 +462,19 @@ public class SceneManager : MonoBehaviour
     *   necesarias (cargar objetos, destruir objetos, etc.)
     *
     *   Cuando el periodo de transición se pase, se invocará el método EndTransition(),
-    *   Que cambiará la escena a la correspondiente.
+    *   Que cambiará la escena actual a la correspondiente.
     */
 
     public void StartTransition(int targetScene)
     {
-
         StartTransitionEvent?.Invoke(targetScene);
 
     }
 
     public void EndTransition(int targetScene)
     {
-
+        changeScene((e_Scenes) targetScene);
+        EndTransitionEvent?.Invoke();
     }
 
     /**
@@ -485,13 +482,20 @@ public class SceneManager : MonoBehaviour
     *   para cambiar a la escena correcta en función a la 
     *   escena de la que provienes
     *   
-    *
-    *
     */
     void changeScene(e_Scenes newScene)
     {
         prevScene = currentScene;
         currentScene = newScene;
+
+        DisableScene(Scenes[(int)prevScene]);
+        EnableScene(Scenes[(int)currentScene]);
+
+    }
+
+    public void goToScene(int newScene)
+    {
+        StartTransition(newScene);
     }
 
     /***
@@ -561,6 +565,24 @@ public class SceneManager : MonoBehaviour
     }
 
 
+
+    /***
+    *
+    *   UnlockHability() es un método llamado desde el SkillTreeManager, tras
+    *   Desbloquear una habilidad. 
+    *
+    *   Se encarga de actualizar los puntos de habilidad del jugador, restando
+    *   el coste de la habilidad a la cantidad total de puntos del jugador.
+    *
+    *   Adicionalmente, se añade un parámetro skill_level, que indica el nivel
+    *   al que se ha mejorado la habilidad. Este parámetro se pasa para poder
+    *   ajustar la configuración de las habilidades para opciones con varios
+    *   niveles. 
+    *
+    *   Es necesario escribir manualmente el comportamiento de cada habilidad en
+    *   el switch() de la función.
+    *
+    */ 
     public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 

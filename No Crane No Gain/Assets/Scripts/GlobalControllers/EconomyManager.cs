@@ -130,6 +130,7 @@ public class EconomyManager : Singleton<EconomyManager>
     {
 
         int item_count = Random.Range(2,4);
+        Debug.Log(item_count);
 
         GameObject obj;
         if(item_count == 2)
@@ -185,12 +186,15 @@ public class EconomyManager : Singleton<EconomyManager>
         }  
     }
 
-        void Destroy_Pitonise_Events()
+    void Destroy_Pitonise_Events()
+    {
+        foreach (PrizeEvent pitonise_event in Event_List)
         {
-            foreach (PrizeEvent pitonise_event in Event_List)
-            {
-                Destroy(pitonise_event.gameObject);
+            Destroy(pitonise_event.gameObject);
         }
+
+        Event_List.Clear();
+        event_Count = 0;
     }
 
     /***
@@ -205,6 +209,8 @@ public class EconomyManager : Singleton<EconomyManager>
         {
             Destroy(obj.gameObject);
         }
+
+        itemCount = 0;
     }
 
     /***
@@ -230,6 +236,12 @@ public class EconomyManager : Singleton<EconomyManager>
             aux[0] = instance.transform.GetChild(1).gameObject;
             aux[1] = instance.transform.GetChild(3).gameObject;
 
+            if(collection[obj.GetComponent<Collectible>().ID] == true)
+            {
+                aux[0].SetActive(true);
+                aux[1].SetActive(true);
+            }
+
             // almacena las referencias al item en el diccionario 
             itemReference[obj.GetComponent<Collectible>().ID] = aux;
 
@@ -238,6 +250,8 @@ public class EconomyManager : Singleton<EconomyManager>
             child.gameObject.GetComponent<SpriteRenderer>().sprite = obj.GetComponent<SpriteRenderer>().sprite;
             child.localScale -= new Vector3(0.30f, 0.30f,0.0f);
             child.localPosition += new Vector3(0.05f, 0.05f, 0.0f);
+
+                
         }
     }  
 
@@ -285,7 +299,6 @@ public class EconomyManager : Singleton<EconomyManager>
     */
     public void collectableEarned(GameObject obj)
     {
-        Debug.Log("Collectible earned");
         // para acceder a sus atributos
         Collectible script = obj.GetComponent<Collectible>();
 
@@ -293,23 +306,27 @@ public class EconomyManager : Singleton<EconomyManager>
         // Busca en la lista de eventos si el objeto obtenido está en uno de estos eventos
         foreach(PrizeEvent pitonise_event in Event_List)
         {
+            bool item_found = false;
             if(pitonise_event.items.ContainsKey(script.ID))
             {
                 GameObject item = pitonise_event.items[script.ID];
-
+                pitonise_event.items.Remove(script.ID); 
                 pitonise_event.item_count--;
                 Destroy(item);
+                item_found = true;
             }
 
             if (pitonise_event.item_count <= 0)
             {
-                Destroy(pitonise_event.gameObject);
                 Event_List.Remove(pitonise_event);
+                Destroy(pitonise_event.gameObject);
                 onCollectibleEarned?.Invoke(false, 0, HabilityPointsReward);
 
-                
             }
-            break;
+
+            if(item_found == true)
+                break;
+            
         }
 
         // Comprueba si el objeto ha sido desbloqueado
