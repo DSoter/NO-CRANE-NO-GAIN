@@ -3132,7 +3132,7 @@ MonoBehaviour:
   ultraItemChance: 0.1
   LegendItemChance: 0.5
   doubleValueChance: 0
-  startingScene: 3
+  startingScene: 0
   startingTime: 120
   initialMoney: 1
   craneSizeLevel: 0
