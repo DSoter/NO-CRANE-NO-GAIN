@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8592193747240815075}
   - component: {fileID: 6808094894332371996}
   - component: {fileID: 3891729156290098292}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: 18_Big_Cheese
   m_TagString: Untagged
   m_Icon: {fileID: 0}

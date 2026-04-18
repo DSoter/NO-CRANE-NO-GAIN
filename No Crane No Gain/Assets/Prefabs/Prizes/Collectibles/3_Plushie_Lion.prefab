@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 4083973523515560508}
   - component: {fileID: 9154776933331899967}
   - component: {fileID: 759799370644532446}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: 3_Plushie_Lion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1070925005
-  m_SortingLayer: -4
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 5772938569669812353, guid: 6e88dc94fa85d3f44833669ecabdfa99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

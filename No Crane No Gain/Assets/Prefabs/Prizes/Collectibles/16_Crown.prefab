@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: 3007930358544070570}
   - component: {fileID: 3735924663148706618}
   - component: {fileID: 5173307602104405493}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: 16_Crown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1070925005
-  m_SortingLayer: -4
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: -2442219877863686660, guid: 6e88dc94fa85d3f44833669ecabdfa99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

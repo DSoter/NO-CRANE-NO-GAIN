@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 4034437615739588681}
   - component: {fileID: 7442116268059011283}
   - component: {fileID: 727557210585105746}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: 8_Mushroom_Red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1070925005
-  m_SortingLayer: -4
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 2724117425149358729, guid: 6e88dc94fa85d3f44833669ecabdfa99, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
