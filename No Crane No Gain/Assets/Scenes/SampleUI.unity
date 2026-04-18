@@ -3070,6 +3070,7 @@ GameObject:
   - component: {fileID: 1460255977}
   - component: {fileID: 1460255978}
   - component: {fileID: 1460255979}
+  - component: {fileID: 1460255980}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -3382,6 +3383,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1460255980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460255974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ce08eec718a2f4596ec21cbbdf67bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trolley: {fileID: 0}
+  claw: {fileID: 0}
+  economy: {fileID: 0}
 --- !u!1 &1641653437
 GameObject:
   m_ObjectHideFlags: 0
@@ -5252,6 +5268,10 @@ PrefabInstance:
     - target: {fileID: 278756881408371278, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: onReleaseEnter.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 492571258870363133, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -61.30005
       objectReference: {fileID: 0}
     - target: {fileID: 502225663021445145, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
       propertyPath: m_Name

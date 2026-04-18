@@ -780,4 +780,23 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         InitializeSkillTree();
     }
 
+
+    /**
+     *  GetActiveSkills() es una función que devuelve una lista con todas 
+     *  las habilidades que están al menos a nivel 1
+     */
+    public List<Skill> GetActiveSkills()
+    {
+        List<Skill> activeSkills = new List<Skill>();
+        if(skillTree != null && skillTree.skills != null)
+        {
+            foreach(Skill skill in skillTree.skills)
+            {
+                if(skill.currentLevel > 0)
+                    activeSkills.Add(skill);
+            }
+        } 
+        return activeSkills;
+    }
+
 }
