@@ -2,7 +2,7 @@
 - Project name: No Crane No Gain
 - Unity version: Unity 6000.0.52f1
 - Active game object:
-  - Name: 0_Basic_Blue
+  - Name: GameController
   - Tag: Untagged
-  - Layer: Prizes
+  - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
