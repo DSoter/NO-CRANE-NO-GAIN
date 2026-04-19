@@ -514,7 +514,7 @@ public class SceneManager : MonoBehaviour
 
             case e_Scenes.MAIN_MENU:
 
-                audioManager.changeMusic(AudioManager.e_Music.NONE);
+                audioManager.changeMusic(AudioManager.e_Music.MAIN_MENU);
 
                 break;
 
@@ -532,7 +532,7 @@ public class SceneManager : MonoBehaviour
 
             case e_Scenes.PITONISE:
 
-                audioManager.changeMusic(AudioManager.e_Music.NONE);
+                audioManager.changeMusic(AudioManager.e_Music.PYTHONESS);
 
 
                 break;
