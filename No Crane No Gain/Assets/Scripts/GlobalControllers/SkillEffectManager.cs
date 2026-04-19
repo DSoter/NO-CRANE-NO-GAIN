@@ -8,6 +8,10 @@ public class SkillEffectManager : MonoBehaviour
     [SerializeField] private ClawController claw;
     [SerializeField] private EconomyManager economy;
 
+    [Header("Managers")]
+    [SerializeField] private SceneManager sceneManager;
+
+
     [Header("Base Stats - Para cálculos porcentuales")]
     private float baseTrolleyVelocity;
     private float baseClawForce;
@@ -124,6 +128,11 @@ public class SkillEffectManager : MonoBehaviour
 
     private void MoreHabPoints(int level) 
     { 
+        if(EconomyManager.Instance != null)
+        {
+            EconomyManager.Instance.bonusHpPerNewItem = level;
+            Debug.Log($"Perk Activado: Ahora los nuevos coleccionables dan {level} puntos extra de habilidad.");
+        }
     }
 
     private void ExtraValueLastMinute(int level) 
@@ -139,8 +148,24 @@ public class SkillEffectManager : MonoBehaviour
     {
     }
 
-    private void TempHabLvl1(int level) { }
-    private void TempHabLvl2(int level) { }
+    private void TempHabLvl1(int level) 
+    {
+        //Tamaño de garra (?) - Falta comprobar
+        if(sceneManager != null)
+        {
+            sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SIZE, level);
+            Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Tamaño de Garra");
+        }
+    }
+    private void TempHabLvl2(int level) 
+    {
+        //Velocidad de gancho (?) - Falta comprobar
+        if (sceneManager != null)
+        {
+            sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SPEED, level);
+            Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Velocidad horizontal");
+        }
+    }
     private void SaveStateTempHab()
     {
 

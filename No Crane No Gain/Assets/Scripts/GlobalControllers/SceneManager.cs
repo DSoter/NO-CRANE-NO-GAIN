@@ -147,6 +147,9 @@ public class SceneManager : MonoBehaviour
     private int habilityPoints;
     private GenericButton endLoopScript;
 
+    private int baseCraneSizeLevel = 0;
+    private int baseCraneSpeedLevel = 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -405,7 +408,12 @@ public class SceneManager : MonoBehaviour
     */ 
     void StartLoop()
     {
-        isInLoop = true; 
+        isInLoop = true;
+
+        //Reseteamos las estadísticas temporales a la base que nos da el skillTree
+        craneSizeLevel = baseCraneSizeLevel;
+        craneSpeedLevel = baseCraneSpeedLevel;
+        configureTemporalAbilities();
 
         // Muestra la UI del juego y la máquina que se ha seleccionado
         EnableUI(); 
@@ -617,6 +625,32 @@ public class SceneManager : MonoBehaviour
     public int GetHabilityPoints()
     {
         return habilityPoints;
+    }
+
+    /***
+     * 
+     * SetStartingTemporalLevel() es llamado por el SkillEffectManager
+     * Actualiza el nivel base con el que el jugador empieza el loop
+     * 
+     */
+    public void SetStartingTemporalLevel(TemporalAbility.e_AbilityID iD, int newBaseLevel)
+    {
+        switch (iD)
+        {
+            case TemporalAbility.e_AbilityID.CRANE_SIZE:
+                baseCraneSizeLevel = newBaseLevel;
+                craneSizeLevel = newBaseLevel;
+                break;
+            case TemporalAbility.e_AbilityID.CRANE_SPEED:
+                baseCraneSpeedLevel = newBaseLevel;
+                craneSpeedLevel = newBaseLevel;
+                break;
+            default:
+                Debug.LogWarning("Intento de subir nivel base a una habilidad no reconocida");
+                break;
+        }
+
+        configureTemporalAbilities();
     }
 
 }
