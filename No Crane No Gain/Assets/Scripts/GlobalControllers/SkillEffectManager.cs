@@ -70,42 +70,82 @@ public class SkillEffectManager : MonoBehaviour
         switch ((SkillIDs)skillID)
         {
             case SkillIDs.FreeMachine:
-                //ApplyFreeMachine(level); 
+                ApplyFreeMachine(level); 
                 break;
             case SkillIDs.MoreMoney:
-
+                MoreMoneyFirst(level);
                 break;
             case SkillIDs.MoreHabPoints:
-
+                MoreHabPoints(level);
                 break;
             case SkillIDs.ExtraValueLastMinute:
-
+                ExtraValueLastMinute(level);
                 break;
             case SkillIDs.OneMinuteMore:
-
+                MoreTimeForRound(level);
                 break;
             case SkillIDs.RareItems:
-
+                RareItems(level);
                 break;
             case SkillIDs.OneLvlExtra1:
-
+                TempHabLvl1(level);
                 break;
             case SkillIDs.OneLvlExtra2:
-
+                TempHabLvl2(level);
                 break;
             case SkillIDs.SaveLvlTemp:
-
+                SaveStateTempHab();
                 break;
             case SkillIDs.MoreValueMachine1:
-
+                MoreValueMachine1(level);
                 break;
             case SkillIDs.MoreValueMachine2:
-
+                MoreValueMachine2(level);
                 break;
             default:
-
+                Debug.LogWarning($"Habilidad con ID {skillID} no tiene un efecto programado aún.");
                 break;
-
-        }
+        }    
     }
+
+
+    // Implementación de los perks
+
+    private void ApplyFreeMachine(int level)
+    {
+        Debug.Log("Perk Activado: ¡La primera partida es gratis!");
+        // A implementar cuando se establezcan los precios de las máquinas.
+    }
+
+    private void MoreMoneyFirst(int level)
+    {
+        // A implementar cuando se establezca el monedero inicial
+    }
+
+    private void MoreHabPoints(int level) 
+    { 
+    }
+
+    private void ExtraValueLastMinute(int level) 
+    { 
+    }
+
+    private void MoreTimeForRound(int level)
+    {
+
+    }
+
+    private void RareItems(int level)
+    {
+    }
+
+    private void TempHabLvl1(int level) { }
+    private void TempHabLvl2(int level) { }
+    private void SaveStateTempHab()
+    {
+
+    }
+    private void MoreValueMachine1(int level) { }
+    private void MoreValueMachine2(int level) { }
+
 }

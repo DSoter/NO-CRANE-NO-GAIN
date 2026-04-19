@@ -61,6 +61,8 @@ public class EconomyManager : Singleton<EconomyManager>
     private Dictionary<int, GameObject[]> itemReference = new Dictionary<int, GameObject[]>(); // pareja {ID, BucketListItem} relaciona el ID de un objeto con su representación en el BucketList
     private List<PrizeEvent> Event_List = new List<PrizeEvent>();
 
+    public int bonusHpPerNewItem = 0;
+
     public void Start()
     {
 
@@ -331,12 +333,16 @@ public class EconomyManager : Singleton<EconomyManager>
 
         // Comprueba si el objeto ha sido desbloqueado
         bool found = collection[script.ID];
+
+        int hpToGive = script.habilityPointsValue;
         if (!found)
         {
             collection[script.ID] = true;
             UnlockBucketListItem(script.ID);
+
+            hpToGive += bonusHpPerNewItem;
         }
-        onCollectibleEarned?.Invoke(found, script.value ,script.habilityPointsValue);
+        onCollectibleEarned?.Invoke(found, script.value , hpToGive);
         
         itemCount--;
         if(itemCount <= itemCountThreshold) {SpawnItems(current_machine);}
