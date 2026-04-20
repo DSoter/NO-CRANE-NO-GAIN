@@ -243,7 +243,7 @@ public class SceneManager : MonoBehaviour
         if(isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text =  currentMoney.ToString();
+            money.text =  currentMoney.ToString() + "$";
 
         }
 
