@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
 using UnityEngine.Events;
+using NUnit.Framework.Constraints;
 
 
 public class SceneManager : MonoBehaviour
@@ -130,8 +131,12 @@ public class SceneManager : MonoBehaviour
     [Header("Bucket list manipulation")]
     [SerializeField] UnityEvent<int> loadBucketList;
     [SerializeField] UnityEvent      destroyBucketList;
- 
+
+
+
     /////////////////////////////////////////
+
+    private AudioManager audioManager;
 
     private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities   = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
     private Dictionary<ActiveAbility.e_AbilityID, GameObject>        activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
@@ -153,6 +158,8 @@ public class SceneManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        audioManager = GetComponent<AudioManager>();
+
         endLoopScript = EndLoopButton.GetComponent<GenericButton>();
 
         currentScene = startingScene;
@@ -165,6 +172,7 @@ public class SceneManager : MonoBehaviour
         DisableUI();
         DisableAllScenes();
 
+        EnableScene(Scenes[(int) currentScene]);
     }
 
     // Update is called once per frame
@@ -496,8 +504,49 @@ public class SceneManager : MonoBehaviour
         prevScene = currentScene;
         currentScene = newScene;
 
+        changeMusic(newScene);
+
         DisableScene(Scenes[(int)prevScene]);
         EnableScene(Scenes[(int)currentScene]);
+
+    }
+
+    private void changeMusic(e_Scenes newScene) {
+
+        switch (newScene) {
+
+            case e_Scenes.PAUSE:
+
+                audioManager.changeMusic(AudioManager.e_Music.NONE);
+
+                break;
+
+            case e_Scenes.MAIN_MENU:
+
+                audioManager.changeMusic(AudioManager.e_Music.MAIN_MENU);
+
+                break;
+
+            case e_Scenes.MACHINE_ELECTION:
+
+                audioManager.changeMusic(AudioManager.e_Music.NONE);
+
+                break;
+
+            case e_Scenes.MACHINE:
+
+                audioManager.changeMusic(AudioManager.e_Music.CLAW_MACHINE);
+
+                break;
+
+            case e_Scenes.PITONISE:
+
+                audioManager.changeMusic(AudioManager.e_Music.PYTHONESS);
+
+
+                break;
+
+        };
 
     }
 
@@ -549,7 +598,6 @@ public class SceneManager : MonoBehaviour
                         tempAbilities[id].updateLevel(craneSizeLevel);
 
                         ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x * sizeMultiplier, ClawBase.transform.localScale.y * sizeMultiplier, 1f);
-                        Debug.Log(ClawBase.transform.localScale);
 
                     }
                     break;
@@ -594,7 +642,6 @@ public class SceneManager : MonoBehaviour
     public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 
-        Debug.Log("Unlocking Skill with ID: " + skill_ID);
         // podemos hacer esta operación sin comprobación ya que en el
         // script "SkillTreeManager" (que es el que invoca este método)
         // ya hacemos la comprobación de saber si tenemos los suficientes

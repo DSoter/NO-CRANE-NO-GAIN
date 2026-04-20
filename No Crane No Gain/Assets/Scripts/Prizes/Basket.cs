@@ -10,8 +10,16 @@ public class Basket : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        collision.gameObject.GetComponent<PolygonCollider2D>().enabled = false;
-        onItemTrigger?.Invoke(collision.gameObject);
+        if (collision.gameObject.layer == 7) {
+
+            foreach(Collider2D col in collision.gameObject.GetComponents<Collider2D>()) {
+                col.enabled = false;
+            }
+
+            onItemTrigger?.Invoke(collision.gameObject);
+
+        }
+
     }
 
 

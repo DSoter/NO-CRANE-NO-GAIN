@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
+
 
 public class ShopButton : MonoBehaviour
 {
@@ -9,6 +11,8 @@ public class ShopButton : MonoBehaviour
     [SerializeField] Vector3 hoverShopPos; 
     [SerializeField] Vector3 openShopPos;
     [SerializeField] float offset;
+
+    [SerializeField] float secondsOfSuspension;
 
     [SerializeField] float openSpeed;
 
@@ -48,10 +52,10 @@ public class ShopButton : MonoBehaviour
         currentPos = aproximatePos(shop.transform.position, targetPosition);
         shop.transform.position += currentPos * Time.deltaTime;
 
-        if(shopOpen && triggerDisabled && !travelling){enableTriggers();}
-        else if(!shopOpen && !triggerDisabled) {disableTriggers();}
+        //if(shopOpen && triggerDisabled){enableTriggers();}
+        //else if(!shopOpen && !triggerDisabled) {disableTriggers();}
 
-        checkShopTrigger();
+        //checkShopTrigger();
 
     }
 
@@ -61,9 +65,11 @@ public class ShopButton : MonoBehaviour
         {
             if(Input.GetButtonDown("Fire1"))
             {
+                StartCoroutine(DisableTriggerOnMove());
                 shopOpen = true;
                 targetPosition = openShopPos;
                 transform.localPosition = new Vector3(colliderOpenPos,-4.770651f,0f) ;
+
             }
             else
             {
@@ -72,9 +78,11 @@ public class ShopButton : MonoBehaviour
         }
         else
         {
+            //StartCoroutine(DisableTriggerOnMove());
             shopOpen = false;
             targetPosition = closedShopPos;
             transform.localPosition = new Vector3(colliderOriginalPos,-4.770651f,0f);
+            disableTriggers();
 
         }
     }   
@@ -84,6 +92,17 @@ public class ShopButton : MonoBehaviour
         if(!shopOpen) { targetPosition = closedShopPos; }
     }
 
+
+    IEnumerator DisableTriggerOnMove()
+    {
+        disableTriggers();
+        GetComponent<Collider2D>().enabled = false;
+
+        yield return new WaitForSeconds(secondsOfSuspension);
+
+        enableTriggers();
+        GetComponent<Collider2D>().enabled = true; 
+    }
 
     /***
     *
@@ -110,8 +129,11 @@ public class ShopButton : MonoBehaviour
         newPos.x = (destPos.x - currentPos.x) * openSpeed; 
         newPos.y = (destPos.y - currentPos.y) * openSpeed;
         //Debug.Log(newPos.x);
+        
+        /*
         if(newPos.x <= offset) {travelling = false;}
         else{ travelling = true;}  
+        */
 
         return newPos; 
     }
