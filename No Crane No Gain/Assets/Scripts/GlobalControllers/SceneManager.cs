@@ -169,6 +169,7 @@ public class SceneManager : MonoBehaviour
         DisableUI();
         DisableAllScenes();
 
+        EnableScene(Scenes[(int) currentScene]);
     }
 
     // Update is called once per frame

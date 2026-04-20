@@ -562,15 +562,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         }
     }
 
-    void UpdateLines()    
-    {
-        foreach(Line line in lines)
-        {
-            line.renderer.SetPosition(0, line.button1.gameObject.transform.position);
-            line.renderer.SetPosition(1, line.button2.gameObject.transform.position);
-        }
-    }
-    
+   
     /***
     *
     *   Método invocado por el evento OnReleaseEnter() de un boton SkillButton. 
@@ -729,6 +721,32 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     }
 
 
+   
+
+     void UpdateLines()    
+    {
+        foreach(Line line in lines)
+        {
+            line.renderer.SetPosition(0, line.button1.gameObject.transform.position);
+            line.renderer.SetPosition(1, line.button2.gameObject.transform.position);
+        }
+    }
+    
+
+    void UpdateOffset()
+    {
+        int index = 0;
+        foreach(Transform child in SkillTreeParent.transform)
+        {
+            child.position += new Vector3(0.0f, (Mathf.Sin(Time.time + index/SkillTreeParent.transform.hierarchyCount)) * maxOffset * Time.deltaTime,0.0f);
+            index++;
+        }
+        UpdateLines();
+
+    }
+
+
+
     // EVENT METHODS
 
 
@@ -756,22 +774,6 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         
 
     }
-
-    void UpdateOffset()
-    {
-        int index = 0;
-        foreach(Transform child in SkillTreeParent.transform)
-        {
-            child.position += new Vector3(0.0f, (Mathf.Sin(Time.time) + (index/SkillTreeParent.transform.hierarchyCount)) * maxOffset * Time.deltaTime,0.0f);
-            index++;
-        }
-        UpdateLines();
-
-    }
-
-
-
-
 
 
 

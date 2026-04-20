@@ -61,9 +61,9 @@ Material:
     - _PixelSize: 100
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Speed: 0.25
+    - _Speed: 0.15
     - _Steps: 3
-    - _Tiling: 0.2
+    - _Tiling: 0.15
     - _WaveCount: -23.6
     - _ZWrite: 0
     - _amplitude: 0
@@ -75,7 +75,7 @@ Material:
     - _ColorB: {r: 1, g: 0, b: 0, a: 1}
     - _ColorBg: {r: 0.38679248, g: 0.0018244971, b: 0.22638904, a: 1}
     - _ColorLine: {r: 0.16862746, g: 0.078431375, b: 0.1659232, a: 1}
-    - _Direction: {r: 0, g: 1, b: 0, a: 0}
+    - _Direction: {r: -1, g: 1, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _Tiling: {r: 4, g: 4, b: 1, a: 1}
   m_BuildTextureStacks: []

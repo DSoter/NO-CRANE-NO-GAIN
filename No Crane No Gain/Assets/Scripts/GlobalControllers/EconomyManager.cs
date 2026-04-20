@@ -25,6 +25,7 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] GameObject EventPrefavBig;
     [SerializeField] GameObject ItemListPrefav;
     [SerializeField] GameObject PitoniseEventsParent;
+    [SerializeField] GameObject PitoniseSprite;
 
     [SerializeField] int MaxPitoniseEvents;
     [SerializeField] float EventSpawnRate;
@@ -63,6 +64,7 @@ public class EconomyManager : Singleton<EconomyManager>
     private Dictionary<int, GameObject[]> itemReference = new Dictionary<int, GameObject[]>(); // pareja {ID, BucketListItem} relaciona el ID de un objeto con su representación en el BucketList
     private List<PrizeEvent>              Event_List = new List<PrizeEvent>();                 // Eventos de la pitonisa
 
+
     public void Start()
     {
 
@@ -80,12 +82,12 @@ public class EconomyManager : Singleton<EconomyManager>
         current_machine = 0;
 
         pitonise_Coroutine = _spawnPitoniseEvents();
-
     }
 
     public void Update()
     {
-        Animate_Pitonise_Events();
+        if(isLoopStarted)
+            Animate_Pitonise_Events();
     }
 
     /***
@@ -137,7 +139,6 @@ public class EconomyManager : Singleton<EconomyManager>
     {
 
         int item_count = Random.Range(2,4);
-        Debug.Log(item_count);
 
         GameObject obj;
         if(item_count == 2)
@@ -196,11 +197,13 @@ public class EconomyManager : Singleton<EconomyManager>
 
     void Animate_Pitonise_Events()
     {
+        PitoniseSprite.transform.position += new Vector3(Mathf.Cos(Time.time) * maxOffset * Time.deltaTime * 0.05f, Mathf.Sin(Time.time) * maxOffset * Time.deltaTime * 0.05f, 0.0f);
+
         float index = 0.0f;
         foreach(PrizeEvent _event in Event_List)
         {   
             // TODO --> Añadir offset según su  posición 
-            _event.gameObject.transform.position += new Vector3((Mathf.Sin(Time.time) + index/Event_List.Count ) * maxOffset * Time.deltaTime, 0.0f, 0.0f); 
+            _event.gameObject.transform.position += new Vector3((Mathf.Sin(Time.time + index/MaxPitoniseEvents)) * maxOffset * Time.deltaTime, 0.0f, 0.0f); 
             index++;
         }
 

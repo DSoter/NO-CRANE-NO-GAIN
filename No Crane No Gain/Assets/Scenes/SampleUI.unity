@@ -436,7 +436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7102232343696270179, guid: c615bc83269571a64b34862ce18615e3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -1.5784526
+      value: -1.9684525
       objectReference: {fileID: 0}
     - target: {fileID: 7102232343696270179, guid: c615bc83269571a64b34862ce18615e3, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -484,13 +484,13 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1140641708}
+  - {fileID: 429424857}
+  - {fileID: 7278590414551362581}
   - {fileID: 6017658518660136268}
   - {fileID: 1302381084}
   - {fileID: 1399324012}
-  - {fileID: 7278590414551362581}
   - {fileID: 323864607}
-  - {fileID: 429424857}
-  - {fileID: 1140641708}
   - {fileID: 148875872}
   m_Father: {fileID: 19056257}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3312,6 +3312,7 @@ MonoBehaviour:
   EventPrefavBig: {fileID: 2606265811904248441, guid: 1319c66c04999830096a1fb2d29dc8fd, type: 3}
   ItemListPrefav: {fileID: 4954417040464587515, guid: a4fa687e1563d4a72af1c254da6b8d21, type: 3}
   PitoniseEventsParent: {fileID: 932414520}
+  PitoniseSprite: {fileID: 1743595538}
   MaxPitoniseEvents: 2
   EventSpawnRate: 10
   HabilityPointsReward: 10
@@ -3716,6 +3717,11 @@ Transform:
   - {fileID: 1828989666}
   m_Father: {fileID: 1302381084}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1743595538 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3679512182199969967, guid: c615bc83269571a64b34862ce18615e3, type: 3}
+  m_PrefabInstance: {fileID: 148875871}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1771627341
 GameObject:
   m_ObjectHideFlags: 0
