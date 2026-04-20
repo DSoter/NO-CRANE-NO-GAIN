@@ -3073,6 +3073,7 @@ GameObject:
   - component: {fileID: 1460255981}
   - component: {fileID: 1460255980}
   - component: {fileID: 1460255982}
+  - component: {fileID: 1460255983}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -3137,7 +3138,7 @@ MonoBehaviour:
   doubleValueChance: 0
   startingScene: 3
   startingTime: 120
-  initialMoney: 1
+  initialMoney: 10
   craneSizeLevel: 0
   craneSpeedLevel: 0
   bonusTime: 0
@@ -3146,6 +3147,7 @@ MonoBehaviour:
   isBonusTimeUnlocked: 0
   isMagnetUnlocked: 0
   isGhostHookUnlocked: 0
+  saveMoneyLoop: 0
   isKeepMoneyUnlocked: 0
   bonusTimeEnable: 0
   LastMinuteEnabled: 0
@@ -3344,6 +3346,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  bonusHpPerNewItem: 0
 --- !u!114 &1460255979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3377,9 +3380,9 @@ MonoBehaviour:
   onUnlokedSkill:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1460255977}
-        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
-        m_MethodName: unlockHability
+      - m_Target: {fileID: 1460255983}
+        m_TargetAssemblyTypeName: SkillEffectManager, Assembly-CSharp
+        m_MethodName: OnSkillUnlocked
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3598,6 +3601,22 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1460255983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460255974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3ce08eec718a2f4596ec21cbbdf67bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trolley: {fileID: 4255741438196727136}
+  claw: {fileID: 9104454667148727089}
+  economy: {fileID: 1460255978}
+  sceneManager: {fileID: 1460255977}
 --- !u!1 &1641653437
 GameObject:
   m_ObjectHideFlags: 0

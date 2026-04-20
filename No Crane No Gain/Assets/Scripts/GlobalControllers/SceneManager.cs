@@ -35,8 +35,8 @@ public class SceneManager : MonoBehaviour
         MACHINE1 = 0,
         MACHINE2 = 1,
         MACHINE3 = 2,
-    } 
-    
+    }
+
     [Header("REFERENCES")]
 
     [SerializeField] TextMeshProUGUI timer;
@@ -83,7 +83,7 @@ public class SceneManager : MonoBehaviour
 
     [SerializeField] e_Scenes startingScene;
     [SerializeField] float  startingTime;
-    [SerializeField] int    initialMoney;
+    [SerializeField] public int    initialMoney = 10;
     [SerializeField] int    craneSizeLevel;
     [SerializeField] int    craneSpeedLevel;
     [SerializeField] int    bonusTime;
@@ -92,11 +92,12 @@ public class SceneManager : MonoBehaviour
 
     [Header("Skills")]
 
-    [SerializeField] bool isFirstMachineUnlocked;
-    [SerializeField] bool isLastMinuteUnlocked;
-    [SerializeField] bool isBonusTimeUnlocked;
-    [SerializeField] bool isMagnetUnlocked;
-    [SerializeField] bool isGhostHookUnlocked;
+    [SerializeField] public bool isFirstMachineUnlocked;
+    [SerializeField] public bool isLastMinuteUnlocked;
+    [SerializeField] public bool isBonusTimeUnlocked;
+    [SerializeField] public bool isMagnetUnlocked;
+    [SerializeField] public bool isGhostHookUnlocked;
+    [SerializeField] public bool saveMoneyLoop;
 
     [Space(10)]
 
@@ -427,6 +428,15 @@ public class SceneManager : MonoBehaviour
         EnableUI(); 
         EnableScene(Machines[(int)selectedMachine]);
 
+        // Mantener para cuando se implemente el perk de conservar el dinero
+        if (!saveMoneyLoop)
+        {
+            currentMoney = initialMoney;
+            UpdateMoneyUI();
+            Debug.Log($"El dinero inicial es {currentMoney}");
+            
+        }
+
         currentTime = startingTime * startingTimeMultiplier;
 
         // EVENTS
@@ -468,7 +478,7 @@ public class SceneManager : MonoBehaviour
     }
 
 
-    /**
+    /***
     *
     *   El método StartTransition() es invocado cada vez que se cambie de escena, y 
     *   es el encargado de realizar la transición entre una escena y otra.
@@ -637,8 +647,12 @@ public class SceneManager : MonoBehaviour
     *
     *   Es necesario escribir manualmente el comportamiento de cada habilidad en
     *   el switch() de la función.
+    *   
+    *   
+    * JAVI: DEJO ESTA FUNCIÓN COMENTADA PORQUE LA IDEA ES LLEVAR ESTE COMPORTAMIENTO AL SKILLEFFECTMANAGER
+    *       PARA ALIVIAR UN POCO EL SCENEMANAGER Y QUE TENGA MENOS RESPONSABILIDADES
     *
-    */ 
+    *
     public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 
@@ -668,10 +682,16 @@ public class SceneManager : MonoBehaviour
         }
 
     }
+    */
 
     public int GetHabilityPoints()
     {
         return habilityPoints;
+    }
+
+    public void SpendHabilityPoints(int cost)
+    {
+        habilityPoints -= cost;
     }
 
     /***
@@ -687,10 +707,12 @@ public class SceneManager : MonoBehaviour
             case TemporalAbility.e_AbilityID.CRANE_SIZE:
                 baseCraneSizeLevel = newBaseLevel;
                 craneSizeLevel = newBaseLevel;
+                UpgradeAbility(iD);
                 break;
             case TemporalAbility.e_AbilityID.CRANE_SPEED:
                 baseCraneSpeedLevel = newBaseLevel;
                 craneSpeedLevel = newBaseLevel;
+                UpgradeAbility(iD);
                 break;
             default:
                 Debug.LogWarning("Intento de subir nivel base a una habilidad no reconocida");
@@ -698,6 +720,12 @@ public class SceneManager : MonoBehaviour
         }
 
         configureTemporalAbilities();
+    }
+    
+
+    public void UpdateMoneyUI()
+    {
+        money.text = currentMoney.ToString();
     }
 
 }

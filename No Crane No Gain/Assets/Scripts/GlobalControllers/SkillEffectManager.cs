@@ -62,12 +62,19 @@ public class SkillEffectManager : MonoBehaviour
 
     public void OnSkillUnlocked(int skillID, int cost, int level)
     {
+        if(sceneManager != null)
+        {
+            sceneManager.SpendHabilityPoints(cost);
+        }
+
         ApplySkillEffect(skillID, level);
     }
 
-    /**
+    /***
+     * 
      * ApplySkillEffect(int skillID, int level) es un método que consulta el ID
      * del JSON para identificar la habilidad y llama a la función correspondiente
+     * 
      */
     private void ApplySkillEffect(int skillID, int level)
     {
@@ -117,13 +124,24 @@ public class SkillEffectManager : MonoBehaviour
 
     private void ApplyFreeMachine(int level)
     {
+        if(sceneManager!= null)
+        {
+            sceneManager.isFirstMachineUnlocked = true;
+        }
         Debug.Log("Perk Activado: ¡La primera partida es gratis!");
-        // A implementar cuando se establezcan los precios de las máquinas.
+        
     }
 
     private void MoreMoneyFirst(int level)
     {
-        // A implementar cuando se establezca el monedero inicial
+        if(sceneManager != null)
+        {
+            int bonusMoney = 30 * level;
+
+            sceneManager.initialMoney = 10 + bonusMoney;
+
+            Debug.Log($"Perk activado: Ahora empiezas la partida con {sceneManager.initialMoney} monedas");
+        }
     }
 
     private void MoreHabPoints(int level) 
