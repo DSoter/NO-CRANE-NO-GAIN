@@ -589,7 +589,6 @@ public class SceneManager : MonoBehaviour
                         tempAbilities[id].updateLevel(craneSizeLevel);
 
                         ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x * sizeMultiplier, ClawBase.transform.localScale.y * sizeMultiplier, 1f);
-                        Debug.Log(ClawBase.transform.localScale);
 
                     }
                     break;
@@ -634,7 +633,6 @@ public class SceneManager : MonoBehaviour
     public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 
-        Debug.Log("Unlocking Skill with ID: " + skill_ID);
         // podemos hacer esta operación sin comprobación ya que en el
         // script "SkillTreeManager" (que es el que invoca este método)
         // ya hacemos la comprobación de saber si tenemos los suficientes

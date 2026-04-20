@@ -3135,7 +3135,7 @@ MonoBehaviour:
   ultraItemChance: 0.1
   LegendItemChance: 0.5
   doubleValueChance: 0
-  startingScene: 0
+  startingScene: 3
   startingTime: 120
   initialMoney: 1
   craneSizeLevel: 0
@@ -3315,6 +3315,7 @@ MonoBehaviour:
   MaxPitoniseEvents: 2
   EventSpawnRate: 10
   HabilityPointsReward: 10
+  maxOffset: 0.5
   collectibles:
   - {fileID: 5625758251593420403, guid: 30350bf3e8d2e2c4f8577c8d9ad344cd, type: 3}
   - {fileID: 3335948509696382239, guid: 0759321f88f74da438b83966c7d3b8f5, type: 3}
@@ -7237,7 +7238,7 @@ MonoBehaviour:
   hoverShopPos: {x: -13.10129, y: -4.65823, z: 0}
   openShopPos: {x: -8.651293, y: -4.65823, z: 0}
   offset: 10
-  secondsOfSuspension: 3
+  secondsOfSuspension: 0.6
   openSpeed: 12
   travelling: 0
 --- !u!4 &6017658519104873395

@@ -29,6 +29,7 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] int MaxPitoniseEvents;
     [SerializeField] float EventSpawnRate;
     [SerializeField] int HabilityPointsReward;
+    [SerializeField] float maxOffset;
  
     [Space(10)]
     [Header("COLLECTIBLES")]
@@ -51,15 +52,16 @@ public class EconomyManager : Singleton<EconomyManager>
 
 
     private int itemCount;
+    private int event_Count;
     private bool isLoopStarted;
     private int current_machine;
 
     private IEnumerator pitonise_Coroutine;
 
 
-    private Dictionary<int, bool> collection = new Dictionary<int, bool>(); // pareja {ID, unloked} que relaciona el ID de un objeto con saber si está desbloqueado o no
+    private Dictionary<int, bool>         collection = new Dictionary<int, bool>();            // pareja {ID, unloked} que relaciona el ID de un objeto con saber si está desbloqueado o no
     private Dictionary<int, GameObject[]> itemReference = new Dictionary<int, GameObject[]>(); // pareja {ID, BucketListItem} relaciona el ID de un objeto con su representación en el BucketList
-    private List<PrizeEvent> Event_List = new List<PrizeEvent>();
+    private List<PrizeEvent>              Event_List = new List<PrizeEvent>();                 // Eventos de la pitonisa
 
     public void Start()
     {
@@ -70,8 +72,10 @@ public class EconomyManager : Singleton<EconomyManager>
             Collectible script = collect.GetComponent<Collectible>(); 
             collection[script.ID] = false;
         }
+        
         spawnParent.transform.localPosition = spawnPoint;
         itemCount = 0;
+        event_Count = 0; 
         isLoopStarted = false;
         current_machine = 0;
 
@@ -79,6 +83,10 @@ public class EconomyManager : Singleton<EconomyManager>
 
     }
 
+    public void Update()
+    {
+        Animate_Pitonise_Events();
+    }
 
     /***
     *
@@ -111,14 +119,13 @@ public class EconomyManager : Singleton<EconomyManager>
 
 
 
-    int event_Count = 0;
     IEnumerator _spawnPitoniseEvents()
     {
         while(true)
         {
             yield return new WaitForSeconds(EventSpawnRate);
 
-            if(event_Count <= MaxPitoniseEvents)
+            if(event_Count < MaxPitoniseEvents)
             {
                 Spawn_Pitonise_Event();
                 event_Count++;
@@ -126,7 +133,7 @@ public class EconomyManager : Singleton<EconomyManager>
         }
     }
 
-    void Spawn_Pitonise_Event()
+    private void Spawn_Pitonise_Event()
     {
 
         int item_count = Random.Range(2,4);
@@ -185,6 +192,20 @@ public class EconomyManager : Singleton<EconomyManager>
 
         }  
     }
+
+
+    void Animate_Pitonise_Events()
+    {
+        float index = 0.0f;
+        foreach(PrizeEvent _event in Event_List)
+        {   
+            // TODO --> Añadir offset según su  posición 
+            _event.gameObject.transform.position += new Vector3((Mathf.Sin(Time.time) + index/Event_List.Count ) * maxOffset * Time.deltaTime, 0.0f, 0.0f); 
+            index++;
+        }
+
+    }
+
 
     void Destroy_Pitonise_Events()
     {
@@ -321,6 +342,7 @@ public class EconomyManager : Singleton<EconomyManager>
                 Event_List.Remove(pitonise_event);
                 Destroy(pitonise_event.gameObject);
                 onCollectibleEarned?.Invoke(false, 0, HabilityPointsReward);
+                event_Count--;
 
             }
 
