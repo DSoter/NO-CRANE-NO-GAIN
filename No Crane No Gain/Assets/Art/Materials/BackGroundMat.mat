@@ -70,7 +70,7 @@ Material:
     - _frequenzy: 0
     - _speed: 0
     m_Colors:
-    - _Color: {r: 0.6792453, g: 0, b: 0.30265552, a: 1}
+    - _Color: {r: 0, g: 1, b: 0.97301316, a: 1}
     - _ColorA: {r: 0, g: 0, b: 0, a: 1}
     - _ColorB: {r: 1, g: 0, b: 0, a: 1}
     - _ColorBg: {r: 0.38679248, g: 0.0018244971, b: 0.22638904, a: 1}
