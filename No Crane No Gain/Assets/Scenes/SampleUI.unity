@@ -2451,7 +2451,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1214928872
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -7237,6 +7237,7 @@ MonoBehaviour:
   hoverShopPos: {x: -13.10129, y: -4.65823, z: 0}
   openShopPos: {x: -8.651293, y: -4.65823, z: 0}
   offset: 10
+  secondsOfSuspension: 3
   openSpeed: 12
   travelling: 0
 --- !u!4 &6017658519104873395
