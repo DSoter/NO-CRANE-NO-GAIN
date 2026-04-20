@@ -7,19 +7,28 @@ using System.Collections;
 public class TransitionState : MonoBehaviour
 {
     
+
+    [SerializeField] string MaskPath;
+    [SerializeField] string AnimPath;
     [SerializeField] GameObject icon;
-    [SerializeField] Sprite[] sprites;
     [SerializeField] float animationTime;
 
     [SerializeField] UnityEvent<int> EndLoadEvent;
 
     private SpriteRenderer _renderer;
-
+    private SpriteMask     _mask;
+    private Sprite[] maskSprites;
+    private Sprite[] animSprites;
     float tiltAngle = 0.0f;
 
-    void OnAwake()
+    void Start()
     {
+
+        maskSprites = Resources.LoadAll<Sprite>(MaskPath);
+        animSprites = Resources.LoadAll<Sprite>(AnimPath);
+
         _renderer = gameObject.GetComponent<SpriteRenderer>();
+        _mask     = gameObject.GetComponent<SpriteMask>();
     }
 
     void Update()
@@ -46,12 +55,13 @@ public class TransitionState : MonoBehaviour
     {
         // Do Animation
 
-        for(int i = 0; i < sprites.Length; i++)
+        for(int i = 0; i < maskSprites.Length; i++)
         {
             // TODO -> hacer una animación que abarque toda la pantalla,
             // y hacerla independiente de la resolución
-            gameObject.GetComponent<SpriteMask>().sprite = sprites[i];
-            yield return new WaitForSeconds(animationTime/sprites.Length);
+            _mask.sprite = maskSprites[i];
+            _renderer.sprite = animSprites[i];
+            yield return new WaitForSeconds(animationTime/maskSprites.Length);
 
         } 
 
@@ -70,10 +80,11 @@ public class TransitionState : MonoBehaviour
     {
         // Do Animation
 
-        for(int i = sprites.Length-1; i >= 0; i--)
+        for(int i = maskSprites.Length-1; i >= 0; i--)
         {
-            gameObject.GetComponent<SpriteMask>().sprite = sprites[i];
-            yield return new WaitForSeconds(animationTime/sprites.Length);
+            _mask.sprite = maskSprites[i];
+            _renderer.sprite = animSprites[i];
+            yield return new WaitForSeconds(animationTime/maskSprites.Length);
 
         }
 

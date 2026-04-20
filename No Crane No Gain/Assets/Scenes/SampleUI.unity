@@ -1495,20 +1495,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5048265fea46c30a69eb029108692fd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MaskPath: Transition/SpriteMask
+  AnimPath: Transition/SpriteAnim
   icon: {fileID: 1385175440}
-  sprites:
-  - {fileID: 21300000, guid: 5271fd6aab0edf64d8612bb437a99eca, type: 3}
-  - {fileID: 21300000, guid: 28f1eb088634fa8f7a00a37be11469db, type: 3}
-  - {fileID: 21300000, guid: 12b14adcef5b29f439fbec825a59f572, type: 3}
-  - {fileID: 21300000, guid: c7fffcace9e98201fad834d4f1bca669, type: 3}
-  - {fileID: 21300000, guid: 1b2fbe32c3443677a819c1625649ee6e, type: 3}
-  - {fileID: 21300000, guid: 37c8cea96b973c7f58631953e61ce47a, type: 3}
-  - {fileID: 21300000, guid: 0ee4f3958b28dd5b89ba0490fee54d8d, type: 3}
-  - {fileID: 21300000, guid: b534f3b76c6cea220a1babe2ef1b3e45, type: 3}
-  - {fileID: 21300000, guid: 2a50745da317b818a95e54a7da7c0633, type: 3}
-  - {fileID: 21300000, guid: 4f6d1d2f420008b57a37d508ddb57806, type: 3}
-  - {fileID: 21300000, guid: f474d9c18d5e7474c966cec2f298fe67, type: 3}
-  animationTime: 1
+  animationTime: 0.7
   EndLoadEvent:
     m_PersistentCalls:
       m_Calls:
