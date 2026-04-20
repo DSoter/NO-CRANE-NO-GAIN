@@ -200,7 +200,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 679643513
-  m_SortingLayer: -5
+  m_SortingLayer: -6
   m_SortingOrder: 0
   m_Sprite: {fileID: -1851984568780116076, guid: 96011f761b961368c88bc4a1ff1e27b9, type: 3}
   m_Color: {r: 0.4769492, g: 0.19344072, b: 0.5943396, a: 1}
@@ -291,8 +291,10 @@ MonoBehaviour:
   SkillPointsText: {fileID: 166689765}
   s_inEditor: 1
   s_overrideEvents: 0
+  s_dontSave: 1
   s_freeHabilities: 1
   s_ScrollVelocity: 10
+  maxOffset: 0.2
   onUnlokedSkill:
     m_PersistentCalls:
       m_Calls: []

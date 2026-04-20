@@ -90,6 +90,8 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     [SerializeField] bool  s_freeHabilities;
     [SerializeField] float s_ScrollVelocity = 3.0f;
+    [SerializeField] float maxOffset = 0.2f;
+
 
     /////////////////////////////////////////////////////
 
@@ -139,6 +141,8 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     // Se encarga de mover el arbol de habilidades para que el jugador pueda explorarlo
     void Update()
     {
+
+
         current_mousePos = Input.mousePosition;
         
         if(inPitoniseScene || s_inEditor || s_overrideEvents)
@@ -187,6 +191,10 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         }
         prev_mousePos = current_mousePos;
 
+        if(!s_inEditor)
+        {
+            UpdateOffset();
+        }
 
         
     }
@@ -732,6 +740,9 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         SkillPointsText.enabled = true;
 
         inPitoniseScene = true;
+        
+        SkillPointsText.text = sceneScript?.GetHabilityPoints().ToString() + " HP";
+
     }
 
     public void exitPitoniseScene()
@@ -746,8 +757,17 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     }
 
+    void UpdateOffset()
+    {
+        int index = 0;
+        foreach(Transform child in SkillTreeParent.transform)
+        {
+            child.position += new Vector3(0.0f, (Mathf.Sin(Time.time) + (index/SkillTreeParent.transform.hierarchyCount)) * maxOffset * Time.deltaTime,0.0f);
+            index++;
+        }
+        UpdateLines();
 
-
+    }
 
 
 
