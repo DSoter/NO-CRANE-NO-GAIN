@@ -63,7 +63,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] float sizeMultiplier;
     [SerializeField] float speedMultiplier;
     [SerializeField] float itemValueMultiplier;
-    [SerializeField] float startingTimeMultiplier;
+    [SerializeField]public float startingTimeMultiplier;
     [SerializeField] float debuffMultiplier; // a menor el numero, menor tiempo de debufo
 
     [Space(10)]
@@ -98,6 +98,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] public bool isMagnetUnlocked;
     [SerializeField] public bool isGhostHookUnlocked;
     [SerializeField] public bool saveMoneyLoop;
+ 
 
     [Space(10)]
 
@@ -105,7 +106,7 @@ public class SceneManager : MonoBehaviour
     // Variables de estado y activas
     [SerializeField] bool isKeepMoneyUnlocked;
     [SerializeField] bool bonusTimeEnable;
-    [SerializeField] bool LastMinuteEnabled;
+    //[SerializeField] bool LastMinuteEnabled;
 
     [Space(5)]
     [SerializeField] bool s_disableTimer;

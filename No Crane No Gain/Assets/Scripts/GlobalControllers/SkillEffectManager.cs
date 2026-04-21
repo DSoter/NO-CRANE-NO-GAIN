@@ -166,6 +166,12 @@ public class SkillEffectManager : MonoBehaviour
 
     private void MoreTimeForRound(int level)
     {
+        if(sceneManager != null)
+        {
+            sceneManager.startingTimeMultiplier = 1.5f;
+
+            Debug.Log($"Perk Activado: Ahora el tiempo de la ronda se verá incrementado en un factor {sceneManager.startingTimeMultiplier}");
+        }
 
     }
 
