@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using NUnit.Framework.Constraints;
@@ -36,8 +35,8 @@ public class SceneManager : MonoBehaviour
         MACHINE1 = 0,
         MACHINE2 = 1,
         MACHINE3 = 2,
-    } 
-    
+    }
+
     [Header("REFERENCES")]
 
     [SerializeField] TextMeshProUGUI timer;
@@ -46,15 +45,6 @@ public class SceneManager : MonoBehaviour
     [SerializeField] GameObject EndLoopButton;
     [SerializeField] TrolleyMovement Trolley;
     [SerializeField] GameObject ClawBase;
-    
-    [Space(10)]
-
-    [Header("Background")]
-    [SerializeField] GameObject BackGround;
-    [SerializeField] Color[] colors; 
-    [SerializeField] float lerpTime;
-
-
     
     [Space(20)]
 
@@ -73,7 +63,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] float sizeMultiplier;
     [SerializeField] float speedMultiplier;
     [SerializeField] float itemValueMultiplier;
-    [SerializeField] float startingTimeMultiplier;
+    [SerializeField]public float startingTimeMultiplier;
     [SerializeField] float debuffMultiplier; // a menor el numero, menor tiempo de debufo
 
     [Space(10)]
@@ -93,7 +83,7 @@ public class SceneManager : MonoBehaviour
 
     [SerializeField] e_Scenes startingScene;
     [SerializeField] float  startingTime;
-    [SerializeField] int    initialMoney;
+    [SerializeField] public int    initialMoney = 10;
     [SerializeField] int    craneSizeLevel;
     [SerializeField] int    craneSpeedLevel;
     [SerializeField] int    bonusTime;
@@ -102,11 +92,15 @@ public class SceneManager : MonoBehaviour
 
     [Header("Skills")]
 
-    [SerializeField] bool isFirstMachineUnlocked;
-    [SerializeField] bool isLastMinuteUnlocked;
-    [SerializeField] bool isBonusTimeUnlocked;
-    [SerializeField] bool isMagnetUnlocked;
-    [SerializeField] bool isGhostHookUnlocked;
+    [SerializeField] public bool isFirstMachineUnlocked;
+    [SerializeField] public int lastMinuteMultiplier = 1;
+    [SerializeField] public bool isBonusTimeUnlocked;
+    [SerializeField] public bool isMagnetUnlocked;
+    [SerializeField] public bool isGhostHookUnlocked;
+    [SerializeField] public bool saveMoneyLoop;
+    [SerializeField] public bool saveStateTempHabs = false;
+    [SerializeField] public int machine1Multiplier;
+ 
 
     [Space(10)]
 
@@ -114,7 +108,7 @@ public class SceneManager : MonoBehaviour
     // Variables de estado y activas
     [SerializeField] bool isKeepMoneyUnlocked;
     [SerializeField] bool bonusTimeEnable;
-    [SerializeField] bool LastMinuteEnabled;
+    //[SerializeField] bool LastMinuteEnabled;
 
     [Space(5)]
     [SerializeField] bool s_disableTimer;
@@ -144,7 +138,6 @@ public class SceneManager : MonoBehaviour
 
 
 
-
     /////////////////////////////////////////
 
     private AudioManager audioManager;
@@ -162,6 +155,9 @@ public class SceneManager : MonoBehaviour
     private int currentMoney;
     private int habilityPoints;
     private GenericButton endLoopScript;
+
+    private int baseCraneSizeLevel = 0;
+    private int baseCraneSpeedLevel = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -181,8 +177,6 @@ public class SceneManager : MonoBehaviour
         DisableAllScenes();
 
         EnableScene(Scenes[(int) currentScene]);
-
-        changeBackGroundColor(colors[(int) currentScene]);
     }
 
     // Update is called once per frame
@@ -208,7 +202,6 @@ public class SceneManager : MonoBehaviour
                 if(prevScene != currentScene)
                 {
                     prevScene = currentScene;
-                    changeBackGroundColor(colors[(int) currentScene]);
                 }
 
                 selectedMachine = e_MachineNumber.MACHINE1;
@@ -225,7 +218,6 @@ public class SceneManager : MonoBehaviour
                 if (prevScene != currentScene)
                 {
                     prevScene = currentScene;
-                    changeBackGroundColor(colors[(int) currentScene]);
                     
                     StartLoop();
                     Debug.Log("Loop Started");
@@ -247,7 +239,6 @@ public class SceneManager : MonoBehaviour
                     prevScene = currentScene;
 
                     Debug.Log("Loop Ended");
-                    changeBackGroundColor(colors[(int) currentScene]);
                     EnableScene(Scenes[(int) e_Scenes.PITONISE]);
                 }
 
@@ -259,7 +250,7 @@ public class SceneManager : MonoBehaviour
         if(isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text =  currentMoney.ToString() + "$";
+            money.text =  currentMoney.ToString();
 
         }
 
@@ -429,11 +420,30 @@ public class SceneManager : MonoBehaviour
     */ 
     void StartLoop()
     {
-        isInLoop = true; 
+        isInLoop = true;
+
+        //Reseteamos las estadísticas temporales a la base que nos da el skillTree
+        if (!saveStateTempHabs)
+        {
+            craneSizeLevel = baseCraneSizeLevel;
+            craneSpeedLevel = baseCraneSpeedLevel;
+
+        }
+        
+        configureTemporalAbilities();
 
         // Muestra la UI del juego y la máquina que se ha seleccionado
         EnableUI(); 
         EnableScene(Machines[(int)selectedMachine]);
+
+        // Mantener para cuando se implemente el perk de conservar el dinero
+        if (!saveMoneyLoop)
+        {
+            currentMoney = initialMoney;
+            //UpdateMoneyUI();
+            Debug.Log($"El dinero inicial es {currentMoney}");
+            
+        }
 
         currentTime = startingTime * startingTimeMultiplier;
 
@@ -476,12 +486,7 @@ public class SceneManager : MonoBehaviour
     }
 
 
-    public void goToScene(int newScene)
-    {
-        StartTransition(newScene);
-    }
-
-    /**
+    /***
     *
     *   El método StartTransition() es invocado cada vez que se cambie de escena, y 
     *   es el encargado de realizar la transición entre una escena y otra.
@@ -507,9 +512,6 @@ public class SceneManager : MonoBehaviour
     }
 
     /**
-    *
-    *   ***DEPRECATED***
-    *
     *   Mantener el contexto de la escena previa es importante 
     *   para cambiar a la escena correcta en función a la 
     *   escena de la que provienes
@@ -566,32 +568,9 @@ public class SceneManager : MonoBehaviour
 
     }
 
-
-    public void changeBackGroundColor(Color newColor)
+    public void goToScene(int newScene)
     {
-        StartCoroutine(_changeBackGroundColor(newColor));
-    }
-
-    private IEnumerator _changeBackGroundColor( Color newColor)
-    {
-
-        float time = 0.0f;
-        
-        Material _mat = BackGround.GetComponent<Renderer>().material;
-        Color startValue = _mat.color;
-
-        while ( time < lerpTime)
-        {
-                _mat.SetColor("_Color", Color.Lerp(startValue, newColor, time/lerpTime));
-
-
-            time += Time.deltaTime;
-
-            yield return null;
-        }
-
-        _mat.SetColor("_Color", newColor);
-
+        StartTransition(newScene);
     }
 
     /***
@@ -656,9 +635,18 @@ public class SceneManager : MonoBehaviour
         {
             habilityPoints += hpValue;
         }
-        currentMoney += moneyValue;
-    }
 
+        int finalMoneyValue = moneyValue;
+
+        if(lastMinuteMultiplier > 1 && currentTime <= 60f)
+        {
+            finalMoneyValue *= lastMinuteMultiplier;
+            Debug.Log($"¡Último minuto! Premio multiplicado: +{finalMoneyValue} Monedas");
+        }
+        finalMoneyValue *= machine1Multiplier;
+        currentMoney += finalMoneyValue;
+            
+    }
 
 
 
@@ -677,8 +665,12 @@ public class SceneManager : MonoBehaviour
     *
     *   Es necesario escribir manualmente el comportamiento de cada habilidad en
     *   el switch() de la función.
+    *   
+    *   
+    * JAVI: DEJO ESTA FUNCIÓN COMENTADA PORQUE LA IDEA ES LLEVAR ESTE COMPORTAMIENTO AL SKILLEFFECTMANAGER
+    *       PARA ALIVIAR UN POCO EL SCENEMANAGER Y QUE TENGA MENOS RESPONSABILIDADES
     *
-    */ 
+    *
     public void unlockHability(int skill_ID, int skill_cost, int skill_level)
     {
 
@@ -708,11 +700,51 @@ public class SceneManager : MonoBehaviour
         }
 
     }
+    */
 
     public int GetHabilityPoints()
     {
         return habilityPoints;
     }
+
+    public void SpendHabilityPoints(int cost)
+    {
+        habilityPoints -= cost;
+    }
+
+    /***
+     * 
+     * SetStartingTemporalLevel() es llamado por el SkillEffectManager
+     * Actualiza el nivel base con el que el jugador empieza el loop
+     * 
+     */
+    public void SetStartingTemporalLevel(TemporalAbility.e_AbilityID iD, int newBaseLevel)
+    {
+        switch (iD)
+        {
+            case TemporalAbility.e_AbilityID.CRANE_SIZE:
+                baseCraneSizeLevel = newBaseLevel;
+                craneSizeLevel = newBaseLevel;
+                UpgradeAbility(iD);
+                break;
+            case TemporalAbility.e_AbilityID.CRANE_SPEED:
+                baseCraneSpeedLevel = newBaseLevel;
+                craneSpeedLevel = newBaseLevel;
+                UpgradeAbility(iD);
+                break;
+            default:
+                Debug.LogWarning("Intento de subir nivel base a una habilidad no reconocida");
+                break;
+        }
+
+        configureTemporalAbilities();
+    }
+    
+    /*
+    public void UpdateMoneyUI()
+    {
+        money.text = currentMoney.ToString();
+    }*/
 
 }
 

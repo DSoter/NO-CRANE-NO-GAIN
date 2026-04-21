@@ -11,7 +11,7 @@ public class TrolleyMovement : MonoBehaviour
     [SerializeField] public float velocity = 4f;
     [SerializeField] public float velocitySecondary = 4f;
 
-    /** Creo que esto es innecesario porque no se usa en ningï¿½n lado pero por si acaso no lo he borrado - Javi
+    /** Creo que esto es innecesario porque no se usa en ningún lado pero por si acaso no lo he borrado - Javi
     public float Velocity {
         set
         {
@@ -26,20 +26,16 @@ public class TrolleyMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private float xInput;
-    private bool isInLoop;
-
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Awake()
+    private void Start()
     {
-        isInLoop = false;
         rb = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
     private void FixedUpdate()
     {
-        if (!isInLoop) {return;}
         xInput = Input.GetAxis("Horizontal");
 
         //if (transform.position.x >= cageSize / 2 && xInput > 0)
@@ -56,8 +52,6 @@ public class TrolleyMovement : MonoBehaviour
 
     private void Update()
     {
-        if(!isInLoop) {return;}
-
         Vector3 pos = transform.position;
         if (pos.x > cageSize / 2)
         {
@@ -69,30 +63,5 @@ public class TrolleyMovement : MonoBehaviour
         }
         transform.position = pos;
         ropeRenderer.setTrolleyPosition(transform.position);
-    }
-
-
-    public void StartLoop()
-    {
-        isInLoop = true;
-
-        Vector3 _vec = transform.position;
-        _vec.x = 0.0f;
-
-        transform.position = _vec;
-        ropeRenderer.setTrolleyPosition(_vec);
-    }
-
-
-    public void EndLoop()
-    {
-        isInLoop = false;
-
-        Vector3 _vec = transform.position;
-        _vec.x = 0.0f;
-
-        transform.position = _vec;
-        ropeRenderer.setTrolleyPosition(_vec);
-
     }
 }

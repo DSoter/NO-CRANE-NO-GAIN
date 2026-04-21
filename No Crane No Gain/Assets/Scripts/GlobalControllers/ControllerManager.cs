@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Events;
 using static ClawController;
 using System.Collections;
 using static System.TimeZoneInfo;
@@ -46,7 +45,6 @@ public class ControllerManager : Singleton<ControllerManager>
     [SerializeField] private MultiSprite controllerStickScript;
     [SerializeField] private SpriteRenderer controllerStickSprite;
     [SerializeField] private SpriteRenderer coinHighlight;
-    [SerializeField] private GameObject[] LightSprites;
 
     [Space(10)]
     [Header("CLAW PHYSICS AND MOVEMENT")]
@@ -61,10 +59,6 @@ public class ControllerManager : Singleton<ControllerManager>
     [SerializeField] private float transitionTime;
     [SerializeField] private float timeBeforeClosing;
 
-    [Space(10)]
-    [Header("EVENTS")]
-    [SerializeField] UnityEvent startLoopMachine;
-    [SerializeField] UnityEvent endLoopMachine;
 
     private States currState;
     private bool   highlightState; // el estado del highlight de la ranura de la moneda (encendido/apagado)
@@ -74,11 +68,6 @@ public class ControllerManager : Singleton<ControllerManager>
     private JointMotor2D lm, rm;
     private bool isClosed = false;
     private bool isLocked = false;
-    private bool isInLoop = false;
-
-
-    private IEnumerator LightsCorroutine;
-    
 
     public float MaxForce
     {
@@ -110,7 +99,6 @@ public class ControllerManager : Singleton<ControllerManager>
         
         trolleyVelocity = trolleyScript.velocity;
         lockCrane();
-        LightsCorroutine = _AnimateLight();
 
     }
 
@@ -118,15 +106,17 @@ public class ControllerManager : Singleton<ControllerManager>
     // Update is called once per frame
     void Update()
     {
-        if(!isInLoop) {return;}
 
         configureHighlight();
+
+
 
         if (currState != States.NOT_PLAYING)
         {
             updateStick();
         }
         
+
         switch (currState)
         {
             case States.NOT_PLAYING:
@@ -219,22 +209,8 @@ public class ControllerManager : Singleton<ControllerManager>
         }
     }
     
-    private IEnumerator _AnimateLight()
-    {
-        while(true)
-        {
-            LightSprites[0].SetActive(true);
-            LightSprites[1].SetActive(false);
+        
 
-            yield return new WaitForSeconds(highlightsFreq/60.0f);
-
-
-            LightSprites[0].SetActive(false);
-            LightSprites[1].SetActive(true);
-
-            yield return new WaitForSeconds(highlightsFreq/60.0f);
-        }
-    }
 
 
     void updateStick()
@@ -323,44 +299,7 @@ public class ControllerManager : Singleton<ControllerManager>
         isClosed = true;
         isLocked = false;
     }
-
-
-
-
-    // EVENT METHODS
-
-    public void startLoop()
-    {
-
-        StartCoroutine(LightsCorroutine);
-
-        isInLoop = true;
-        
-        if(isClosed)
-        {
-            StartCoroutine(OpenClaw());
-        }
-
-        lockCrane();
-        currState = States.NOT_PLAYING; 
-        coinTriggerScript.state = CoinTrigger.e_TriggerStates.FREE;
-
-        startLoopMachine?.Invoke();
-    }
     
-    public void endLoop()
-    {
-        rope.ropeUp();
-
-        StopCoroutine(LightsCorroutine);
-        isInLoop = false;
-
-        currState = States.NOT_PLAYING; 
-        coinTriggerScript.state = CoinTrigger.e_TriggerStates.FREE;
-
-        
-        endLoopMachine?.Invoke();
-    }
 
 }
 
