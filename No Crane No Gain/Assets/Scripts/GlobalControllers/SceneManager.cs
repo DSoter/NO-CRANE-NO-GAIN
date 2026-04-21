@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using NUnit.Framework.Constraints;
@@ -45,6 +46,15 @@ public class SceneManager : MonoBehaviour
     [SerializeField] GameObject EndLoopButton;
     [SerializeField] TrolleyMovement Trolley;
     [SerializeField] GameObject ClawBase;
+    
+    [Space(10)]
+
+    [Header("Background")]
+    [SerializeField] GameObject BackGround;
+    [SerializeField] Color[] colors; 
+    [SerializeField] float lerpTime;
+
+
     
     [Space(20)]
 
@@ -138,6 +148,7 @@ public class SceneManager : MonoBehaviour
 
 
 
+
     /////////////////////////////////////////
 
     private AudioManager audioManager;
@@ -177,6 +188,8 @@ public class SceneManager : MonoBehaviour
         DisableAllScenes();
 
         EnableScene(Scenes[(int) currentScene]);
+
+        changeBackGroundColor(colors[(int) currentScene]);
     }
 
     // Update is called once per frame
@@ -202,6 +215,7 @@ public class SceneManager : MonoBehaviour
                 if(prevScene != currentScene)
                 {
                     prevScene = currentScene;
+                    changeBackGroundColor(colors[(int) currentScene]);
                 }
 
                 selectedMachine = e_MachineNumber.MACHINE1;
@@ -218,6 +232,7 @@ public class SceneManager : MonoBehaviour
                 if (prevScene != currentScene)
                 {
                     prevScene = currentScene;
+                    changeBackGroundColor(colors[(int) currentScene]);
                     
                     StartLoop();
                     Debug.Log("Loop Started");
@@ -239,6 +254,7 @@ public class SceneManager : MonoBehaviour
                     prevScene = currentScene;
 
                     Debug.Log("Loop Ended");
+                    changeBackGroundColor(colors[(int) currentScene]);
                     EnableScene(Scenes[(int) e_Scenes.PITONISE]);
                 }
 
@@ -250,7 +266,7 @@ public class SceneManager : MonoBehaviour
         if(isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text =  currentMoney.ToString();
+            money.text =  currentMoney.ToString() + "$";
 
         }
 
@@ -486,6 +502,11 @@ public class SceneManager : MonoBehaviour
     }
 
 
+    public void goToScene(int newScene)
+    {
+        StartTransition(newScene);
+    }
+
     /***
     *
     *   El método StartTransition() es invocado cada vez que se cambie de escena, y 
@@ -512,6 +533,9 @@ public class SceneManager : MonoBehaviour
     }
 
     /**
+    *
+    *   ***DEPRECATED***
+    *
     *   Mantener el contexto de la escena previa es importante 
     *   para cambiar a la escena correcta en función a la 
     *   escena de la que provienes
@@ -568,9 +592,32 @@ public class SceneManager : MonoBehaviour
 
     }
 
-    public void goToScene(int newScene)
+
+    public void changeBackGroundColor(Color newColor)
     {
-        StartTransition(newScene);
+        StartCoroutine(_changeBackGroundColor(newColor));
+    }
+
+    private IEnumerator _changeBackGroundColor( Color newColor)
+    {
+
+        float time = 0.0f;
+        
+        Material _mat = BackGround.GetComponent<Renderer>().material;
+        Color startValue = _mat.color;
+
+        while ( time < lerpTime)
+        {
+                _mat.SetColor("_Color", Color.Lerp(startValue, newColor, time/lerpTime));
+
+
+            time += Time.deltaTime;
+
+            yield return null;
+        }
+
+        _mat.SetColor("_Color", newColor);
+
     }
 
     /***
@@ -647,6 +694,7 @@ public class SceneManager : MonoBehaviour
         currentMoney += finalMoneyValue;
             
     }
+
 
 
 
