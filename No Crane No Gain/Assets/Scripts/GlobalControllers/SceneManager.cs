@@ -99,6 +99,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] public bool isGhostHookUnlocked;
     [SerializeField] public bool saveMoneyLoop;
     [SerializeField] public bool saveStateTempHabs = false;
+    [SerializeField] public int machine1Multiplier;
  
 
     [Space(10)]
@@ -642,7 +643,7 @@ public class SceneManager : MonoBehaviour
             finalMoneyValue *= lastMinuteMultiplier;
             Debug.Log($"¡Último minuto! Premio multiplicado: +{finalMoneyValue} Monedas");
         }
-
+        finalMoneyValue *= machine1Multiplier;
         currentMoney += finalMoneyValue;
             
     }

@@ -205,7 +205,14 @@ public class SkillEffectManager : MonoBehaviour
             Debug.Log("Perk Activado: Ahora el estado de las mejoras temporales debe guardarse");
         }
     }
-    private void MoreValueMachine1(int level) { }
+    private void MoreValueMachine1(int level) 
+    {
+        if (sceneManager != null)
+        {
+            sceneManager.machine1Multiplier = 1 + level;
+            Debug.Log("Perk activado: ahora los items de la máquina 1 han incrementado su valor");
+        }
+    }
     private void MoreValueMachine2(int level) { }
 
 }
