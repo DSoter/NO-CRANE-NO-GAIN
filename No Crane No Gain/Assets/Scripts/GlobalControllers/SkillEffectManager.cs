@@ -155,7 +155,14 @@ public class SkillEffectManager : MonoBehaviour
 
     private void ExtraValueLastMinute(int level) 
     { 
+        if(sceneManager != null)
+        {
+            sceneManager.lastMinuteMultiplier = 1+ level;
+
+            Debug.Log($"Perk Activado: En el último minuto, los premios valen x{sceneManager.lastMinuteMultiplier}");
+        }
     }
+ 
 
     private void MoreTimeForRound(int level)
     {

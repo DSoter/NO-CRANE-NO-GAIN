@@ -93,7 +93,7 @@ public class SceneManager : MonoBehaviour
     [Header("Skills")]
 
     [SerializeField] public bool isFirstMachineUnlocked;
-    [SerializeField] public bool isLastMinuteUnlocked;
+    [SerializeField] public int lastMinuteMultiplier = 1;
     [SerializeField] public bool isBonusTimeUnlocked;
     [SerializeField] public bool isMagnetUnlocked;
     [SerializeField] public bool isGhostHookUnlocked;
@@ -432,7 +432,7 @@ public class SceneManager : MonoBehaviour
         if (!saveMoneyLoop)
         {
             currentMoney = initialMoney;
-            UpdateMoneyUI();
+            //UpdateMoneyUI();
             Debug.Log($"El dinero inicial es {currentMoney}");
             
         }
@@ -627,7 +627,17 @@ public class SceneManager : MonoBehaviour
         {
             habilityPoints += hpValue;
         }
-        currentMoney += moneyValue;
+
+        int finalMoneyValue = moneyValue;
+
+        if(lastMinuteMultiplier > 1 && currentTime <= 60f)
+        {
+            finalMoneyValue *= lastMinuteMultiplier;
+            Debug.Log($"¡Último minuto! Premio multiplicado: +{finalMoneyValue} Monedas");
+        }
+
+        currentMoney += finalMoneyValue;
+            
     }
 
 
@@ -722,11 +732,11 @@ public class SceneManager : MonoBehaviour
         configureTemporalAbilities();
     }
     
-
+    /*
     public void UpdateMoneyUI()
     {
         money.text = currentMoney.ToString();
-    }
+    }*/
 
 }
 
