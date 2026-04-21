@@ -98,6 +98,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] public bool isMagnetUnlocked;
     [SerializeField] public bool isGhostHookUnlocked;
     [SerializeField] public bool saveMoneyLoop;
+    [SerializeField] public bool saveStateTempHabs = false;
  
 
     [Space(10)]
@@ -421,8 +422,13 @@ public class SceneManager : MonoBehaviour
         isInLoop = true;
 
         //Reseteamos las estadísticas temporales a la base que nos da el skillTree
-        craneSizeLevel = baseCraneSizeLevel;
-        craneSpeedLevel = baseCraneSpeedLevel;
+        if (!saveStateTempHabs)
+        {
+            craneSizeLevel = baseCraneSizeLevel;
+            craneSpeedLevel = baseCraneSpeedLevel;
+
+        }
+        
         configureTemporalAbilities();
 
         // Muestra la UI del juego y la máquina que se ha seleccionado

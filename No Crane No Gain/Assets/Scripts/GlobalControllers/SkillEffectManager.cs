@@ -199,7 +199,11 @@ public class SkillEffectManager : MonoBehaviour
     }
     private void SaveStateTempHab()
     {
-
+        if(sceneManager != null)
+        {
+            sceneManager.saveStateTempHabs = true;
+            Debug.Log("Perk Activado: Ahora el estado de las mejoras temporales debe guardarse");
+        }
     }
     private void MoreValueMachine1(int level) { }
     private void MoreValueMachine2(int level) { }
