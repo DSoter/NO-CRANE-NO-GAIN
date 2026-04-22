@@ -109,7 +109,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] public bool isGhostHookUnlocked;
     [SerializeField] public bool saveMoneyLoop;
     [SerializeField] public bool saveStateTempHabs = false;
-    [SerializeField] public int machine1Multiplier;
+    [SerializeField] public int machine1Multiplier = 1;
  
 
     [Space(10)]
