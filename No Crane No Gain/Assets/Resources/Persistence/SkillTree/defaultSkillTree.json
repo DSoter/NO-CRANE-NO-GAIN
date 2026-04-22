@@ -2,7 +2,7 @@
     "skills": [
         {
             "name": "FreeMachine",
-            "description": "La Primera Máquina pasa a no costar dinero ",
+            "description": "La Primera Maquina pasa a no costar dinero ",
             "position": [
                 -0.007044315338134766,
                 -0.04807937145233154,
@@ -23,7 +23,7 @@
         },
         {
             "name": "Aumenta el dinero inicial",
-            "description": "Empieza con 5 monedas más",
+            "description": "Empieza con 5 monedas mas",
             "position": [
                 -3.3649654388427736,
                 1.7850446701049805,
@@ -63,7 +63,7 @@
         },
         {
             "name": "Corre que te corre",
-            "description": "Durante el último minuto el valor de los peluches aumenta",
+            "description": "Durante el ultimo minuto el valor de los peluches aumenta",
             "position": [
                 -6.606837272644043,
                 6.329002857208252,
@@ -79,8 +79,8 @@
             "isVisible": false
         },
         {
-            "name": "Distorsión temporal",
-            "description": "Añade 1 minuto de tiempo jugable a la ronda",
+            "name": "Distorsion temporal",
+            "description": "Suma 1 minuto de tiempo jugable a la ronda",
             "position": [
                 -9.596837043762207,
                 4.899003028869629,
@@ -97,7 +97,7 @@
         },
         {
             "name": "Suerte? UP UP UP",
-            "description": "Ahora es más probable que salgan coleccionables raros",
+            "description": "Ahora es mas probable que salgan coleccionables raros",
             "position": [
                 -4.396834373474121,
                 4.479003429412842,
@@ -116,7 +116,7 @@
         },
         {
             "name": "EL GANCHOOOOO",
-            "description": "Mejora temporal del tamaño del gancho +1 lvl permanente",
+            "description": "Mejora temporal del crecimiento del gancho +1 lvl permanente",
             "position": [
                 1.727536678314209,
                 2.329108238220215,
@@ -135,7 +135,7 @@
             "isVisible": true
         },
         {
-            "name": "Rápido y furioso",
+            "name": "Rapido y furioso",
             "description": "Mejora temporal de la velocidad horizontal del gancho +1 lvl permanente",
             "position": [
                 1.873162865638733,
@@ -189,7 +189,7 @@
         },
         {
             "name": "Banquero",
-            "description": "Aumenta el valor de los items de la máquina 2 en un %",
+            "description": "Aumenta el valor de los items de la maquina 2 en un %",
             "position": [
                 -1.7568371295928956,
                 8.23900318145752,
