@@ -5,7 +5,7 @@
             "description": "La Primera Máquina pasa a no costar dinero ",
             "position": [
                 -0.007044315338134766,
-                -0.04807937145233154,
+                0.1531050205230713,
                 0.0
             ],
             "ID": 1,
@@ -26,7 +26,7 @@
             "description": "blablabla",
             "position": [
                 -3.3649654388427736,
-                1.7850446701049805,
+                1.9862310886383057,
                 0.0
             ],
             "ID": 2,
@@ -46,7 +46,7 @@
             "description": "dammshawty",
             "position": [
                 -7.106837272644043,
-                3.3790030479431154,
+                3.580188751220703,
                 0.0
             ],
             "ID": 5,
@@ -66,14 +66,33 @@
             "description": "dammshawty",
             "position": [
                 -6.606837272644043,
-                6.329002857208252,
+                6.530183792114258,
                 0.0
             ],
             "ID": 11,
-            "adyacentSkillIDs": [],
+            "adyacentSkillIDs": [
+                20
+            ],
             "maxLevel": 3,
             "currentLevel": 0,
             "cost": 1,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
+        },
+        {
+            "name": "nombre",
+            "description": "descripcion",
+            "position": [
+                -13.256837844848633,
+                8.59019660949707,
+                0.0
+            ],
+            "ID": 20,
+            "adyacentSkillIDs": [],
+            "maxLevel": 8,
+            "currentLevel": 0,
+            "cost": 2000,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -83,7 +102,7 @@
             "description": "dammshawty",
             "position": [
                 -9.596837043762207,
-                4.899003028869629,
+                5.100188255310059,
                 0.0
             ],
             "ID": 17,
@@ -100,7 +119,7 @@
             "description": "dammshawty",
             "position": [
                 -4.396834373474121,
-                4.479003429412842,
+                4.680188179016113,
                 0.0
             ],
             "ID": 9,
@@ -118,8 +137,8 @@
             "name": "other OTHER thingy",
             "description": "blablabla",
             "position": [
-                1.727536678314209,
-                2.329108238220215,
+                1.727536916732788,
+                2.5302934646606447,
                 0.0
             ],
             "ID": 6,
@@ -138,8 +157,8 @@
             "name": "other OTHER thingy",
             "description": "dammshawty",
             "position": [
-                1.873162865638733,
-                6.599003314971924,
+                1.8731629848480225,
+                6.80018424987793,
                 0.0
             ],
             "ID": 13,
@@ -156,7 +175,7 @@
             "description": "dammshawty",
             "position": [
                 6.433162689208984,
-                8.029003143310547,
+                8.230195999145508,
                 0.0
             ],
             "ID": 14,
@@ -173,7 +192,7 @@
             "description": "blablabla",
             "position": [
                 -0.975588321685791,
-                3.6208739280700685,
+                3.82205867767334,
                 0.0
             ],
             "ID": 7,
@@ -192,7 +211,7 @@
             "description": "dammshawty",
             "position": [
                 -1.7568371295928956,
-                8.23900318145752,
+                8.440196990966797,
                 0.0
             ],
             "ID": 12,
@@ -209,7 +228,7 @@
             "description": "blablabla",
             "position": [
                 4.603470802307129,
-                0.6941043138504028,
+                0.8952887058258057,
                 0.0
             ],
             "ID": 8,

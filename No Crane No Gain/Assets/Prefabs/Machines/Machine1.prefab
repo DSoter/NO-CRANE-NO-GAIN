@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 511811a742f970a28a7f00de5ce29b79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MachineID_s: 1
+  MachineID_s: 0
   MachineInitialCost_s: 1
   PrizeList_s:
   - {fileID: 3335948509696382239, guid: 0759321f88f74da438b83966c7d3b8f5, type: 3}

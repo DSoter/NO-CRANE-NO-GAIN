@@ -130,6 +130,8 @@ public class SceneManager : MonoBehaviour
     [SerializeField] UnityEvent<int> StartTransitionEvent;
     [SerializeField] UnityEvent      EndTransitionEvent;
 
+    [SerializeField] UnityEvent      EnterSelectionScene;
+    [SerializeField] UnityEvent      ExitSelectionScene;
 
 
     [Space(5)]
@@ -209,14 +211,15 @@ public class SceneManager : MonoBehaviour
                 {
                     prevScene = currentScene;
                     changeBackGroundColor(colors[(int) currentScene]);
+                    EnterSelectionScene?.Invoke();
                 }
 
-                selectedMachine = e_MachineNumber.MACHINE1;
+                //selectedMachine = e_MachineNumber.MACHINE1;
                 // al pulsar "enter" se inicia el loop
-                if(Input.GetKeyDown(KeyCode.Return))  
-                {
-                    goToScene((int) e_Scenes.MACHINE);
-                }
+                //if(Input.GetKeyDown(KeyCode.Return))  
+                //{
+                //    goToScene((int) e_Scenes.MACHINE);
+                //}
                 break;
             }
             // Escena de la máquina donde ocurre el game loop
@@ -525,6 +528,14 @@ public class SceneManager : MonoBehaviour
         DisableScene(Scenes[(int)prevScene]);
         EnableScene(Scenes[(int)currentScene]);
 
+    }
+
+     public void OnMachineElection(int MachineIndex)
+    {
+        selectedMachine = (e_MachineNumber) MachineIndex;
+        goToScene((int) e_Scenes.MACHINE);
+
+        ExitSelectionScene?.Invoke();
     }
 
     private void changeMusic(e_Scenes newScene) {
