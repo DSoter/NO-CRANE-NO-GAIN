@@ -2,7 +2,7 @@
 - Project name: No Crane No Gain
 - Unity version: Unity 6000.0.52f1
 - Active game object:
-  - Name: GameController
+  - Name: 18_Big_Cheese
   - Tag: Untagged
-  - Layer: Default
+  - Layer: Prizes
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
