@@ -2360,7 +2360,7 @@ MonoBehaviour:
   leftHinge: {fileID: 2722424583651315182}
   rightHinge: {fileID: 5864093161736556138}
   highlightsFreq: 30
-  transitionTime: 1
+  transitionTime: 1.5
   timeBeforeClosing: 0.5
   startLoopMachine:
     m_PersistentCalls:
@@ -3491,7 +3491,7 @@ MonoBehaviour:
   spawnParent: {fileID: 1818282816}
   maxItemCount: 30
   itemCountThreshold: 25
-  spawnFrequenzy: 0.2
+  spawnFrequenzy: 0.5
   onCollectibleEarned:
     m_PersistentCalls:
       m_Calls:
