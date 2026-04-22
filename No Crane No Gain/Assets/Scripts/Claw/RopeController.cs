@@ -17,10 +17,10 @@ public class RopeController : MonoBehaviour
     }
 
     [Header("RopeLimits")]
-    [SerializeField] private float minDistance = 0.6f;
-    [SerializeField] private float maxDistance = 10f;
+    [SerializeField] public float minDistance = 0.6f;
+    [SerializeField] public float maxDistance = 10f;
 
-    private DistanceJoint2D distanceJoint;
+    [HideInInspector] public DistanceJoint2D distanceJoint;
 
     public enum RopeState
     {
@@ -33,7 +33,7 @@ public class RopeController : MonoBehaviour
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         distanceJoint = GetComponent<DistanceJoint2D>();
     }
