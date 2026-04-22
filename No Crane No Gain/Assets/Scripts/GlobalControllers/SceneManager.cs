@@ -803,8 +803,8 @@ public class SceneManager : MonoBehaviour
     public void UpdateMoneyUI()
     {
         money.text = currentMoney.ToString();
-    }*/
-
+    }
+    */
 }
 
 
