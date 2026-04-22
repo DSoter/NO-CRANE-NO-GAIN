@@ -244,7 +244,6 @@ public class SceneManager : MonoBehaviour
                 if(currentTime <= 0 && isInLoop)
                 {
                     EndLoop();
-                    goToScene((int) e_Scenes.PITONISE);
                 }
 
                 break;
