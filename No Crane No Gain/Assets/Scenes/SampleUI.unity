@@ -2206,7 +2206,7 @@ MonoBehaviour:
   leftHinge: {fileID: 2722424583651315182}
   rightHinge: {fileID: 5864093161736556138}
   highlightsFreq: 60
-  transitionTime: 1
+  transitionTime: 1.5
   timeBeforeClosing: 0.5
 --- !u!1 &1140641704
 GameObject:
@@ -3135,7 +3135,7 @@ MonoBehaviour:
   ultraItemChance: 0.1
   LegendItemChance: 0.5
   doubleValueChance: 0
-  startingScene: 3
+  startingScene: 0
   startingTime: 120
   initialMoney: 1
   craneSizeLevel: 0
@@ -3328,7 +3328,7 @@ MonoBehaviour:
   spawnParent: {fileID: 1818282816}
   maxItemCount: 30
   itemCountThreshold: 25
-  spawnFrequenzy: 0.2
+  spawnFrequenzy: 0.5
   onCollectibleEarned:
     m_PersistentCalls:
       m_Calls:
