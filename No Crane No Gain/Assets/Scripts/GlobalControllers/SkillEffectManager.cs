@@ -124,54 +124,43 @@ public class SkillEffectManager : MonoBehaviour
 
     private void ApplyFreeMachine(int level)
     {
-        if(sceneManager!= null)
-        {
-            sceneManager.isFirstMachineUnlocked = true;
-        }
+
+        sceneManager.isFirstMachineUnlocked = true;
+
         Debug.Log("Perk Activado: ¡La primera partida es gratis!");
         
     }
 
     private void MoreMoneyFirst(int level)
     {
-        if(sceneManager != null)
-        {
-            int bonusMoney = 30 * level;
+        int bonusMoney = 30 * level;
+        sceneManager.initialMoney = 10 + bonusMoney;
+        Debug.Log($"Perk activado: Ahora empiezas la partida con {sceneManager.initialMoney} monedas");
 
-            sceneManager.initialMoney = 10 + bonusMoney;
-
-            Debug.Log($"Perk activado: Ahora empiezas la partida con {sceneManager.initialMoney} monedas");
-        }
     }
 
     private void MoreHabPoints(int level) 
     { 
-        if(EconomyManager.Instance != null)
-        {
-            EconomyManager.Instance.bonusHpPerNewItem = level;
-            Debug.Log($"Perk Activado: Ahora los nuevos coleccionables dan {level} puntos extra de habilidad.");
-        }
+
+        EconomyManager.Instance.bonusHpPerNewItem = level;
+        Debug.Log($"Perk Activado: Ahora los nuevos coleccionables dan {level} puntos extra de habilidad.");
+
     }
 
     private void ExtraValueLastMinute(int level) 
     { 
-        if(sceneManager != null)
-        {
-            sceneManager.lastMinuteMultiplier = 1+ level;
 
-            Debug.Log($"Perk Activado: En el último minuto, los premios valen x{sceneManager.lastMinuteMultiplier}");
-        }
+        sceneManager.lastMinuteMultiplier = 1+ level;
+        Debug.Log($"Perk Activado: En el último minuto, los premios valen x{sceneManager.lastMinuteMultiplier}");
+
     }
  
 
     private void MoreTimeForRound(int level)
     {
-        if(sceneManager != null)
-        {
-            sceneManager.startingTimeMultiplier = 1.5f;
 
-            Debug.Log($"Perk Activado: Ahora el tiempo de la ronda se verá incrementado en un factor {sceneManager.startingTimeMultiplier}");
-        }
+        sceneManager.startingTimeMultiplier = 1.5f;
+        Debug.Log($"Perk Activado: Ahora el tiempo de la ronda se verá incrementado en un factor {sceneManager.startingTimeMultiplier}");
 
     }
 
@@ -181,37 +170,29 @@ public class SkillEffectManager : MonoBehaviour
 
     private void TempHabLvl1(int level) 
     {
-        //Tamaño de garra (?) - Falta comprobar
-        if(sceneManager != null)
-        {
-            sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SIZE, level);
-            Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Tamaño de Garra");
-        }
+        
+        sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SIZE, level);
+        Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Tamaño de Garra");
+        
     }
     private void TempHabLvl2(int level) 
     {
-        //Velocidad de gancho (?) - Falta comprobar
-        if (sceneManager != null)
-        {
-            sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SPEED, level);
-            Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Velocidad horizontal");
-        }
+
+        sceneManager.SetStartingTemporalLevel(TemporalAbility.e_AbilityID.CRANE_SPEED, level);
+        Debug.Log($"Perk activado: Ahora empiezas cada loop con Nivel {level} en Velocidad horizontal");
+        
     }
     private void SaveStateTempHab()
     {
-        if(sceneManager != null)
-        {
-            sceneManager.saveStateTempHabs = true;
-            Debug.Log("Perk Activado: Ahora el estado de las mejoras temporales debe guardarse");
-        }
+
+        sceneManager.saveStateTempHabs = true;
+        Debug.Log("Perk Activado: Ahora el estado de las mejoras temporales debe guardarse");
+
     }
     private void MoreValueMachine1(int level) 
     {
-        if (sceneManager != null)
-        {
-            sceneManager.machine1Multiplier = 1 + level;
-            Debug.Log("Perk activado: ahora los items de la máquina 1 han incrementado su valor");
-        }
+        sceneManager.machine1Multiplier = 1 + level;
+        Debug.Log("Perk activado: ahora los items de la máquina 1 han incrementado su valor");
     }
     private void MoreValueMachine2(int level) { }
 

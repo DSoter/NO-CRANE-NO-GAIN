@@ -3534,7 +3534,7 @@ MonoBehaviour:
   SkillPointsText: {fileID: 2104231365}
   s_inEditor: 0
   s_overrideEvents: 0
-  s_dontSave: 1
+  s_dontSave: 0
   s_freeHabilities: 0
   s_ScrollVelocity: 10
   maxOffset: 0.2
