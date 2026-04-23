@@ -484,7 +484,7 @@ public class SceneManager : MonoBehaviour
         DisableScene(Machines[(int)selectedMachine]);
 
         currentTime = 0;
-
+        
 
         // EVENTS
 

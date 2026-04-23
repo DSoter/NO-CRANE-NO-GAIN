@@ -2,7 +2,7 @@ using System.Collections;
 using System.Net.Http.Headers;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static UnityEditor.PlayerSettings;
+//using static UnityEditor.PlayerSettings;
 
 public class TrolleyMovement : MonoBehaviour
 {

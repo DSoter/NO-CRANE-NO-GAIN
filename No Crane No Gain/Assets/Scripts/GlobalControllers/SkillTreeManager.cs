@@ -111,9 +111,15 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
     private bool inPitoniseScene;
 
+    // para la build
+    private string savePath;
+    private string fileName = "skillTreeSave.json";
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        savePath = Path.Combine(Application.persistentDataPath, saveFileName + ".json");
+
         LoadSkillTree();
         InitializeSkillTree();
 
@@ -223,6 +229,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *   entonces accederá al archivo de habilidades por defecto.
     *
     */
+    /*
     void LoadSkillTree()
     {
         string persistencePath = Application.dataPath + "/Resources/Persistence/SkillTree";
@@ -254,6 +261,35 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
   
             }
         }
+    }*/
+
+    void LoadSkillTree()
+    {
+        skillTree = new Skills();
+
+        // Intentamos cargar el progreso guardado del jugador (si existe y no estamos en editor/dontSave)
+        if (!s_dontSave && !s_inEditor && File.Exists(savePath))
+        {
+            string text = File.ReadAllText(savePath);
+            skillTree = JsonUtility.FromJson<Skills>(text);
+            Debug.Log("Progreso cargado con éxito desde: " + savePath);
+        }
+        else
+        {
+            // Si es la primera vez (o estamos forzando valores por defecto), cargamos la plantilla de Resources.
+            string resourcePath = "Persistence/SkillTree/" + defaultSkillTreeName;
+            TextAsset defaultData = Resources.Load<TextAsset>(resourcePath);
+
+            if (defaultData != null)
+            {
+                skillTree = JsonUtility.FromJson<Skills>(defaultData.text);
+                Debug.Log("Plantilla inicial cargada desde Resources.");
+            }
+            else
+            {
+                Debug.LogError("ERROR: No se encontró la plantilla en Resources/" + resourcePath);
+            }
+        }
     }
 
     /***
@@ -262,7 +298,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *  Este método se debería llamar cada vez que se termina un bucle para que su estado
     *  quede guardado.  
     * 
-    */
+    *
     void SaveSkillTreeState()
     {
         if (s_dontSave) {return;}
@@ -331,6 +367,59 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             //File.WriteAllText(filepath, newFile);
             fs.Close();        }
 
+    }*/
+    void SaveSkillTreeState()
+    {
+        if (s_dontSave) { return; }
+
+        List<Skill> skillList = new List<Skill>();
+        Skills newSkillTree = new Skills();
+
+        foreach (Transform child in SkillTreeParent.transform)
+        {
+            if (child.gameObject.name == "LinePrefab(Clone)") { continue; }
+
+            Skill skill = new Skill();
+            GameObject obj = child.gameObject;
+            SkillButton skill_description = obj.GetComponent<SkillButton>();
+
+            List<float> pos = new List<float>();
+            pos.Add(obj.transform.localPosition.x);
+            pos.Add(obj.transform.localPosition.y);
+            pos.Add(obj.transform.localPosition.z);
+
+            skill.position = pos.ToArray();
+
+            skill.name = skill_description.m_name;
+            skill.description = skill_description.description;
+            skill.ID = skill_description.ID;
+            skill.adyacentSkillIDs = skill_description.adyacentSkillIDs;
+            skill.maxLevel = skill_description.maxLevel;
+            skill.currentLevel = skill_description.currentLevel;
+            skill.cost = skill_description.cost;
+            skill.isUnlocked = skill_description.isUnlocked;
+            skill.isUnlockable = skill_description.isUnlockable;
+            skill.isVisible = skill_description.isVisible;
+
+            skillList.Add(skill);
+        }
+
+        newSkillTree.skills = skillList.ToArray();
+        string newFile = JsonUtility.ToJson(newSkillTree, true);
+
+        // Si estamos creando/editando el árbol en el Editor, sobreescribimos la plantilla base
+        if (s_inEditor || s_overrideEvents)
+        {
+            string filepath = Application.dataPath + "/Resources/Persistence/SkillTree/" + defaultSkillTreeName + ".json";
+            File.WriteAllText(filepath, newFile);
+            Debug.Log("Plantilla del árbol actualizada en el Editor: " + filepath);
+        }
+        else
+        {
+            // EN LA BUILD: Guardamos el progreso del jugador en la ruta persistente
+            File.WriteAllText(savePath, newFile);
+            Debug.Log("Progreso del jugador guardado en: " + savePath);
+        }
     }
 
 
@@ -344,7 +433,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *   - Posicionará los gameObject en el espacio de forma coherente.
     *   - Dibujará las lineas que relacionan las habilidades entre si.
     *
-    */ 
+    */
     void CreateSkillTree()
     {
         foreach (Skill skill in skillTree.skills) { visited[skill.ID] = false; }

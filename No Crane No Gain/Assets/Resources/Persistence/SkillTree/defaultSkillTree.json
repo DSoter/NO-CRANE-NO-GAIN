@@ -51,8 +51,8 @@
             ],
             "ID": 5,
             "adyacentSkillIDs": [
-                11,
                 17
+            
             ],
             "maxLevel": 2,
             "currentLevel": 0,
@@ -71,7 +71,7 @@
             ],
             "ID": 11,
             "adyacentSkillIDs": [
-                17
+                
             ],
             "maxLevel": 3,
             "currentLevel": 0,
