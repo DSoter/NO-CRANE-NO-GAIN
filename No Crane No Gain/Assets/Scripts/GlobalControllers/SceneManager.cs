@@ -171,6 +171,8 @@ public class SceneManager : MonoBehaviour
 
     private int baseCraneSizeLevel = 0;
     private int baseCraneSpeedLevel = 0;
+    private int deUpgradeSize;
+    private int deUpgradeSpeed;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -480,11 +482,16 @@ public class SceneManager : MonoBehaviour
     {
         isInLoop = false;
 
+        deUpgradeSize = craneSizeLevel - baseCraneSizeLevel;
+        deUpgradeSpeed = craneSpeedLevel - baseCraneSpeedLevel;
+        DeUpgradeAbility(TemporalAbility.e_AbilityID.CRANE_SIZE);
+        DeUpgradeAbility(TemporalAbility.e_AbilityID.CRANE_SPEED);
+
+
         DisableUI();
         DisableScene(Machines[(int)selectedMachine]);
 
         currentTime = 0;
-        
 
         // EVENTS
 
@@ -684,6 +691,47 @@ public class SceneManager : MonoBehaviour
                     break; 
                 }
         }    
+    }
+
+    public void DeUpgradeAbility(TemporalAbility.e_AbilityID id)
+    {
+        switch (id)
+        {
+            case TemporalAbility.e_AbilityID.CRANE_SPEED:
+                {
+                    if (!saveStateTempHabs)
+                    {
+                        for(int i = 0; i < deUpgradeSpeed; i++)
+                        {
+                            craneSpeedLevel--;
+                            //tempAbilities[id].updateLevel(craneSpeedLevel);
+                            Trolley.velocity = Trolley.velocity / speedMultiplier;
+                            Trolley.velocitySecondary = Trolley.velocitySecondary / speedMultiplier;
+
+                        }
+                    }
+                    break;
+                }
+            case TemporalAbility.e_AbilityID.CRANE_SIZE:
+                {
+                    if (!saveStateTempHabs)
+                    {
+                        for(int i = 0; i < deUpgradeSize; i++)
+                        {
+                            craneSizeLevel--;
+                            ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x / sizeMultiplier, ClawBase.transform.localScale.y / sizeMultiplier, 1f);
+                        }
+                    }
+                    break;
+
+                }
+            default:
+                {
+                    Debug.Log("Habilidad Comprada no reconocida");
+                    break;
+                }
+        }
+
     }
 
     public void checkCollectable(bool wasUnlocked, int moneyValue, int hpValue)
