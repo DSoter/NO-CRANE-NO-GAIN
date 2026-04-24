@@ -38,6 +38,7 @@ public class EconomyManager : Singleton<EconomyManager>
     [Header("COLLECTIBLES")]
     
     [SerializeField] public  GameObject[] collectibles;
+    [SerializeField] public GameObject[] collectiblesMachine2;
     
     [Space(5)]
     [Header("Spawner Settings")]
@@ -80,6 +81,12 @@ public class EconomyManager : Singleton<EconomyManager>
             Collectible script = collect.GetComponent<Collectible>(); 
             collection[script.ID] = false;
         }
+
+        foreach(GameObject collect in collectiblesMachine2)
+        {
+            Collectible script = collect.GetComponent<Collectible>();
+            if (!collection.ContainsKey(script.ID)) { collection[script.ID] = false; }
+        }
         
         spawnParent.transform.localPosition = spawnPoint;
         itemCount = 0;
@@ -108,7 +115,10 @@ public class EconomyManager : Singleton<EconomyManager>
     public void SpawnItems(int currentMachine)
     {
         current_machine = currentMachine;
-        if(isLoopStarted){ 
+
+        Debug.Log($"EconomyManager ha recibido la orden de generar premios para la Máquina: {current_machine}");
+
+        if (isLoopStarted){ 
             StartCoroutine(_spawnItems());
         }
     }
@@ -122,14 +132,23 @@ public class EconomyManager : Singleton<EconomyManager>
     
     IEnumerator _spawnItems()
     {
-        while (itemCount <= maxItemCount)
+        GameObject[] activeCollectibles = (current_machine == 1) ? collectiblesMachine2 : collectibles;
+
+        if(activeCollectibles == null || activeCollectibles.Length == 0)
         {
             itemCount++;
             Instantiate(collectibles[Random.Range(0, collectibles.Length)], spawnPoint + new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity,spawnParent.transform);
             playPopSound();
+            Debug.LogError($"¡OJO! El array de coleccionables para la máquina {current_machine} está VACÍO en el Inspector.");
+        }
 
-            yield return new WaitForSeconds(spawnFrequenzy);
-        }    
+            while (itemCount <= maxItemCount)
+            {
+                itemCount++;
+                Instantiate(activeCollectibles[Random.Range(0, activeCollectibles.Length)], spawnPoint + new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity, spawnParent.transform);
+
+                yield return new WaitForSeconds(spawnFrequenzy);
+            }    
     }
 
 
@@ -268,7 +287,9 @@ public class EconomyManager : Singleton<EconomyManager>
     */ 
     public void LoadBucketList(int currentMachine)
     {
-        foreach(GameObject obj in collectibles)
+        GameObject[] activeCollectibles = (currentMachine == 0) ? collectibles : collectiblesMachine2;
+
+        foreach(GameObject obj in activeCollectibles)
         {
             GameObject instance = Instantiate(BucketItem,BucketList.transform);
             GameObject[] aux =  new GameObject[2];
