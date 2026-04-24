@@ -6,7 +6,7 @@ using static System.TimeZoneInfo;
 
 // Controla todo lo que tiene que ver con el movimiento del gancho
 
-public class ControllerManager : MonoBehaviour 
+public class ControllerManager : Singleton<ControllerManager>
 {
     
     // Consiste en 4 estados
