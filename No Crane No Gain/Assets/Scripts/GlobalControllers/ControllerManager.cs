@@ -110,7 +110,7 @@ public class ControllerManager : MonoBehaviour
         
         trolleyVelocity = trolleyScript.velocity;
         lockCrane();
-        LightsCorroutine = _AnimateLight();
+        //LightsCorroutine = _AnimateLight();
 
     }
 
@@ -331,6 +331,8 @@ public class ControllerManager : MonoBehaviour
 
     public void startLoop()
     {
+
+        LightsCorroutine = _AnimateLight();
 
         StartCoroutine(LightsCorroutine);
 
