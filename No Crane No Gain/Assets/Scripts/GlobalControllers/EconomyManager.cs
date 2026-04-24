@@ -31,6 +31,8 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] float EventSpawnRate;
     [SerializeField] int HabilityPointsReward;
     [SerializeField] float maxOffset;
+    [SerializeField] private AudioSource dingSound;
+
  
     [Space(10)]
     [Header("COLLECTIBLES")]
@@ -44,12 +46,14 @@ public class EconomyManager : Singleton<EconomyManager>
     [SerializeField] private GameObject   spawnParent;          // Los coleccionables, al spawnear serán hijos de este objeto
     [SerializeField] private int          maxItemCount;         // cantidad máxima de objetos que pueden spawnear
     [SerializeField] private int          itemCountThreshold;   // si "objetos en la máquina" < "itemCountThreshold" se hace una llamada a spawnItems() para rellenar la máquina 
-    [SerializeField] private float        spawnFrequenzy;       // tiempo entre spawn de un objeto y otro
+    [SerializeField] private float        spawnFrequenzy;       // tiempo entre spawn de un objeto y 
+    [SerializeField] private AudioSource popSpawnSound;
 
     [Space(30)]
     [Header("EVENTS")]
     [Space(5)]
     [SerializeField] UnityEvent<bool,int, int> onCollectibleEarned;
+
 
 
     private int itemCount;
@@ -109,6 +113,12 @@ public class EconomyManager : Singleton<EconomyManager>
         }
     }
 
+    private void playPopSound()
+    {
+        popSpawnSound.pitch = Random.Range(0.5f, 1.5f);
+        popSpawnSound.PlayOneShot(popSpawnSound.clip);
+    }
+
     
     IEnumerator _spawnItems()
     {
@@ -116,6 +126,7 @@ public class EconomyManager : Singleton<EconomyManager>
         {
             itemCount++;
             Instantiate(collectibles[Random.Range(0, collectibles.Length)], spawnPoint + new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity,spawnParent.transform);
+            playPopSound();
 
             yield return new WaitForSeconds(spawnFrequenzy);
         }    
@@ -193,7 +204,9 @@ public class EconomyManager : Singleton<EconomyManager>
 
             script.items[item_info.ID] = item;
 
-        }  
+        }
+
+        dingSound.PlayOneShot(dingSound.clip);
     }
 
 
