@@ -224,16 +224,13 @@ public class SceneManager : MonoBehaviour
                     EnterSelectionScene?.Invoke();
                 }
 
-                
-
-                    /*
-                    selectedMachine = e_MachineNumber.MACHINE1;
-                    // al pulsar "enter" se inicia el loop
-                    if(Input.GetKeyDown(KeyCode.Return))  
-                    {
-                        goToScene((int) e_Scenes.MACHINE);
-                    }*/
-                    break;
+                //selectedMachine = e_MachineNumber.MACHINE1;
+                // al pulsar "enter" se inicia el loop
+                //if(Input.GetKeyDown(KeyCode.Return))  
+                //{
+                //    goToScene((int) e_Scenes.MACHINE);
+                //}
+                break;
             }
             // Escena de la máquina donde ocurre el game loop
             case e_Scenes.MACHINE:
@@ -244,7 +241,7 @@ public class SceneManager : MonoBehaviour
                     changeBackGroundColor(colors[(int) currentScene]);
                     
                     StartLoop();
-                    Debug.Log($"Loop Started on machine {selectedMachine}");
+                    Debug.Log("Loop Started");
                 }
 
                 if(currentTime <= 0 && isInLoop)
@@ -453,21 +450,12 @@ public class SceneManager : MonoBehaviour
             craneSpeedLevel = baseCraneSpeedLevel;
 
         }
-
-
+        
+        configureTemporalAbilities();
 
         // Muestra la UI del juego y la máquina que se ha seleccionado
-        configureTemporalAbilities();
-        EnableUI();
-
-        GameObject currentMachineObj = Machines[(int)selectedMachine];
-        EnableScene(currentMachineObj);
-
-        // Busca el script ControllerManager solo en la máquina activa
-        ControllerManager machineController = currentMachineObj.GetComponent<ControllerManager>();
-        if(!machineController) { Debug.LogWarning("No se encontró ControllerManager en " + currentMachineObj.name); }
-
-        machineController.startLoop();
+        EnableUI(); 
+        EnableScene(Machines[(int)selectedMachine]);
 
         // Mantener para cuando se implemente el perk de conservar el dinero
         if (!saveMoneyLoop)
@@ -486,8 +474,8 @@ public class SceneManager : MonoBehaviour
         startLoop?.Invoke();
 
         // Economy manager
-        spawnObjects?.Invoke((int)selectedMachine); // spawn de objetos (el argumento pasado es el número de máquina)
-        loadBucketList?.Invoke((int)selectedMachine); // carga la lista de coleccionables
+        spawnObjects?.Invoke(0); // spawn de objetos (el argumento pasado es el número de máquina)
+        loadBucketList?.Invoke(0); // carga la lista de coleccionables
 
     }
 
@@ -502,14 +490,7 @@ public class SceneManager : MonoBehaviour
 
 
         DisableUI();
-
-        GameObject currentMachineObj = Machines[(int)selectedMachine];
-
-        ControllerManager machineController = currentMachineObj.GetComponent<ControllerManager>();
-        if(!machineController) return;
-        machineController.endLoop();
-
-        DisableScene(currentMachineObj);
+        DisableScene(Machines[(int)selectedMachine]);
 
         currentTime = 0;
 

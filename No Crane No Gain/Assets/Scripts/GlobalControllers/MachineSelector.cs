@@ -71,7 +71,7 @@ public class MachineSelector : Singleton<MachineSelector>
         if(!isInMachineElection_s) { return; }
 
         // Right Input
-        if(Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)) 
+        if(Input.GetKeyDown("a") || Input.GetKeyDown(KeyCode.LeftArrow)) 
         {
             
             StartCoroutine(_StartSwipeLeft());
@@ -79,13 +79,13 @@ public class MachineSelector : Singleton<MachineSelector>
         }
 
         // LeftInput
-        if(Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        if(Input.GetKeyDown("d") || Input.GetKeyDown(KeyCode.RightArrow))
         {
             StartCoroutine(_StartSwipeRight());
         }
 
         // Enter
-        if(Input.GetKeyDown(KeyCode.Return))
+        if(Input.GetKey(KeyCode.Return))
         {
             send_selected_machine();
         }
@@ -300,7 +300,6 @@ public class MachineSelector : Singleton<MachineSelector>
     public void send_selected_machine()
     {
         int _id = machineInfoArray[currentSelectedMachine_s].MachineID_s;
-        Debug.Log($"Manda la selectedMachine en MachineSelector {currentSelectedMachine_s}");
         sendSelectedEvent_e?.Invoke(_id);
     }
 
