@@ -1,9 +1,10 @@
-using UnityEngine;
-using TMPro;
+using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
 using UnityEngine.Events;
-using NUnit.Framework.Constraints;
 
 
 public class SceneManager : MonoBehaviour
@@ -607,7 +608,7 @@ public class SceneManager : MonoBehaviour
 
             case e_Scenes.MACHINE_ELECTION:
 
-                audioManager.changeMusic(AudioManager.e_Music.NONE);
+                //audioManager.changeMusic(AudioManager.e_Music.SELECTION);
 
                 break;
 
@@ -864,6 +865,21 @@ public class SceneManager : MonoBehaviour
 
         configureTemporalAbilities();
     }
+    
+    /*
+    public void UpdateMoneyUI()
+    {
+        money.text = currentMoney.ToString();
+    }
+    */
+    public void exitGame()
+    {
+        #if UNITY_EDITOR
+        EditorApplication.isPlaying = false;
+        #else
+        Application.Quit();
+        #endif
+            }
 }
 
 
