@@ -3,28 +3,19 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
 
+    private AudioSource currentlyPlaying = null;
+
     [SerializeField] private AudioSource clawMachineMusic;
     [SerializeField] private AudioSource pythonessMusic;
     [SerializeField] private AudioSource mainMenuMusic;
-
-    private AudioSource currentlyPlaying;
-
 
     public enum e_Music { 
     
         NONE,
         MAIN_MENU,
-        SELECTION,
         CLAW_MACHINE,
         PYTHONESS
         
-    }
-
-    private void Start()
-    {
-        currentlyPlaying = mainMenuMusic;
-        mainMenuMusic.Play();
-
     }
 
     public void changeMusic(e_Music newMusic) {
@@ -45,13 +36,6 @@ public class AudioManager : MonoBehaviour
 
                 currentlyPlaying = mainMenuMusic;
                 mainMenuMusic.Play();
-
-            break;
-
-            case e_Music.SELECTION:
-
-                //Descomentar En SceneManager -> changeMusic
-                Debug.Log("Continue Playing");
 
             break;
 
