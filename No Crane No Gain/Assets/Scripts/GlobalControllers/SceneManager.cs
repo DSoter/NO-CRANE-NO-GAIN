@@ -880,6 +880,12 @@ public class SceneManager : MonoBehaviour
         Application.Quit();
         #endif
             }
+
+    public void returnToMenu()
+    {
+        EndLoop();
+        goToScene(0);
+    }
 }
 
 
