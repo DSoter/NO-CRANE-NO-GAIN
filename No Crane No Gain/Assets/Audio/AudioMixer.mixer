@@ -275,7 +275,7 @@ AudioMixerController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: NewAudioMixer
+  m_Name: AudioMixer
   m_OutputGroup: {fileID: 0}
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
@@ -284,7 +284,13 @@ AudioMixerController:
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
   m_UpdateMode: 0
-  m_ExposedParameters: []
+  m_ExposedParameters:
+  - guid: d68ae1a9e78db6d4ea324ddcf6954ec3
+    name: MasterVolume
+  - guid: 979d5faa19dc17d4f90a01d57c9f27a8
+    name: MusicVolume
+  - guid: 3fce98441d7a62a4998ac9aa79fd216d
+    name: SFXVolume
   m_AudioMixerGroupViews:
   - guids:
     - 9e5dff00a2c033c49ab2c8b272c9e70e
@@ -357,7 +363,7 @@ AudioMixerSnapshotController:
     7fb76893cac8fc047a67be6d5f4e9d67: 35
     24d8a1047649cda47b009b59b89633ba: 0
     dfbe693496e9efa44b62448dd9cd8e99: 1577
-    3fce98441d7a62a4998ac9aa79fd216d: -10.13915
+    3fce98441d7a62a4998ac9aa79fd216d: -5
     604670b4cc69c1742a959cd575986af1: -4661
     89b37cc42c77b764689683093da62479: 7
     f2a21545f9ac8a843b0e089f0a046c5e: 0.575
@@ -379,7 +385,7 @@ AudioMixerSnapshotController:
     bedf8ed9a940ac841ac87e87f16de664: -4779
     3453ee4ab9753db45ae1e2fa234050c1: 0
     8f1b3d5a6be92f741a4496a59e4cc43e: 0.701
-    979d5faa19dc17d4f90a01d57c9f27a8: -10.13915
+    979d5faa19dc17d4f90a01d57c9f27a8: -5
     18373a0b575647c4ca3b8f486c3b6568: 1717
     0777cc1b3a2d736478c36c5750f68a5b: 67
     1c0bc56bdf77bf94b9e615ff406e4244: 0.022

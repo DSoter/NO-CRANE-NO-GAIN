@@ -5,6 +5,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Rendering;
 
 
 public class SceneManager : MonoBehaviour
@@ -149,6 +150,10 @@ public class SceneManager : MonoBehaviour
     [SerializeField] UnityEvent<int> loadBucketList;
     [SerializeField] UnityEvent      destroyBucketList;
 
+    [Space(5)]
+    [Header("Pause")]
+    [SerializeField] private GameObject pauseMenu;
+
 
 
 
@@ -174,6 +179,8 @@ public class SceneManager : MonoBehaviour
     private int baseCraneSpeedLevel = 0;
     private int deUpgradeSize;
     private int deUpgradeSpeed;
+
+    private bool pause = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -276,6 +283,11 @@ public class SceneManager : MonoBehaviour
             CheckTime();
             money.text =  currentMoney.ToString() + "$";
 
+        }
+
+        if(Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU ))
+        {
+            TogglePauseMenu();
         }
 
     }
@@ -883,8 +895,28 @@ public class SceneManager : MonoBehaviour
 
     public void returnToMenu()
     {
-        EndLoop();
-        goToScene(0);
+        if(currentScene == e_Scenes.MACHINE)
+        {
+            EndLoop();
+
+        }
+        goToScene((int) e_Scenes.MAIN_MENU);
+    }
+
+    public void TogglePauseMenu()
+    {
+        if (pause)
+        {
+            pauseMenu.SetActive(false);
+            pause = false;
+            Time.timeScale = 1;
+        }
+        else
+        {
+            pauseMenu.SetActive(true);
+            pause = !pause;
+            Time.timeScale = 0;
+        }
     }
 }
 
