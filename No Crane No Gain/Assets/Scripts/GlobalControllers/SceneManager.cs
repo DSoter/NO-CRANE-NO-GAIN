@@ -1,3 +1,4 @@
+using DG.Tweening;
 using NUnit.Framework.Constraints;
 using System.Collections;
 using System.Collections.Generic;
@@ -5,6 +6,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
 
@@ -154,6 +156,13 @@ public class SceneManager : MonoBehaviour
     [Header("Pause")]
     [SerializeField] private GameObject pauseMenu;
 
+    [Space(5)]
+    [Header("Credits")]
+    [SerializeField] private GameObject creditsParticleSystem1;
+    [SerializeField] private GameObject creditsParticleSystem2;
+    [SerializeField] private Collider2D[] mainMenuButtons;
+
+
 
 
 
@@ -181,7 +190,12 @@ public class SceneManager : MonoBehaviour
     private int deUpgradeSpeed;
 
     private bool pause = false;
+    private bool credits = false;
 
+    private void Awake()
+    {
+        InputSystem.settings.maxEventBytesPerUpdate = 0;
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -285,10 +299,18 @@ public class SceneManager : MonoBehaviour
 
         }
 
+        // Gestionar menú de Pausa en cualquier escena menos el menú principal
         if(Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU ))
         {
             TogglePauseMenu();
         }
+
+        // Gestionar creditos solo en el menú principal
+        if(Input.GetKeyDown(KeyCode.Escape) && credits)
+        {
+            HideCredits();
+        } 
+
 
     }
 
@@ -917,6 +939,64 @@ public class SceneManager : MonoBehaviour
             pause = !pause;
             Time.timeScale = 0;
         }
+    }
+
+    public void ShowCredits()
+    {
+        StartCoroutine(ShowCreditsCorroutine());
+        
+    }
+
+    public void HideCredits()
+    {
+        StartCoroutine(HideCreditsCorroutine());
+
+
+    }
+
+    private void DisableMainMenuButtons()
+    {
+        foreach (Collider2D button in mainMenuButtons)
+        {
+            button.enabled = false;
+        }
+
+    }
+
+    private void EnableMainMenuButtons()
+    {
+        foreach (Collider2D button in mainMenuButtons)
+        {
+            button.enabled = true;
+        }
+
+    }
+
+    IEnumerator ShowCreditsCorroutine() {
+
+        credits = true;
+        DisableMainMenuButtons();
+
+        Camera.main.transform.DOLocalMoveY(-15, 3).SetEase(Ease.OutBounce);
+        yield return new WaitForSeconds(3f);
+
+        creditsParticleSystem1.SetActive(true);
+        creditsParticleSystem2.SetActive(true);
+
+
+    }
+
+    IEnumerator HideCreditsCorroutine()
+    {
+        Camera.main.transform.DOLocalMoveY(0, 3).SetEase(Ease.OutBounce);
+        yield return new WaitForSeconds(3);
+
+        creditsParticleSystem1.SetActive(false);
+        creditsParticleSystem2.SetActive(false);
+
+        EnableMainMenuButtons();
+        credits = false;
+
     }
 }
 
