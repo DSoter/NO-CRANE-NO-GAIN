@@ -114,7 +114,8 @@ public class SceneManager : MonoBehaviour
     [SerializeField] public bool saveMoneyLoop;
     [SerializeField] public bool saveStateTempHabs = false;
     [SerializeField] public int machine1Multiplier = 1;
- 
+    [SerializeField] public int machine2Multiplier = 1;
+
 
     [Space(10)]
 
@@ -802,7 +803,11 @@ public class SceneManager : MonoBehaviour
             finalMoneyValue *= lastMinuteMultiplier;
             Debug.Log($"¡Último minuto! Premio multiplicado: +{finalMoneyValue} Monedas");
         }
-        finalMoneyValue *= machine1Multiplier;
+
+        if (selectedMachine == e_MachineNumber.MACHINE1) finalMoneyValue *= machine1Multiplier;
+
+        else if (selectedMachine == e_MachineNumber.MACHINE2) finalMoneyValue *= machine2Multiplier;
+
         currentMoney += finalMoneyValue;
             
     }

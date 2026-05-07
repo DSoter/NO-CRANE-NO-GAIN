@@ -194,6 +194,10 @@ public class SkillEffectManager : MonoBehaviour
         sceneManager.machine1Multiplier = 1 + level;
         Debug.Log("Perk activado: ahora los items de la máquina 1 han incrementado su valor");
     }
-    private void MoreValueMachine2(int level) { }
+    private void MoreValueMachine2(int level) 
+    {
+        sceneManager.machine2Multiplier = 1 + level;
+        Debug.Log("Perk activado: ahora los items de la máquina 2 han incrementado su valor");
+    }
 
 }

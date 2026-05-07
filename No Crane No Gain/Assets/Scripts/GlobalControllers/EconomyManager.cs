@@ -166,6 +166,7 @@ public class EconomyManager : Singleton<EconomyManager>
 
     private void Spawn_Pitonise_Event()
     {
+        GameObject[] activeCollectibles = (current_machine == 1) ? collectiblesMachine2 : collectibles;
 
         int item_count = Random.Range(2,4);
 
@@ -196,7 +197,7 @@ public class EconomyManager : Singleton<EconomyManager>
             while (!random_item_found)
             {
                 random_item_found = true;
-                random_item = Random.Range(0,collectibles.Length);
+                random_item = Random.Range(0,activeCollectibles.Length);
 
                 foreach(int id in already_Spawned)
                 {
@@ -209,14 +210,14 @@ public class EconomyManager : Singleton<EconomyManager>
             already_Spawned.Add(random_item);
 
 
-            Collectible item_info = collectibles[random_item].GetComponent<Collectible>();
-            SpriteRenderer item_renderer = collectibles[random_item].GetComponent<SpriteRenderer>();
+            Collectible item_info = activeCollectibles[random_item].GetComponent<Collectible>();
+            SpriteRenderer item_renderer = activeCollectibles[random_item].GetComponent<SpriteRenderer>();
 
             GameObject item = Instantiate(ItemListPrefav, script.s_Item_List.transform); 
 
             ItemList item_script = item.GetComponent<ItemList>();
             item_script.ID = item_info.ID;
-            item.GetComponent<SpriteRenderer>().sprite = collectibles[random_item].GetComponent<SpriteRenderer>().sprite;
+            item.GetComponent<SpriteRenderer>().sprite = activeCollectibles[random_item].GetComponent<SpriteRenderer>().sprite;
 
             script.items[item_info.ID] = item;
 

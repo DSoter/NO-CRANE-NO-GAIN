@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ID: 12
-  value: 0
+  value: 80
   habilityPointsValue: 1
 --- !u!50 &-384590638948529243
 Rigidbody2D:
