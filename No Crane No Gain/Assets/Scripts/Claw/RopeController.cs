@@ -85,4 +85,8 @@ public class RopeController : MonoBehaviour
     public bool isWaiting() {
         return state == RopeState.WAITING;
     }
+
+    public RopeState getCurrentState() {
+        return state;
+    }
 }

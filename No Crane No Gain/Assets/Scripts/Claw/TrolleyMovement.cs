@@ -27,6 +27,7 @@ public class TrolleyMovement : MonoBehaviour
     private Rigidbody2D rb;
     private float xInput;
     private bool isInLoop;
+    private float fanForce = 0f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -51,7 +52,7 @@ public class TrolleyMovement : MonoBehaviour
         //    xInput = 0;
         //}
 
-        rb.linearVelocityX = xInput * velocity;
+        rb.linearVelocityX = xInput * velocity + fanForce;
     }
 
     private void Update()
@@ -94,5 +95,10 @@ public class TrolleyMovement : MonoBehaviour
         transform.position = _vec;
         ropeRenderer.setTrolleyPosition(_vec);
 
+    }
+
+    public void SetFanForce(float force)
+    {
+        fanForce = force;
     }
 }

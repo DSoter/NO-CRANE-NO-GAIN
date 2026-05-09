@@ -47,6 +47,7 @@ public class ControllerManager : MonoBehaviour
     [SerializeField] private SpriteRenderer controllerStickSprite;
     [SerializeField] private SpriteRenderer coinHighlight;
     [SerializeField] private GameObject[] LightSprites;
+    [SerializeField] private FanController fanController;
 
     [Space(10)]
     [Header("CLAW PHYSICS AND MOVEMENT")]
@@ -348,6 +349,8 @@ public class ControllerManager : MonoBehaviour
         coinTriggerScript.state = CoinTrigger.e_TriggerStates.FREE;
 
         startLoopMachine?.Invoke();
+        if(fanController != null)
+            fanController.StartFanCycle();
     }
     
     public void endLoop()
@@ -360,6 +363,8 @@ public class ControllerManager : MonoBehaviour
         currState = States.NOT_PLAYING; 
         coinTriggerScript.state = CoinTrigger.e_TriggerStates.FREE;
 
+        if(fanController != null)
+            fanController.StopFanCycle();
         
         endLoopMachine?.Invoke();
     }
