@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 2200100443113243589}
   - component: {fileID: 3607223110922000441}
   m_Layer: 7
-  m_Name: 13_Strawberry
+  m_Name: 9_Strawberry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -106,8 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 13
-  value: 95
+  ID: 9
+  value: 200
   habilityPointsValue: 1
 --- !u!50 &-2940723921120009834
 Rigidbody2D:
