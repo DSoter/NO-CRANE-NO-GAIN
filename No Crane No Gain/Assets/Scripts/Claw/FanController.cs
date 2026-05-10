@@ -14,6 +14,8 @@ public class FanController : MonoBehaviour
     [SerializeField] private float frequencyVariation = 0.5f;
     [SerializeField] private float minActiveTime = 3f;
     [SerializeField] private float maxActiveTime = 15f;
+    [SerializeField] private float minInactiveTime = 2f;
+    [SerializeField] private float maxInactiveTime = 4f;
 
     private bool isFanActive = false;
     private float currentFanForce = 0f;
@@ -55,7 +57,7 @@ public class FanController : MonoBehaviour
             isFanActive = false;
             currentFanForce = 0f;
             trolley.SetFanForce(0f);
-            yield return new WaitForSeconds(Random.Range(minActiveTime, maxActiveTime));
+            yield return new WaitForSeconds(Random.Range(minInactiveTime, maxInactiveTime));
 
             // Fase encendido
             isFanActive = true;
@@ -65,12 +67,19 @@ public class FanController : MonoBehaviour
 
     private void Update()
     {
-        if(!isFanActive) return;
-        if(rope.getCurrentState() != RopeController.RopeState.GOING_DOWN) return;
+        if (fanAnimator != null)
+            fanAnimator.SetBool("isSpinning", isFanActive);
 
-        float currentFrequency = baseFrequency + Mathf.Sin(Time.time + 0.7f) * frequencyVariation;
-        currentFanForce = Mathf.Sin(Time.time + currentFrequency) * maxFanForce;
+        if (!isFanActive) return;
+        RopeController.RopeState currentRopeState = rope.getCurrentState();
+        if (rope.isWaiting()) return;
+
+        float currentFrequency = baseFrequency + Mathf.Sin(Time.time * 0.7f) * frequencyVariation;
+        currentFanForce = Mathf.Abs(Mathf.Sin(Time.time + currentFrequency) * maxFanForce);
         trolley.SetFanForce(currentFanForce);
+
+
+       
 
     }
 }
