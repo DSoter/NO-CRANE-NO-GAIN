@@ -189,6 +189,8 @@ public class SceneManager : MonoBehaviour
     private int baseCraneSpeedLevel = 0;
     private int deUpgradeSize;
     private int deUpgradeSpeed;
+    private TrolleyMovement currentTrolley;
+    private GameObject currentClawBase;   
 
     private bool pause = false;
     private bool credits = false;
@@ -498,6 +500,12 @@ public class SceneManager : MonoBehaviour
         GameObject currentMachineObj = Machines[(int)selectedMachine];
         EnableScene(currentMachineObj);
 
+        currentTrolley = currentMachineObj.GetComponentInChildren<TrolleyMovement>();
+
+        if (selectedMachine == e_MachineNumber.MACHINE1) currentClawBase = currentMachineObj.transform.Find("Claw/ClawBase").gameObject;
+        else currentClawBase = currentMachineObj.transform.Find("Claw_2/ClawBase_2").gameObject;
+
+
         // Busca el script ControllerManager solo en la máquina activa
         ControllerManager machineController = currentMachineObj.GetComponent<ControllerManager>();
         if(!machineController) { Debug.LogWarning("No se encontró ControllerManager en " + currentMachineObj.name); }
@@ -720,10 +728,8 @@ public class SceneManager : MonoBehaviour
                         tempAbilities[id].updateLevel(craneSpeedLevel);
 
                         //float speed = Trolley.Velocity * speedMultiplier;
-                        Trolley.velocity = Trolley.velocity * speedMultiplier;
-                        Trolley.velocitySecondary = Trolley.velocitySecondary * speedMultiplier;
-    
-                        
+                        currentTrolley.velocity = currentTrolley.velocity * speedMultiplier;
+                        currentTrolley.velocitySecondary = currentTrolley.velocitySecondary * speedMultiplier;
                     }
                     break;
                 }
@@ -734,7 +740,7 @@ public class SceneManager : MonoBehaviour
                         craneSizeLevel++;
                         tempAbilities[id].updateLevel(craneSizeLevel);
 
-                        ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x * sizeMultiplier, ClawBase.transform.localScale.y * sizeMultiplier, 1f);
+                        currentClawBase.transform.localScale = new Vector3(currentClawBase.transform.localScale.x * sizeMultiplier, currentClawBase.transform.localScale.y * sizeMultiplier, 1f);
 
                     }
                     break;
@@ -760,8 +766,8 @@ public class SceneManager : MonoBehaviour
                         {
                             craneSpeedLevel--;
                             //tempAbilities[id].updateLevel(craneSpeedLevel);
-                            Trolley.velocity = Trolley.velocity / speedMultiplier;
-                            Trolley.velocitySecondary = Trolley.velocitySecondary / speedMultiplier;
+                            currentTrolley.velocity = currentTrolley.velocity / speedMultiplier;
+                            currentTrolley.velocitySecondary = currentTrolley.velocitySecondary / speedMultiplier;
 
                         }
                     }
@@ -774,7 +780,7 @@ public class SceneManager : MonoBehaviour
                         for(int i = 0; i < deUpgradeSize; i++)
                         {
                             craneSizeLevel--;
-                            ClawBase.transform.localScale = new Vector3(ClawBase.transform.localScale.x / sizeMultiplier, ClawBase.transform.localScale.y / sizeMultiplier, 1f);
+                            currentClawBase.transform.localScale = new Vector3(currentClawBase.transform.localScale.x / sizeMultiplier, currentClawBase.transform.localScale.y / sizeMultiplier, 1f);
                         }
                     }
                     break;
