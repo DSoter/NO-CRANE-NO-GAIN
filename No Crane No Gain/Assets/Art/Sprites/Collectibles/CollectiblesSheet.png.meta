@@ -404,7 +404,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 4_Earth
+      name: 2_Earth
       rect:
         serializedVersion: 2
         x: 19
@@ -446,7 +446,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 1_Plushie_Bear
+      name: 3_Plushie_Bear
       rect:
         serializedVersion: 2
         x: 34
@@ -496,7 +496,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 2_Plushie_Penguin
+      name: 4_Plushie_Penguin
       rect:
         serializedVersion: 2
         x: 50
@@ -546,7 +546,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 3_Plushie_Lion
+      name: 5_Plushie_Lion
       rect:
         serializedVersion: 2
         x: 64
@@ -600,7 +600,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 5_Cool_Star
+      name: 6_Cool_Star
       rect:
         serializedVersion: 2
         x: 81
@@ -696,7 +696,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 6_Hourglass
+      name: 10_Hourglass
       rect:
         serializedVersion: 2
         x: 3
@@ -814,7 +814,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 8_Mushroom_Red
+      name: 7_Mushroom_Red
       rect:
         serializedVersion: 2
         x: 18
@@ -860,7 +860,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 9_Mushroom_Blue
+      name: 8_Mushroom_Blue
       rect:
         serializedVersion: 2
         x: 33
@@ -910,7 +910,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 7_Pocket_Clock
+      name: 1_Pocket_Clock
       rect:
         serializedVersion: 2
         x: 52
@@ -952,7 +952,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 10_Ton
+      name: 11_Ton
       rect:
         serializedVersion: 2
         x: 65
@@ -998,7 +998,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 11_Hollow_Knight
+      name: 12_Hollow_Knight
       rect:
         serializedVersion: 2
         x: 81
@@ -1060,7 +1060,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 12_8_Pool
+      name: 13_8_Pool
       rect:
         serializedVersion: 2
         x: 1
@@ -1198,7 +1198,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: 13_Strawberry
+      name: 9_Strawberry
       rect:
         serializedVersion: 2
         x: 82
@@ -1652,24 +1652,24 @@ TextureImporter:
       0_Basic_Red: 4197539941672997643
       0_Basic_White: -8063128728294868600
       0_Basic_Yellow: 2179105191637409462
-      10_Ton: 1035024016552087793
-      11_Hollow_Knight: 1934391372359886036
-      12_8_Pool: -6848189139023306445
-      13_Strawberry: 1453646314353972264
+      10_Hourglass: -4847412661222705506
+      11_Ton: 1035024016552087793
+      12_Hollow_Knight: 1934391372359886036
+      13_8_Pool: -6848189139023306445
       14_Anvil: 5828025089463057091
       15_Sword: 1374012412870843984
       16_Crown: -2442219877863686660
       17_Anchor: 7090457049476605870
       18_Big_Cheese: 6205161130892623402
-      1_Plushie_Bear: -244442310143076134
-      2_Plushie_Penguin: -213224734551553373
-      3_Plushie_Lion: 5772938569669812353
-      4_Earth: -1795138870264451279
-      5_Cool_Star: 8538728098335479527
-      6_Hourglass: -4847412661222705506
-      7_Pocket_Clock: 267011686346382553
-      8_Mushroom_Red: 2724117425149358729
-      9_Mushroom_Blue: -5594115679521089895
+      1_Pocket_Clock: 267011686346382553
+      2_Earth: -1795138870264451279
+      3_Plushie_Bear: -244442310143076134
+      4_Plushie_Penguin: -213224734551553373
+      5_Plushie_Lion: 5772938569669812353
+      6_Cool_Star: 8538728098335479527
+      7_Mushroom_Red: 2724117425149358729
+      8_Mushroom_Blue: -5594115679521089895
+      9_Strawberry: 1453646314353972264
       Jupiter: 8944395722741047652
       Mars: 2857445295621538058
       Mercury: -1815980470170483550

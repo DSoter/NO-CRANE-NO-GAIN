@@ -12400,7 +12400,7 @@ MonoBehaviour:
   PitoniseSprite: {fileID: 1743595538}
   MaxPitoniseEvents: 2
   EventSpawnRate: 10
-  HabilityPointsReward: 10
+  HabilityPointsReward: 1
   maxOffset: 0.5
   dingSound: {fileID: 1460255987}
   collectibles:
