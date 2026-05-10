@@ -25,19 +25,20 @@ public class CoinTrigger : MonoBehaviour
     void Update()
     {
         // on input
-        if(Input.GetKeyDown("c") && state != e_TriggerStates.LOCKED)
+        if((Input.GetKeyDown(KeyCode.C) || Input.GetKeyDown(KeyCode.Space)) && state != e_TriggerStates.LOCKED)
         {
             state = e_TriggerStates.TRIGGERED; 
         }
+
     }
 
-    void OnMouseOver()
+    void OnMouseOver() 
     {
         // on click
-        if(Input.GetButtonDown("Fire1") && state != e_TriggerStates.LOCKED)
-        {
-            state = e_TriggerStates.TRIGGERED; 
-        }
+        //if(Input.GetButtonDown("Fire1") && state != e_TriggerStates.LOCKED)
+        //{
+        //    state = e_TriggerStates.TRIGGERED; 
+        //}
     }
 
 }

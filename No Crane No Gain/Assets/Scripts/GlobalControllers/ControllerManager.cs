@@ -123,11 +123,13 @@ public class ControllerManager : MonoBehaviour
 
         configureHighlight();
 
-        if (currState != States.NOT_PLAYING)
+        /*if (currState != States.NOT_PLAYING)
         {
             updateStick();
-        }
-        
+        }*/
+
+        updateStick();
+
         switch (currState)
         {
             case States.NOT_PLAYING:
