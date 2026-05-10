@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -384590638948529243}
   - component: {fileID: 735295428552216825}
   m_Layer: 7
-  m_Name: 12_8_Pool
+  m_Name: 13_8_Pool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102,8 +102,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 12
-  value: 0
+  ID: 13
+  value: 1250
   habilityPointsValue: 1
 --- !u!50 &-384590638948529243
 Rigidbody2D:

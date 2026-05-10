@@ -24,7 +24,7 @@ GameObject:
   - component: {fileID: 9207704852581628676}
   - component: {fileID: 1677611614849801348}
   m_Layer: 7
-  m_Name: 11_Hollow_Knight
+  m_Name: 12_Hollow_Knight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,8 +112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 11
-  value: 0
+  ID: 12
+  value: 1112
   habilityPointsValue: 1
 --- !u!50 &7559043476224282633
 Rigidbody2D:

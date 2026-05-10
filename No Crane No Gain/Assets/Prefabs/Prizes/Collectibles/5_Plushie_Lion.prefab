@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 9154776933331899967}
   - component: {fileID: 759799370644532446}
   m_Layer: 7
-  m_Name: 3_Plushie_Lion
+  m_Name: 5_Plushie_Lion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -107,8 +107,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9108289501c929e2b972b5d952a6cbb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ID: 3
-  value: 7
+  ID: 5
+  value: 10
   habilityPointsValue: 1
 --- !u!50 &2512257780378110027
 Rigidbody2D:
