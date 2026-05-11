@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4176162230352960927}
   - component: {fileID: 7251390424697836391}
   - component: {fileID: 2092305301800544976}
+  - component: {fileID: -4798770265695551432}
   m_Layer: 7
   m_Name: 3_Plushie_Bear
   m_TagString: Untagged
@@ -354,3 +355,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.1687269, y: -0.28712702}
   m_Radius: 0.13184595
+--- !u!114 &-4798770265695551432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5625758251593420403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

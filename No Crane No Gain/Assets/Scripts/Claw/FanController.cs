@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class FanController : MonoBehaviour
 {
@@ -19,6 +20,9 @@ public class FanController : MonoBehaviour
 
     private bool isFanActive = false;
     private float currentFanForce = 0f;
+    private bool clawInZone = false;
+    public bool IsFanActive => isFanActive;
+    public float CurrentFanForce => currentFanForce;
 
     private IEnumerator fanCycleCoroutine;
 
@@ -65,21 +69,43 @@ public class FanController : MonoBehaviour
         }
     }
 
-    private void Update()
+    void FixedUpdate()
     {
         if (fanAnimator != null)
             fanAnimator.SetBool("isSpinning", isFanActive);
 
-        if (!isFanActive) return;
-        RopeController.RopeState currentRopeState = rope.getCurrentState();
-        if (rope.isWaiting()) return;
+        if (!isFanActive)
+        {
+            currentFanForce = 0f;
+            trolley.SetFanForce(0f);
+            return;
+        }
 
         float currentFrequency = baseFrequency + Mathf.Sin(Time.time * 0.7f) * frequencyVariation;
         currentFanForce = Mathf.Abs(Mathf.Sin(Time.time + currentFrequency) * maxFanForce);
-        trolley.SetFanForce(currentFanForce);
 
-
-       
+        if(clawInZone && !rope.isWaiting())
+            trolley.SetFanForce(currentFanForce);
+        else
+            trolley.SetFanForce(0f);
 
     }
+
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Claw"))
+            clawInZone = true;
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Claw"))
+        {
+            clawInZone = false; 
+            trolley.SetFanForce(0f);
+        }
+    }
+
+
 }

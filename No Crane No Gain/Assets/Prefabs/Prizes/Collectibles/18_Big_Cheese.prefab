@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8592193747240815075}
   - component: {fileID: 6808094894332371996}
   - component: {fileID: 3891729156290098292}
+  - component: {fileID: -1748960936243268605}
   m_Layer: 7
   m_Name: 18_Big_Cheese
   m_TagString: Untagged
@@ -451,3 +452,15 @@ PolygonCollider2D:
       - {x: 1.6033055, y: 0.52747047}
       - {x: 0.36024714, y: 1.4186771}
   m_UseDelaunayMesh: 0
+--- !u!114 &-1748960936243268605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5681051121712478321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

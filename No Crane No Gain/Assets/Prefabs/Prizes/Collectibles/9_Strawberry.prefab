@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4428514604821658703}
   - component: {fileID: 2200100443113243589}
   - component: {fileID: 3607223110922000441}
+  - component: {fileID: -2900044336582182637}
   m_Layer: 7
   m_Name: 9_Strawberry
   m_TagString: Untagged
@@ -317,3 +318,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.17011145, y: -0.063040376}
   m_Radius: 0.17456067
+--- !u!114 &-2900044336582182637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921697094389137083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4647081233617031645}
   - component: {fileID: 452467492460653532}
   - component: {fileID: 847139812763205820}
+  - component: {fileID: 8774921725246261237}
   m_Layer: 7
   m_Name: 6_Cool_Star
   m_TagString: Untagged
@@ -354,3 +355,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.22392523, y: -0.3303094}
   m_Radius: 0.14906693
+--- !u!114 &8774921725246261237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2468123428414856680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

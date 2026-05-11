@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 3007930358544070570}
   - component: {fileID: 3735924663148706618}
   - component: {fileID: 5173307602104405493}
+  - component: {fileID: 1544537837616639659}
   m_Layer: 7
   m_Name: 16_Crown
   m_TagString: Untagged
@@ -438,3 +439,15 @@ PolygonCollider2D:
       - {x: -0.64235926, y: 0.2974913}
       - {x: -0.7922063, y: 0.25919938}
   m_UseDelaunayMesh: 0
+--- !u!114 &1544537837616639659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1190757050829722675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

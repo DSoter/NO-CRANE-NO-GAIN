@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1612164169775846223}
   - component: {fileID: 7442116268059011283}
   - component: {fileID: 727557210585105746}
+  - component: {fileID: 2810364506119237709}
   m_Layer: 7
   m_Name: 7_Mushroom_Red
   m_TagString: Untagged
@@ -107,6 +108,7 @@ MonoBehaviour:
   ID: 7
   value: 120
   habilityPointsValue: 1
+  rarity: 0
 --- !u!50 &-7838372822681422942
 Rigidbody2D:
   serializedVersion: 5
@@ -243,3 +245,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.131522, y: 0.08425045}
   m_Radius: 0.19888735
+--- !u!114 &2810364506119237709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243837270274244108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

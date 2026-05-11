@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 618264272030525419}
   - component: {fileID: 5772968599836300555}
   - component: {fileID: 2988729357052109532}
+  - component: {fileID: -5691980071036837390}
   m_Layer: 7
   m_Name: 17_Anchor
   m_TagString: Untagged
@@ -564,3 +565,15 @@ PolygonCollider2D:
       - {x: -0.4787059, y: -0.93831563}
       - {x: -0.2551651, y: -0.9796828}
   m_UseDelaunayMesh: 0
+--- !u!114 &-5691980071036837390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291111801446551966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

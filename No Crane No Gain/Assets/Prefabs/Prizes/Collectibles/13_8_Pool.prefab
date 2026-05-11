@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7344284358712775975}
   - component: {fileID: -384590638948529243}
   - component: {fileID: 735295428552216825}
+  - component: {fileID: 6970573278305216985}
   m_Layer: 7
   m_Name: 13_8_Pool
   m_TagString: Untagged
@@ -105,6 +106,7 @@ MonoBehaviour:
   ID: 13
   value: 1250
   habilityPointsValue: 1
+  rarity: 0
 --- !u!50 &-384590638948529243
 Rigidbody2D:
   serializedVersion: 5
@@ -168,3 +170,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.36
+--- !u!114 &6970573278305216985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272569431274681470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

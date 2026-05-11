@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7476330363367524887}
   - component: {fileID: 1463612305759282974}
   - component: {fileID: 3505225312285203858}
+  - component: {fileID: 9222495964205585323}
   m_Layer: 7
   m_Name: 11_Ton
   m_TagString: Untagged
@@ -280,3 +281,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.2115079, y: -0.23831856}
   m_Radius: 0.16641247
+--- !u!114 &9222495964205585323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976137315609211936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
