@@ -7,6 +7,8 @@ TagManager:
   - Temporal_Ability
   - Active_Ability
   - Temporal_Hability
+  - Claw
+  - Wind
   layers:
   - Default
   - TransparentFX
@@ -19,7 +21,7 @@ TagManager:
   - Basket
   - Cage
   - Spawn
-  - 
+  - Wind
   - 
   - 
   - 
