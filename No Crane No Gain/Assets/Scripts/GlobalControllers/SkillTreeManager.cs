@@ -201,13 +201,12 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         {
             UpdateOffset();
         }
-
+        
         
     }
 
     void OnApplicationQuit()
     {
-        if (!inPitoniseScene || s_inEditor) { return; }
 
         SaveSkillTreeState();
     }
@@ -277,18 +276,11 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         else
         {
             // Si es la primera vez (o estamos forzando valores por defecto), cargamos la plantilla de Resources.
-            string resourcePath = "Persistence/SkillTree/" + defaultSkillTreeName;
-            TextAsset defaultData = Resources.Load<TextAsset>(resourcePath);
+            string filepath = Application.dataPath + "/Resources/Persistence/SkillTree/" + defaultSkillTreeName + ".json";
+            string text = File.ReadAllText(filepath);
 
-            if (defaultData != null)
-            {
-                skillTree = JsonUtility.FromJson<Skills>(defaultData.text);
-                Debug.Log("Plantilla inicial cargada desde Resources.");
-            }
-            else
-            {
-                Debug.LogError("ERROR: No se encontró la plantilla en Resources/" + resourcePath);
-            }
+            skillTree = JsonUtility.FromJson<Skills>(text);
+            Debug.Log("Plantilla inicial cargada desde Resources.");
         }
     }
 
@@ -298,7 +290,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     *  Este método se debería llamar cada vez que se termina un bucle para que su estado
     *  quede guardado.  
     * 
-    *
+    */
     void SaveSkillTreeState()
     {
         if (s_dontSave) {return;}
@@ -367,7 +359,8 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             //File.WriteAllText(filepath, newFile);
             fs.Close();        }
 
-    }*/
+    }
+    /*
     void SaveSkillTreeState()
     {
         if (s_dontSave) { return; }
@@ -421,6 +414,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
             Debug.Log("Progreso del jugador guardado en: " + savePath);
         }
     }
+    */
 
 
     /***

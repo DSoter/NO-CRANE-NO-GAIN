@@ -50,6 +50,8 @@ public class SceneManager : MonoBehaviour
     [SerializeField] GameObject EndLoopButton;
     [SerializeField] TrolleyMovement Trolley;
     [SerializeField] GameObject ClawBase;
+    [SerializeField] GameObject shop;
+    [SerializeField] GameObject shopTrigger;
     
     [Space(10)]
 
@@ -106,15 +108,16 @@ public class SceneManager : MonoBehaviour
 
     [Header("Skills")]
 
-    [SerializeField] public bool isFirstMachineUnlocked;
-    [SerializeField] public int lastMinuteMultiplier = 1;
-    [SerializeField] public bool isBonusTimeUnlocked;
-    [SerializeField] public bool isMagnetUnlocked;
-    [SerializeField] public bool isGhostHookUnlocked;
-    [SerializeField] public bool saveMoneyLoop;
-    [SerializeField] public bool saveStateTempHabs = false;
-    [SerializeField] public int machine1Multiplier = 1;
-    [SerializeField] public int machine2Multiplier = 1;
+    public bool isFirstMachineUnlocked;
+    public int lastMinuteMultiplier = 1;
+    public bool isBonusTimeUnlocked;
+    public bool isMagnetUnlocked;
+    public bool isGhostHookUnlocked;
+    public bool saveMoneyLoop;
+    public bool saveStateTempHabs = false;
+    public int machine1Multiplier = 1;
+    public int machine2Multiplier = 1;
+    public bool unlockedShop = false;
 
 
     [Space(10)]
@@ -491,10 +494,20 @@ public class SceneManager : MonoBehaviour
 
         }
 
+        if (unlockedShop) {
+            shop.SetActive(true);
+            shopTrigger.SetActive(true);
+        }
+        else
+        {
+            shop.SetActive(false);
+            shopTrigger.SetActive(false);
+        }
 
 
-        // Muestra la UI del juego y la máquina que se ha seleccionado
-        configureTemporalAbilities();
+
+            // Muestra la UI del juego y la máquina que se ha seleccionado
+            configureTemporalAbilities();
         EnableUI();
 
         GameObject currentMachineObj = Machines[(int)selectedMachine];

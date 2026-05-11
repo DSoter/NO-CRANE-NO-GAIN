@@ -67,6 +67,10 @@ public class ControllerManager : MonoBehaviour
     [SerializeField] UnityEvent startLoopMachine;
     [SerializeField] UnityEvent endLoopMachine;
 
+    [Space(10)]
+    [Header("REFERENCES")]
+    [SerializeField] private GameObject shopObject;
+
     private States currState;
     private bool   highlightState; // el estado del highlight de la ranura de la moneda (encendido/apagado)
     private int    currTime;
@@ -76,7 +80,6 @@ public class ControllerManager : MonoBehaviour
     private bool isClosed = false;
     private bool isLocked = false;
     private bool isInLoop = false;
-
 
     private IEnumerator LightsCorroutine;
     

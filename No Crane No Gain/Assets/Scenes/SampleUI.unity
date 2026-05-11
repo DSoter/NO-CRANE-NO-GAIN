@@ -5463,6 +5463,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  shopObject: {fileID: 0}
 --- !u!1 &1110671593
 GameObject:
   m_ObjectHideFlags: 0
@@ -12284,6 +12285,8 @@ MonoBehaviour:
   EndLoopButton: {fileID: 664926157476404150}
   Trolley: {fileID: 4255741438196727136}
   ClawBase: {fileID: 8330856177181007096}
+  shop: {fileID: 1302381082}
+  shopTrigger: {fileID: 4592529433873451759}
   BackGround: {fileID: 1214928871}
   colors:
   - {r: 0, g: 1, b: 0.972549, a: 1}
@@ -12330,6 +12333,7 @@ MonoBehaviour:
   saveStateTempHabs: 0
   machine1Multiplier: 1
   machine2Multiplier: 1
+  unlockedShop: 0
   isKeepMoneyUnlocked: 0
   bonusTimeEnable: 0
   s_disableTimer: 0
@@ -12601,7 +12605,7 @@ MonoBehaviour:
   s_inEditor: 0
   s_overrideEvents: 0
   s_dontSave: 1
-  s_freeHabilities: 0
+  s_freeHabilities: 1
   s_ScrollVelocity: 10
   maxOffset: 0.2
   onUnlokedSkill:
@@ -12863,7 +12867,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  MachineViewOffset_s: 5
+  MachineViewOffset_s: 0
   MachineScrollOffset_s: 9
   ScaleWhenNotSelected_s: 0.3
   inputIdleTime_s: 0.2
@@ -18111,6 +18115,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  shopObject: {fileID: 0}
 --- !u!1 &1547525611
 GameObject:
   m_ObjectHideFlags: 0

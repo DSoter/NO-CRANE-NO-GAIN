@@ -28,7 +28,8 @@ public class SkillEffectManager : MonoBehaviour
         OneLvlExtra2 = 13,
         SaveLvlTemp = 14,
         MoreValueMachine1 = 7,
-        MoreValueMachine2 = 12
+        MoreValueMachine2 = 12,
+        UnlockShop = 3
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -38,12 +39,6 @@ public class SkillEffectManager : MonoBehaviour
         if (claw != null) baseClawForce = claw.MaxForce;
 
         LoadSavedEffects();   
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     /**
@@ -113,6 +108,10 @@ public class SkillEffectManager : MonoBehaviour
             case SkillIDs.MoreValueMachine2:
                 MoreValueMachine2(level);
                 break;
+            case SkillIDs.UnlockShop:
+                UnlockShop();
+                break;
+
             default:
                 Debug.LogWarning($"Habilidad con ID {skillID} no tiene un efecto programado aún.");
                 break;
@@ -200,4 +199,9 @@ public class SkillEffectManager : MonoBehaviour
         Debug.Log("Perk activado: ahora los items de la máquina 2 han incrementado su valor");
     }
 
+    private void UnlockShop()
+    {
+        sceneManager.unlockedShop = true;
+        Debug.Log("Perk activado: ahora aparecerá la tienda a la izquierda de la máquina");
+    }
 }

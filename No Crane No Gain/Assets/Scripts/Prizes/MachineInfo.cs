@@ -8,14 +8,4 @@ public class MachineInfo : MonoBehaviour
 
     [SerializeField] public Sprite MachineSprite;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
-
-    void Update()
-    {
-
-    }
-
 }
