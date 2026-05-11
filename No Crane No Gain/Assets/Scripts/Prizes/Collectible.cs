@@ -1,13 +1,24 @@
+using System;
 using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
+
+    public enum e_Rarities
+    {
+        COMMON,
+        UNUSUAL,
+        RARE,
+        LUCKY
+
+    }
 
     [Header("STATS")]
 
     [SerializeField] public int ID;
     [SerializeField] public int value;
     [SerializeField] public int habilityPointsValue = 1;
+    [SerializeField] public e_Rarities rarity;
 
     void Start()
     {

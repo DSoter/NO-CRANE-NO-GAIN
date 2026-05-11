@@ -107,6 +107,7 @@ MonoBehaviour:
   ID: 18
   value: 50000
   habilityPointsValue: 1
+  rarity: 3
 --- !u!50 &8684439258375903296
 Rigidbody2D:
   serializedVersion: 5

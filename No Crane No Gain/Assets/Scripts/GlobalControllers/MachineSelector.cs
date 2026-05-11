@@ -46,7 +46,7 @@ public class MachineSelector : Singleton<MachineSelector>
         foreach(GameObject obj in machinePrefavArray_s)
         {   
             
-            GameObject _clone =Instantiate(obj, _offset, Quaternion.identity, MachineListParent.transform);
+            GameObject _clone = Instantiate(obj, _offset, Quaternion.identity, MachineListParent.transform);
             
             if( index != 0 ) 
             {
@@ -260,7 +260,8 @@ public class MachineSelector : Singleton<MachineSelector>
         while (Mathf.Abs(_newPos.x - destPosition) >= 0.001f)
         {
             _newPos.x += (destPosition - _newPos.x) * lerpTime_s * Time.deltaTime * 100.0f; 
-            _newPos.y = transform.position.y;
+            _newPos.y = MachineListParent.transform.position.y;
+            //_newPos.y = 0;
 
             originScale += (ScaleWhenNotSelected_s - originScale) * lerpTime_s * Time.deltaTime * 100.0f;
             destScale += (1.0f - destScale) * lerpTime_s; 

@@ -11,7 +11,7 @@
             "ID": 1,
             "adyacentSkillIDs": [
                 2,
-                6,
+                3,
                 7
             ],
             "maxLevel": 1,
@@ -52,30 +52,10 @@
             "ID": 5,
             "adyacentSkillIDs": [
                 17
-            
             ],
             "maxLevel": 2,
             "currentLevel": 0,
             "cost": 3,
-            "isUnlocked": false,
-            "isUnlockable": false,
-            "isVisible": false
-        },
-        {
-            "name": "Corre que te corre",
-            "description": "Durante el ultimo minuto el valor de los peluches aumenta",
-            "position": [
-                -6.606837272644043,
-                6.530183792114258,
-                0.0
-            ],
-            "ID": 11,
-            "adyacentSkillIDs": [
-                
-            ],
-            "maxLevel": 3,
-            "currentLevel": 0,
-            "cost": 1,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -90,9 +70,9 @@
             ],
             "ID": 17,
             "adyacentSkillIDs": [],
-            "maxLevel": 7,
+            "maxLevel": 3,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 2,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -111,17 +91,53 @@
             ],
             "maxLevel": 2,
             "currentLevel": 0,
+            "cost": 2,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": false
+        },
+        {
+            "name": "Corre que te corre",
+            "description": "Durante el ultimo minuto el valor de los peluches aumenta",
+            "position": [
+                -6.606837272644043,
+                6.530183792114258,
+                0.0
+            ],
+            "ID": 11,
+            "adyacentSkillIDs": [],
+            "maxLevel": 3,
+            "currentLevel": 0,
             "cost": 1,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
         },
         {
+            "name": "Chiclin! Chiclin!",
+            "description": "Desbloquea la tienda de objetos temporales",
+            "position": [
+                2.4700000286102297,
+                2.440000057220459,
+                0.0
+            ],
+            "ID": 3,
+            "adyacentSkillIDs": [
+                6
+            ],
+            "maxLevel": 1,
+            "currentLevel": 0,
+            "cost": 3,
+            "isUnlocked": false,
+            "isUnlockable": false,
+            "isVisible": true
+        },
+        {
             "name": "EL GANCHOOOOO",
             "description": "Mejora temporal del crecimiento del gancho +1 lvl permanente",
             "position": [
-                1.727536916732788,
-                2.5302934646606447,
+                4.989999771118164,
+                5.25,
                 0.0
             ],
             "ID": 6,
@@ -134,14 +150,14 @@
             "cost": 1,
             "isUnlocked": false,
             "isUnlockable": false,
-            "isVisible": true
+            "isVisible": false
         },
         {
             "name": "Rapido y furioso",
             "description": "Mejora temporal de la velocidad horizontal del gancho +1 lvl permanente",
             "position": [
-                1.8731629848480225,
-                6.80018424987793,
+                2.7799999713897707,
+                8.300000190734864,
                 0.0
             ],
             "ID": 13,
@@ -157,8 +173,8 @@
             "name": "Ahora lo recuerdo todo",
             "description": "Almacena el estado de las mejoras temporales",
             "position": [
-                6.433162689208984,
-                8.230195999145508,
+                7.71999979019165,
+                7.539999961853027,
                 0.0
             ],
             "ID": 14,
