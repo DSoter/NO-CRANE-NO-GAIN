@@ -11,6 +11,7 @@ public class SkillEffectManager : MonoBehaviour
     [Header("Managers")]
     [SerializeField] private SceneManager sceneManager;
 
+    [SerializeField] private GameObject machine1;
 
     [Header("Base Stats - Para cálculos porcentuales")]
     private float baseTrolleyVelocity;
@@ -129,6 +130,7 @@ public class SkillEffectManager : MonoBehaviour
     {
 
         sceneManager.isFirstMachineUnlocked = true;
+        machine1.GetComponent<MachineInfo>().MachineInitialCost_s = 0;
 
         Debug.Log("Perk Activado: ¡La primera partida es gratis!");
         

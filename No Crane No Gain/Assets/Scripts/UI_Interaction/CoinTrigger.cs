@@ -27,9 +27,10 @@ public class CoinTrigger : MonoBehaviour
         // on input
         if((Input.GetKeyDown(KeyCode.C)) && state != e_TriggerStates.LOCKED)
         {
-            if (EconomyManager.Instance.hasCoins(0)) // CAMBIAR 
+            if (EconomyManager.Instance.hasCoins(GetComponentsInParent<MachineInfo>()[0].MachineInitialCost_s)) // CAMBIAR 
             {
                 state = e_TriggerStates.TRIGGERED;
+                EconomyManager.Instance.removeCoins(GetComponentsInParent<MachineInfo>()[0].MachineInitialCost_s); 
 
             }
             else
