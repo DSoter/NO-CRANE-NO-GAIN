@@ -301,8 +301,18 @@ public class MachineSelector : Singleton<MachineSelector>
     public void send_selected_machine()
     {
         int _id = machineInfoArray[currentSelectedMachine_s].MachineID_s;
-        Debug.Log($"Manda la selectedMachine en MachineSelector {currentSelectedMachine_s}");
-        sendSelectedEvent_e?.Invoke(_id);
+
+        if(EconomyManager.Instance.hasCoins(machineInfoArray[currentSelectedMachine_s].MachineInitialCost_s))
+        {
+            Debug.Log($"Manda la selectedMachine en MachineSelector {currentSelectedMachine_s}");
+            sendSelectedEvent_e?.Invoke(_id);
+        }
+        else
+        {
+            Debug.Log("No tienes suficientes monedas para seleccionar esta máquina.");
+            // Reproducir sonido de error
+            return;
+        }
     }
 
 

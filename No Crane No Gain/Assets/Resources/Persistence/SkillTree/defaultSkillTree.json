@@ -123,7 +123,7 @@
             ],
             "ID": 3,
             "adyacentSkillIDs": [
-                6
+                6, 8
             ],
             "maxLevel": 1,
             "currentLevel": 0,
@@ -223,21 +223,21 @@
             "isVisible": false
         },
         {
-            "name": "other OTHER thingy",
-            "description": "blablabla",
+            "name": "STONKS",
+            "description": "Almacena el dinero entre runs",
             "position": [
                 4.603470802307129,
-                0.8952887058258057,
+                3.8952887058258057,
                 0.0
             ],
             "ID": 8,
             "adyacentSkillIDs": [],
-            "maxLevel": 3,
+            "maxLevel": 1,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 5,
             "isUnlocked": false,
             "isUnlockable": true,
-            "isVisible": true
+            "isVisible": false
         }
     ]
 }

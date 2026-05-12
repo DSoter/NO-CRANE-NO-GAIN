@@ -29,7 +29,8 @@ public class SkillEffectManager : MonoBehaviour
         SaveLvlTemp = 14,
         MoreValueMachine1 = 7,
         MoreValueMachine2 = 12,
-        UnlockShop = 3
+        UnlockShop = 3,
+        KeepMoney = 8
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -110,6 +111,9 @@ public class SkillEffectManager : MonoBehaviour
                 break;
             case SkillIDs.UnlockShop:
                 UnlockShop();
+                break;
+            case SkillIDs.KeepMoney:
+                KeepMoney();
                 break;
 
             default:
@@ -203,5 +207,11 @@ public class SkillEffectManager : MonoBehaviour
     {
         sceneManager.unlockedShop = true;
         Debug.Log("Perk activado: ahora aparecerá la tienda a la izquierda de la máquina");
+    }
+
+    private void KeepMoney()
+    {
+        sceneManager.saveMoneyLoop = true;
+        Debug.Log("Perk activado: ahora el dinero que tengas al morir se guardará para la siguiente partida");
     }
 }

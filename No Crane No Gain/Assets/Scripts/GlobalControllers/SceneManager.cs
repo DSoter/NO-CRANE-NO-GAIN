@@ -248,12 +248,22 @@ public class SceneManager : MonoBehaviour
             {
                 if(prevScene != currentScene)
                 {
-                    prevScene = currentScene;
+                        if (!saveMoneyLoop)
+                        {
+                            EconomyManager.Instance.setCoins(initialMoney);
+                            //UpdateMoneyUI();
+                            Debug.Log($"El dinero inicial es {EconomyManager.Instance.getCoins()}");
+
+                        }
+
+                        prevScene = currentScene;
                     changeBackGroundColor(colors[(int) currentScene]);
                     EnterSelectionScene?.Invoke();
                 }
 
-                
+                    
+
+
 
                     /*
                     selectedMachine = e_MachineNumber.MACHINE1;
@@ -303,7 +313,7 @@ public class SceneManager : MonoBehaviour
         if(isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text =  currentMoney.ToString() + "$";
+            money.text =  EconomyManager.Instance.getCoins().ToString() + "$";
 
         }
 
@@ -528,13 +538,7 @@ public class SceneManager : MonoBehaviour
         machineController.startLoop();
 
         // Mantener para cuando se implemente el perk de conservar el dinero
-        if (!saveMoneyLoop)
-        {
-            currentMoney = initialMoney;
-            //UpdateMoneyUI();
-            Debug.Log($"El dinero inicial es {currentMoney}");
-            
-        }
+        
 
         currentTime = startingTime * startingTimeMultiplier;
 
@@ -829,8 +833,8 @@ public class SceneManager : MonoBehaviour
 
         else if (selectedMachine == e_MachineNumber.MACHINE2) finalMoneyValue *= machine2Multiplier;
 
-        currentMoney += finalMoneyValue;
-            
+        EconomyManager.Instance.addCoins(finalMoneyValue);
+
     }
 
 

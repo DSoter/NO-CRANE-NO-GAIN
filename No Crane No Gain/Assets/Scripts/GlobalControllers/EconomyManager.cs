@@ -11,7 +11,7 @@ public class EconomyManager : Singleton<EconomyManager>
     
 
     //CURRENCY COUNTERS
-    private int coins = 0;
+    private int coins { get; set; } = 0;
     private int habilityPoints = 0;
 
     [Header("REFERENCES")]
@@ -435,6 +435,9 @@ public class EconomyManager : Singleton<EconomyManager>
         StopCoroutine(pitonise_Coroutine);
         Destroy_Pitonise_Events();
     }
+
+    public int getCoins() { return coins; }
+    public int setCoins(int amount) { coins = amount; return coins; }
 
 
 
