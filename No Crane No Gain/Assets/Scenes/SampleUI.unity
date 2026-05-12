@@ -5442,6 +5442,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1090603657}
   - component: {fileID: 1090603658}
+  - component: {fileID: 1090603659}
   m_Layer: 0
   m_Name: Machine1
   m_TagString: Untagged
@@ -5525,6 +5526,22 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   shopObject: {fileID: 0}
+--- !u!114 &1090603659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1090603656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511811a742f970a28a7f00de5ce29b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MachineID_s: 0
+  MachineInitialCost_s: 1
+  PrizeList_s: []
+  MachineSprite: {fileID: 0}
 --- !u!1 &1110671593
 GameObject:
   m_ObjectHideFlags: 0
@@ -13051,6 +13068,7 @@ MonoBehaviour:
   claw: {fileID: 0}
   economy: {fileID: 1460255978}
   sceneManager: {fileID: 1460255977}
+  machine1: {fileID: 1090603656}
 --- !u!82 &1460255985
 AudioSource:
   m_ObjectHideFlags: 0
@@ -18191,6 +18209,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1508961434}
   - component: {fileID: 1508961435}
+  - component: {fileID: 1508961436}
   m_Layer: 0
   m_Name: Machine2
   m_TagString: Untagged
@@ -18276,6 +18295,22 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   shopObject: {fileID: 0}
+--- !u!114 &1508961436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508961433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511811a742f970a28a7f00de5ce29b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MachineID_s: 1
+  MachineInitialCost_s: 100
+  PrizeList_s: []
+  MachineSprite: {fileID: 0}
 --- !u!1 &1547525611
 GameObject:
   m_ObjectHideFlags: 0
@@ -21142,7 +21177,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: 1
   startingLevel: 0
-  maxLevel: 20
+  maxLevel: 10
+  pricePerLevel: 20
   abilityButton: {fileID: 7294657915392990167}
   levelGrid: {fileID: 457870560617177420}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}
@@ -23224,7 +23260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: 0
   startingLevel: 0
-  maxLevel: 10
+  maxLevel: 5
+  pricePerLevel: 15
   abilityButton: {fileID: 4066531864487554552}
   levelGrid: {fileID: 6561255716002846563}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}
