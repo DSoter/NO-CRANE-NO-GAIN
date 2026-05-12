@@ -5822,6 +5822,7 @@ GameObject:
   - component: {fileID: 1144936890}
   - component: {fileID: 1144936892}
   - component: {fileID: 1144936891}
+  - component: {fileID: 1144936893}
   m_Layer: 8
   m_Name: Basquet_2
   m_TagString: Untagged
@@ -5871,7 +5872,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  coinSound: {fileID: 0}
+  coinSound: {fileID: 1144936893}
   basePitch: 1
   pitchVariation: 0.3
 --- !u!61 &1144936892
@@ -5920,6 +5921,103 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 5.430092, y: 2.0299253}
   m_EdgeRadius: 0
+--- !u!82 &1144936893
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144936889}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 3522174757639711158, guid: 36bb6d450f0a42740b76475b04046d1f, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 488bb3d0e88e2c6479a1a061fbbc3bd4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 488bb3d0e88e2c6479a1a061fbbc3bd4, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.5
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1166552407
 GameObject:
   m_ObjectHideFlags: 0
@@ -12618,8 +12716,8 @@ MonoBehaviour:
   - {fileID: 921697094389137083, guid: 7bb5c39ef778a7148a84df00ce05b911, type: 3}
   spawnPoint: {x: 4, y: 7, z: 0}
   spawnParent: {fileID: 1818282816}
-  maxItemCount: 30
-  itemCountThreshold: 25
+  maxItemCount: 20
+  itemCountThreshold: 12
   spawnFrequenzy: 0.5
   popSpawnSound: {fileID: 1460255986}
   onCollectibleEarned:
@@ -12928,7 +13026,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   MachineViewOffset_s: 0
-  MachineScrollOffset_s: 9
+  MachineScrollOffset_s: 6
   ScaleWhenNotSelected_s: 0.3
   inputIdleTime_s: 0.2
   inputTimeout_s: 0.2
