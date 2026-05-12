@@ -25,9 +25,17 @@ public class CoinTrigger : MonoBehaviour
     void Update()
     {
         // on input
-        if((Input.GetKeyDown(KeyCode.C) || Input.GetKeyDown(KeyCode.Space)) && state != e_TriggerStates.LOCKED)
+        if((Input.GetKeyDown(KeyCode.C)) && state != e_TriggerStates.LOCKED)
         {
-            state = e_TriggerStates.TRIGGERED; 
+            if (EconomyManager.Instance.hasCoins(0)) // CAMBIAR 
+            {
+                state = e_TriggerStates.TRIGGERED;
+
+            }
+            else
+            {
+                //play Wrong Sound
+            }
         }
 
     }

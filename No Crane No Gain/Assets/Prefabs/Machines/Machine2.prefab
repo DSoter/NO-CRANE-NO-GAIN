@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MachineID_s: 1
-  MachineInitialCost_s: 1
+  MachineInitialCost_s: 100
   PrizeList_s:
   - {fileID: 3335948509696382239, guid: 0759321f88f74da438b83966c7d3b8f5, type: 3}
   - {fileID: 5625758251593420403, guid: 30350bf3e8d2e2c4f8577c8d9ad344cd, type: 3}

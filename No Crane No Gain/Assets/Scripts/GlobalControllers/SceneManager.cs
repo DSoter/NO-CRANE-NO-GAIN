@@ -166,7 +166,9 @@ public class SceneManager : MonoBehaviour
     [SerializeField] private GameObject creditsParticleSystem2;
     [SerializeField] private Collider2D[] mainMenuButtons;
 
-
+    [Space(5)]
+    [Header("Machines Settings")]
+    public int[] machinesEntryPrice;
 
 
 
