@@ -2,10 +2,13 @@ using UnityEngine;
 
 public class WindAffectedItem : MonoBehaviour
 {
+
+    [SerializeField] private float forceMultiplier = 1f;
     private Rigidbody2D rb;
-    private bool inWindZone = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private FanController fan;
+
 
     void Start()
     {
@@ -13,31 +16,14 @@ public class WindAffectedItem : MonoBehaviour
         fan = FindObjectOfType<FanController>();
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        if(!inWindZone || rb == null) return;
-        if(fan == null || !fan.IsFanActive) return;
+        if (rb == null) return;
+        if (fan == null || !fan.IsFanActive) return;
 
         Debug.Log($"Item {name}: aplicando fuerza {fan.CurrentFanForce}");
-        rb.AddForce(new Vector2(fan.CurrentFanForce, 0));
+        rb.AddForce(new Vector2(fan.CurrentFanForce * forceMultiplier, 0));
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Wind"))
-        {
-            inWindZone = true;
-            Debug.Log($"Item {name} entró en zona de viento");
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Wind"))
-        {
-            inWindZone = false;
-        }
-    }
 
 }

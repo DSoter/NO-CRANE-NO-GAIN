@@ -308,7 +308,8 @@ public class MachineSelector : Singleton<MachineSelector>
 
     public void enter_Scene()
     {
-        currentSelectedMachine_s = 0;
+
+        //currentSelectedMachine_s = 0;
         isInMachineElection_s = true;
     }
 

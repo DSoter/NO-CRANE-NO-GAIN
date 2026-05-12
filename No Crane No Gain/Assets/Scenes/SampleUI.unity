@@ -4725,7 +4725,7 @@ GameObject:
   - component: {fileID: 931175510}
   m_Layer: 3
   m_Name: Claw_2
-  m_TagString: Untagged
+  m_TagString: Claw
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12676,7 +12676,6 @@ MonoBehaviour:
   - {fileID: 5217715601814436782}
   - {fileID: 1110671595}
   - {fileID: 342738820}
-  machinesEntryPrice: 0100000064000000e8030000
 --- !u!114 &1460255978
 MonoBehaviour:
   m_ObjectHideFlags: 0
