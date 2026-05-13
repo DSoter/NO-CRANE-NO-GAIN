@@ -203,7 +203,9 @@ public class SceneManager : MonoBehaviour
 
     private bool pause = false;
     private bool credits = false;
+
     private bool initialLock = true;
+    private float initialTimer = 0;
 
 
     private void Awake()
@@ -254,6 +256,17 @@ public class SceneManager : MonoBehaviour
                     {
                         StartCoroutine(SkipSplash());
                     }
+                    //Sino, esperamos 4.2 secs y SkipSplashAutomatico
+                    else
+                    {
+                        initialTimer += Time.deltaTime;
+
+                        if(initialTimer >= 4.2f)
+                        {
+                            StartCoroutine(SkipSplash());
+                        }
+                    }
+
                     break;
                 }
 
