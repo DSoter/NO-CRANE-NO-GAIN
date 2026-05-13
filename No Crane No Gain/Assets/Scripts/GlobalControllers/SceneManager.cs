@@ -33,6 +33,7 @@ public class SceneManager : MonoBehaviour
         PITONISE = 2,
         MACHINE_ELECTION = 3,
         MACHINE = 4,
+        WIN = 5
     }
 
     private enum e_MachineNumber
@@ -355,7 +356,7 @@ public class SceneManager : MonoBehaviour
         money2.text = EconomyManager.Instance.getCoins().ToString() + "$";
 
         // Gestionar menú de Pausa en cualquier escena menos el menú principal
-        if (Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU))
+        if (Input.GetKeyDown(KeyCode.Escape) && ((currentScene != e_Scenes.MAIN_MENU) || currentScene != e_Scenes.SPLASH))
         {
             TogglePauseMenu();
         }
@@ -684,10 +685,17 @@ public class SceneManager : MonoBehaviour
 
     public void OnMachineElection(int MachineIndex)
     {
-        selectedMachine = (e_MachineNumber)MachineIndex;
-        goToScene((int)e_Scenes.MACHINE);
-
-        ExitSelectionScene?.Invoke();
+        if (MachineIndex != 2)
+        {
+            selectedMachine = (e_MachineNumber)MachineIndex;
+            goToScene((int)e_Scenes.MACHINE);
+        }
+        else
+        {
+            DisableUI();
+            goToScene((int) e_Scenes.WIN);
+        }
+            ExitSelectionScene?.Invoke();
     }
 
     private void changeMusic(e_Scenes newScene)

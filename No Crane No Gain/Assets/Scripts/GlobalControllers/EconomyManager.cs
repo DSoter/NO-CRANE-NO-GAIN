@@ -11,8 +11,8 @@ public class EconomyManager : Singleton<EconomyManager>
     
 
     //CURRENCY COUNTERS
-    private int coins { get; set; } = 0;
-    private int habilityPoints = 0;
+    [SerializeField] private int coins = 0;
+    [SerializeField] private int habilityPoints = 0;
 
     [Header("REFERENCES")]
 
