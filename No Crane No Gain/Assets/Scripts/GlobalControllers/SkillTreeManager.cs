@@ -100,7 +100,14 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     [SerializeField] UnityEvent<int,int,int> onUnlokedSkill;
 
     ////////////////////////////////////////////////////
-    
+
+    [Space(20)]
+    [Header("Scroll Limits")]
+    [SerializeField] float minX = 14.46f;
+    [SerializeField] float maxX = -12.46f;
+    [SerializeField] float minY = 1.5f;
+    [SerializeField] float maxY = -9f;
+
     // Private Variables
 
     [HideInInspector] public Dictionary<int, bool> visited = new Dictionary<int,bool>();
@@ -160,8 +167,13 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
                 Vector3 offset = current_world_mousePos - Camera.main.ScreenToWorldPoint(prev_mousePos);
 
-                SkillTreeParent.transform.position += offset;  
+                Vector3 newPos = SkillTreeParent.transform.position += offset; 
                 
+                newPos.x = Mathf.Clamp(newPos.x, maxX, minX);
+                newPos.y = Mathf.Clamp(newPos.y, maxY, minY);
+
+                SkillTreeParent.transform.position = newPos;
+
                 UpdateLines();
 
 
@@ -170,30 +182,32 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
 
                 // MOVIMIENTO POR TECLADO
                 // Movimiento hacia arriba
-                if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow))
+                if (Input.GetKey("w") || Input.GetKey(KeyCode.UpArrow) && SkillTreeParent.transform.position.y > maxY)
                 {
                     SkillTreeParent.transform.position -= new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
                     UpdateLines();
                 }
                 // Hacia abajo
-                if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow))
+                if (Input.GetKey("s") || Input.GetKey(KeyCode.DownArrow) && SkillTreeParent.transform.position.y < minY)
                 {
                     SkillTreeParent.transform.position += new Vector3(0.0f, s_ScrollVelocity * Time.deltaTime, 0.0f);
                     UpdateLines();
                 }
                 // izquierda
-                if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow))
+                if (Input.GetKey("a") || Input.GetKey(KeyCode.LeftArrow) && SkillTreeParent.transform.position.x > maxX)
                 {
                     SkillTreeParent.transform.position +=  new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
                     UpdateLines();
                 }
                 // derecha
-                if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow))
+                if (Input.GetKey("d") || Input.GetKey(KeyCode.RightArrow) && SkillTreeParent.transform.position.x < minX)
                 {
                     SkillTreeParent.transform.position -= new Vector3(s_ScrollVelocity * Time.deltaTime, 0.0f, 0.0f);
                     UpdateLines();
                 }
             }
+
+
         }
         prev_mousePos = current_mousePos;
 

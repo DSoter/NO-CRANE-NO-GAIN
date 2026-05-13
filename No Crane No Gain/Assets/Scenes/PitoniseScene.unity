@@ -298,6 +298,10 @@ MonoBehaviour:
   onUnlokedSkill:
     m_PersistentCalls:
       m_Calls: []
+  minX: 16.46
+  maxX: -14.46
+  minY: 2.5
+  maxY: -9
 --- !u!114 &588064146 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7133247136924916609, guid: 36ba2ef5105d96c758c8fd7adb4baa28, type: 3}
