@@ -55,7 +55,7 @@
             ],
             "maxLevel": 2,
             "currentLevel": 0,
-            "cost": 3,
+            "cost": 4,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -72,7 +72,7 @@
             "adyacentSkillIDs": [],
             "maxLevel": 3,
             "currentLevel": 0,
-            "cost": 2,
+            "cost": 5,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -91,7 +91,7 @@
             ],
             "maxLevel": 2,
             "currentLevel": 0,
-            "cost": 2,
+            "cost": 3,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -108,7 +108,7 @@
             "adyacentSkillIDs": [],
             "maxLevel": 3,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 5,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -145,9 +145,9 @@
                 13,
                 14
             ],
-            "maxLevel": 10,
+            "maxLevel": 3,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 2,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -164,7 +164,7 @@
             "adyacentSkillIDs": [],
             "maxLevel": 5,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 3,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -181,14 +181,14 @@
             "adyacentSkillIDs": [],
             "maxLevel": 4,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 10,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
         },
         {
             "name": "Regateo",
-            "description": "Aumenta el valor de los items en un %",
+            "description": "Aumenta el valor de los items de la máquina 1 en un %",
             "position": [
                 -0.975588321685791,
                 3.82205867767334,
@@ -200,7 +200,7 @@
             ],
             "maxLevel": 3,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 8,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": true
@@ -217,7 +217,7 @@
             "adyacentSkillIDs": [],
             "maxLevel": 9,
             "currentLevel": 0,
-            "cost": 1,
+            "cost": 14,
             "isUnlocked": false,
             "isUnlockable": false,
             "isVisible": false
@@ -226,7 +226,7 @@
             "name": "STONKS",
             "description": "Almacena el dinero entre runs",
             "position": [
-                4.603470802307129,
+                1.603470802307129,
                 3.8952887058258057,
                 0.0
             ],
