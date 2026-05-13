@@ -1936,7 +1936,7 @@ MonoBehaviour:
   fanAnimator: {fileID: 439267697}
   trolley: {fileID: 194012622}
   rope: {fileID: 1206391923}
-  maxFanForce: 40
+  maxFanForce: 15
   baseFrequency: 1
   frequencyVariation: 0.5
   minActiveTime: 3
@@ -5807,6 +5807,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1090603657}
   - component: {fileID: 1090603658}
+  - component: {fileID: 1090603659}
   m_Layer: 0
   m_Name: Machine1
   m_TagString: Untagged
@@ -5890,6 +5891,22 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   shopObject: {fileID: 0}
+--- !u!114 &1090603659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1090603656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511811a742f970a28a7f00de5ce29b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MachineID_s: 0
+  MachineInitialCost_s: 1
+  PrizeList_s: []
+  MachineSprite: {fileID: 0}
 --- !u!1 &1110671593
 GameObject:
   m_ObjectHideFlags: 0
@@ -13227,13 +13244,13 @@ MonoBehaviour:
   - {fileID: 9053993887916443991, guid: be88f8b3b249d804ea74f0fd73975946, type: 3}
   - {fileID: 4794665915710725066, guid: bbc58134bd9d0344699a6a49d0cfa06b, type: 3}
   - {fileID: 2468123428414856680, guid: 3c2351e79fca8394abf0166312974021, type: 3}
-  - {fileID: 4908388541523213158, guid: 29b4868975dd5084ab1c20532ef01fe1, type: 3}
+  - {fileID: 6782173062280597122, guid: 954fa649d77176d4b8734cae762b3cc4, type: 3}
   collectiblesMachine2:
   - {fileID: 1243837270274244108, guid: a2c0d04109bf4534a80533f9b8a39ba0, type: 3}
   - {fileID: 385310873418630106, guid: 786f92157bb4dc440b932819f4fd98f0, type: 3}
   - {fileID: 1976137315609211936, guid: ab817e614189f0a4381bad8f141fff41, type: 3}
   - {fileID: 7750048551602436231, guid: e163e0ee6efd79a42bb71df498155548, type: 3}
-  - {fileID: 1272569431274681470, guid: 7b6285a1f3f2c7c4cbb728f134341963, type: 3}
+  - {fileID: 4908388541523213158, guid: 29b4868975dd5084ab1c20532ef01fe1, type: 3}
   - {fileID: 921697094389137083, guid: 7bb5c39ef778a7148a84df00ce05b911, type: 3}
   spawnPoint: {x: 4, y: 7, z: 0}
   spawnParent: {fileID: 1818282816}
@@ -13284,7 +13301,7 @@ MonoBehaviour:
   s_inEditor: 0
   s_overrideEvents: 0
   s_dontSave: 1
-  s_freeHabilities: 1
+  s_freeHabilities: 0
   s_ScrollVelocity: 10
   maxOffset: 0.2
   onUnlokedSkill:
@@ -13302,6 +13319,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  minX: 14.46
+  maxX: -12.46
+  minY: 1.5
+  maxY: -9
 --- !u!82 &1460255980
 AudioSource:
   m_ObjectHideFlags: 0
@@ -13570,7 +13591,7 @@ MonoBehaviour:
   claw: {fileID: 0}
   economy: {fileID: 1460255978}
   sceneManager: {fileID: 1460255977}
-  machine1: {fileID: 0}
+  machine1: {fileID: 1090603656}
 --- !u!82 &1460255985
 AudioSource:
   m_ObjectHideFlags: 0
@@ -18711,6 +18732,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1508961434}
   - component: {fileID: 1508961435}
+  - component: {fileID: 1508961436}
   m_Layer: 0
   m_Name: Machine2
   m_TagString: Untagged
@@ -18796,6 +18818,22 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   shopObject: {fileID: 0}
+--- !u!114 &1508961436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508961433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 511811a742f970a28a7f00de5ce29b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MachineID_s: 1
+  MachineInitialCost_s: 100
+  PrizeList_s: []
+  MachineSprite: {fileID: 0}
 --- !u!1 &1547525611
 GameObject:
   m_ObjectHideFlags: 0
@@ -22047,7 +22085,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: 1
   startingLevel: 0
-  maxLevel: 20
+  maxLevel: 10
+  pricePerLevel: 20
   abilityButton: {fileID: 7294657915392990167}
   levelGrid: {fileID: 457870560617177420}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}
@@ -24145,7 +24184,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AbilityID: 0
   startingLevel: 0
-  maxLevel: 10
+  maxLevel: 5
+  pricePerLevel: 15
   abilityButton: {fileID: 4066531864487554552}
   levelGrid: {fileID: 6561255716002846563}
   gridUnit: {fileID: 952071927239523254, guid: 810c54bbedfcb1de1957004df454eef0, type: 3}

@@ -27,6 +27,7 @@ public class TemporalAbility : MonoBehaviour
 
     public int startingLevel;
     public int maxLevel;
+    [SerializeField] private int pricePerLevel;
 
     [Space(20)] 
     [Header("LINKS")]
@@ -155,11 +156,16 @@ public class TemporalAbility : MonoBehaviour
     */
     public void OnButtonPressDown()
     {
+        int cost = (int) Mathf.Pow(pricePerLevel, currentLevel+1);
+        if (cost > EconomyManager.Instance.getCoins())
+            return;
+
         currentLevel++;
         if(currentLevel <= maxLevel)
         {
             SpriteRenderer renderer = levelTiles[currentLevel-1].GetComponent<SpriteRenderer>();
             renderer.color = new Color(1.0f, 0.5f, 0.0f, 1.0f);
+            EconomyManager.Instance.removeCoins(cost);
 
             onPressedButton?.Invoke(AbilityID);
 
