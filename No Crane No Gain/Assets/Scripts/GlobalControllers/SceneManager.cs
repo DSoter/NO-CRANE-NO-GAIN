@@ -46,6 +46,7 @@ public class SceneManager : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI timer;
     [SerializeField] TextMeshProUGUI money;
+    [SerializeField] TextMeshProUGUI money2;
     [SerializeField] GameObject UI;
     [SerializeField] GameObject EndLoopButton;
     [SerializeField] TrolleyMovement Trolley;
@@ -347,9 +348,11 @@ public class SceneManager : MonoBehaviour
         if (isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text = EconomyManager.Instance.getCoins().ToString() + "$";
+            money.text = EconomyManager.Instance.getCoins().ToString() + "$"; // ¿Se puede sacar?
 
         }
+
+        money2.text = EconomyManager.Instance.getCoins().ToString() + "$";
 
         // Gestionar menú de Pausa en cualquier escena menos el menú principal
         if (Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU))
