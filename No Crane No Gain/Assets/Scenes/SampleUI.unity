@@ -1847,7 +1847,7 @@ MonoBehaviour:
   fanAnimator: {fileID: 439267697}
   trolley: {fileID: 194012622}
   rope: {fileID: 1206391923}
-  maxFanForce: 5
+  maxFanForce: 15
   baseFrequency: 1
   frequencyVariation: 0.5
   minActiveTime: 3
