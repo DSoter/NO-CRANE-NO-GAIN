@@ -29,8 +29,7 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        currentlyPlaying = mainMenuMusic;
-        mainMenuMusic.Play();
+        currentlyPlaying = null;
 
     }
 
