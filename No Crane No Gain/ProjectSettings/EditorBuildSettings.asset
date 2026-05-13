@@ -11,9 +11,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleUI.unity
     guid: 37a0cc8477936138a97dac3333f340a2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/UIDef1.unity
     guid: 4d360b378c5c4094dbc6f8ae8782a715
+  - enabled: 1
+    path: Assets/Scenes/00_game.unity
+    guid: d8b395533d8918248aeea059ef8ed73d
+  - enabled: 0
+    path: Assets/Scenes/PitoniseScene.unity
+    guid: 018ccb932d311299d85c925e94ae34d3
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: b2700d5a8852fdf498b3d32a7456d568, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

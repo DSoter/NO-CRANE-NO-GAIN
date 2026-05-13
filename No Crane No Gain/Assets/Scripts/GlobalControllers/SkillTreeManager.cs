@@ -280,6 +280,7 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
     {
         skillTree = new Skills();
 
+
         // Intentamos cargar el progreso guardado del jugador (si existe y no estamos en editor/dontSave)
         if (!s_dontSave && !s_inEditor && File.Exists(savePath))
         {
@@ -290,12 +291,25 @@ public class SkillTreeManager : Singleton<SkillTreeManager>
         else
         {
             // Si es la primera vez (o estamos forzando valores por defecto), cargamos la plantilla de Resources.
+            string resourcePath = "Persistence/SkillTree/" + defaultSkillTreeName; // Ruta relativa dentro de Resources
+            TextAsset defaultData = Resources.Load<TextAsset>(resourcePath);
+            if (defaultData != null)
+            {
+                skillTree = JsonUtility.FromJson<Skills>(defaultData.text);
+                Debug.Log("Plantilla inicial cargada desde Resources.");
+            }
+            else
+            {
+                Debug.LogError("No se pudo cargar la plantilla inicial desde Resources. Verifica la ruta: " + resourcePath);
+            }
+            /*
             string filepath = Application.dataPath + "/Resources/Persistence/SkillTree/" + defaultSkillTreeName + ".json";
             string text = File.ReadAllText(filepath);
 
             skillTree = JsonUtility.FromJson<Skills>(text);
-            Debug.Log("Plantilla inicial cargada desde Resources.");
+            Debug.Log("Plantilla inicial cargada desde Resources.");*/
         }
+
     }
 
     /***
