@@ -26,14 +26,14 @@ public class SceneManager : MonoBehaviour
     *   MACHINEn  -> Scenes[n]
     *
     */
-    private enum e_Scenes 
+    private enum e_Scenes
     {
-        MAIN_MENU           = 0,
-        PAUSE               = 1,
-        PITONISE            = 2,
-        MACHINE_ELECTION    = 3,
-        MACHINE             = 4,        
-    } 
+        SPLASH = 0,
+        MAIN_MENU = 1,
+        PITONISE = 2,
+        MACHINE_ELECTION = 3,
+        MACHINE = 4,
+    }
 
     private enum e_MachineNumber
     {
@@ -52,16 +52,16 @@ public class SceneManager : MonoBehaviour
     [SerializeField] GameObject ClawBase;
     [SerializeField] GameObject shop;
     [SerializeField] GameObject shopTrigger;
-    
+
     [Space(10)]
 
     [Header("Background")]
     [SerializeField] GameObject BackGround;
-    [SerializeField] Color[] colors; 
+    [SerializeField] Color[] colors;
     [SerializeField] float lerpTime;
 
 
-    
+
     [Space(20)]
 
     [Header("SCENES")]
@@ -79,7 +79,7 @@ public class SceneManager : MonoBehaviour
     [SerializeField] float sizeMultiplier;
     [SerializeField] float speedMultiplier;
     [SerializeField] float itemValueMultiplier;
-    [SerializeField]public float startingTimeMultiplier;
+    [SerializeField] public float startingTimeMultiplier;
     [SerializeField] float debuffMultiplier; // a menor el numero, menor tiempo de debufo
 
     [Space(10)]
@@ -98,11 +98,11 @@ public class SceneManager : MonoBehaviour
     // Valores iniciales y niveles base
 
     [SerializeField] e_Scenes startingScene;
-    [SerializeField] float  startingTime;
-    [SerializeField] public int    initialMoney = 10;
-    [SerializeField] int    craneSizeLevel;
-    [SerializeField] int    craneSpeedLevel;
-    [SerializeField] int    bonusTime;
+    [SerializeField] float startingTime;
+    [SerializeField] public int initialMoney = 10;
+    [SerializeField] int craneSizeLevel;
+    [SerializeField] int craneSpeedLevel;
+    [SerializeField] int bonusTime;
 
     [Space(10)]
 
@@ -140,21 +140,25 @@ public class SceneManager : MonoBehaviour
     [SerializeField] UnityEvent endLoop;
 
     [SerializeField] UnityEvent<int> StartTransitionEvent;
-    [SerializeField] UnityEvent      EndTransitionEvent;
+    [SerializeField] UnityEvent EndTransitionEvent;
 
-    [SerializeField] UnityEvent      EnterSelectionScene;
-    [SerializeField] UnityEvent      ExitSelectionScene;
+    [SerializeField] UnityEvent EnterSelectionScene;
+    [SerializeField] UnityEvent ExitSelectionScene;
 
 
     [Space(5)]
     [Header("Spawn/Destro objects")]
-    [SerializeField] UnityEvent<int> spawnObjects; 
-    [SerializeField] UnityEvent      destroyObjects;
+    [SerializeField] UnityEvent<int> spawnObjects;
+    [SerializeField] UnityEvent destroyObjects;
 
     [Space(5)]
     [Header("Bucket list manipulation")]
     [SerializeField] UnityEvent<int> loadBucketList;
-    [SerializeField] UnityEvent      destroyBucketList;
+    [SerializeField] UnityEvent destroyBucketList;
+
+    [Space(5)]
+    [Header("Splash")]
+    [SerializeField] private GameObject flashCanvas;
 
     [Space(5)]
     [Header("Pause")]
@@ -176,15 +180,15 @@ public class SceneManager : MonoBehaviour
 
     private AudioManager audioManager;
 
-    private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities   = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>() ;
-    private Dictionary<ActiveAbility.e_AbilityID, GameObject>        activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
+    private Dictionary<TemporalAbility.e_AbilityID, TemporalAbility> tempAbilities = new Dictionary<TemporalAbility.e_AbilityID, TemporalAbility>();
+    private Dictionary<ActiveAbility.e_AbilityID, GameObject> activeAbilities = new Dictionary<ActiveAbility.e_AbilityID, GameObject>();
 
     private e_Scenes prevScene;
     private e_Scenes currentScene;
     private e_MachineNumber selectedMachine;
 
     // Variables per run
-    private bool isInLoop;    
+    private bool isInLoop;
     private float currentTime;
     private int currentMoney;
     private int habilityPoints;
@@ -195,10 +199,12 @@ public class SceneManager : MonoBehaviour
     private int deUpgradeSize;
     private int deUpgradeSpeed;
     private TrolleyMovement currentTrolley;
-    private GameObject currentClawBase;   
+    private GameObject currentClawBase;
 
     private bool pause = false;
     private bool credits = false;
+    private bool initialLock = true;
+
 
     private void Awake()
     {
@@ -212,42 +218,57 @@ public class SceneManager : MonoBehaviour
         endLoopScript = EndLoopButton.GetComponent<GenericButton>();
 
         currentScene = startingScene;
-        prevScene    = (e_Scenes) ((int) currentScene - 1);
+        prevScene = (e_Scenes)((int)currentScene - 1);
 
-        currentTime  = startingTime;
+        currentTime = startingTime;
         SetUpShopOnStartup();
         SetUpStats();
 
         DisableUI();
         DisableAllScenes();
 
-        EnableScene(Scenes[(int) currentScene]);
+        EnableScene(Scenes[(int)currentScene]);
 
-        changeBackGroundColor(colors[(int) currentScene]);
+        if (currentScene == e_Scenes.SPLASH)
+        {
+            StartCoroutine(WaitForInitialFade());
+        }
+        else
+        {
+            initialLock = false;
+        }
+
+        changeBackGroundColor(colors[(int)currentScene]);
     }
 
     // Update is called once per frame
     void Update()
     {
 
-        switch(currentScene)
+        switch (currentScene)
         {
+            // Splash Inicial
+            case e_Scenes.SPLASH:
+                {
+                    if (!initialLock && Input.anyKeyDown)
+                    {
+                        StartCoroutine(SkipSplash());
+                    }
+                    break;
+                }
+
             // Menú principal
             case e_Scenes.MAIN_MENU:
-            {
-                EnableScene(Scenes[(int) currentScene]);
-                break;
-            }
-            // Menu de pausa
-            case e_Scenes.PAUSE:
-            {
-                break;
-            }
+                {
+                    EnableScene(Scenes[(int)currentScene]);
+                    break;
+                }
+
             // selección de máquinas
             case e_Scenes.MACHINE_ELECTION:
-            {
-                if(prevScene != currentScene)
                 {
+                    if (prevScene != currentScene)
+                    {
                         if (!saveMoneyLoop)
                         {
                             EconomyManager.Instance.setCoins(initialMoney);
@@ -257,11 +278,11 @@ public class SceneManager : MonoBehaviour
                         }
 
                         prevScene = currentScene;
-                    changeBackGroundColor(colors[(int) currentScene]);
-                    EnterSelectionScene?.Invoke();
-                }
+                        changeBackGroundColor(colors[(int)currentScene]);
+                        EnterSelectionScene?.Invoke();
+                    }
 
-                    
+
 
 
 
@@ -273,61 +294,61 @@ public class SceneManager : MonoBehaviour
                         goToScene((int) e_Scenes.MACHINE);
                     }*/
                     break;
-            }
+                }
             // Escena de la máquina donde ocurre el game loop
             case e_Scenes.MACHINE:
-            {
-                if (prevScene != currentScene)
                 {
-                    prevScene = currentScene;
-                    changeBackGroundColor(colors[(int) currentScene]);
-                    
-                    StartLoop();
-                    Debug.Log($"Loop Started on machine {selectedMachine}");
-                }
+                    if (prevScene != currentScene)
+                    {
+                        prevScene = currentScene;
+                        changeBackGroundColor(colors[(int)currentScene]);
 
-                if(currentTime <= 0 && isInLoop)
-                {
-                    EndLoop();
-                }
+                        StartLoop();
+                        Debug.Log($"Loop Started on machine {selectedMachine}");
+                    }
 
-                break;
-            }
+                    if (currentTime <= 0 && isInLoop)
+                    {
+                        EndLoop();
+                    }
+
+                    break;
+                }
             case e_Scenes.PITONISE:
-            {
-                // Solo se ejecuta cuando se cambia de escena
-                if(prevScene != currentScene)
                 {
-                    prevScene = currentScene;
+                    // Solo se ejecuta cuando se cambia de escena
+                    if (prevScene != currentScene)
+                    {
+                        prevScene = currentScene;
 
-                    Debug.Log("Loop Ended");
-                    changeBackGroundColor(colors[(int) currentScene]);
-                    EnableScene(Scenes[(int) e_Scenes.PITONISE]);
+                        Debug.Log("Loop Ended");
+                        changeBackGroundColor(colors[(int)currentScene]);
+                        EnableScene(Scenes[(int)e_Scenes.PITONISE]);
+                    }
+
+                    break;
                 }
-
-                break;
-            }
         }
 
         // Si está en loop, actualizar el tiempo
-        if(isInLoop && !s_disableTimer)
+        if (isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text =  EconomyManager.Instance.getCoins().ToString() + "$";
+            money.text = EconomyManager.Instance.getCoins().ToString() + "$";
 
         }
 
         // Gestionar menú de Pausa en cualquier escena menos el menú principal
-        if(Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU ))
+        if (Input.GetKeyDown(KeyCode.Escape) && (currentScene != e_Scenes.MAIN_MENU))
         {
             TogglePauseMenu();
         }
 
         // Gestionar creditos solo en el menú principal
-        if(Input.GetKeyDown(KeyCode.Escape) && credits)
+        if (Input.GetKeyDown(KeyCode.Escape) && credits)
         {
             HideCredits();
-        } 
+        }
 
 
     }
@@ -353,20 +374,20 @@ public class SceneManager : MonoBehaviour
         // en el inspector y los separa en habilidades
         // temporales o en habilidades activa
 
-        foreach(GameObject Ability in Abilities)
+        foreach (GameObject Ability in Abilities)
         {
-           if( Ability.tag == "Temporal_Ability")
-           {
+            if (Ability.tag == "Temporal_Ability")
+            {
                 TemporalAbility script = Ability.GetComponent<TemporalAbility>();
                 script.updateLevel(0);
                 // Añade el script al diccionario de habilidades
                 tempAbilities.Add(script.AbilityID, script);
-           }
-            else if(Ability.tag == "Active_Ability")
+            }
+            else if (Ability.tag == "Active_Ability")
             {
                 ActiveAbility script = Ability.GetComponent<ActiveAbility>();
                 Ability.SetActive(false);
-                activeAbilities.Add(script.AbilityID,Ability);
+                activeAbilities.Add(script.AbilityID, Ability);
             }
         }
     }
@@ -374,11 +395,11 @@ public class SceneManager : MonoBehaviour
 
     void DisableAllScenes()
     {
-        foreach(GameObject scene in Scenes)
+        foreach (GameObject scene in Scenes)
         {
             scene.SetActive(false);
         }
-        foreach(GameObject machine in Machines)
+        foreach (GameObject machine in Machines)
         {
             machine.SetActive(false);
         }
@@ -424,67 +445,67 @@ public class SceneManager : MonoBehaviour
     *   configureTemporalAbilities() se encarga de cargar y actualizar los niveles de las
     *   habilidades del jugador
     *
-    */ 
+    */
     void configureTemporalAbilities()
     {
-        foreach(KeyValuePair<TemporalAbility.e_AbilityID, TemporalAbility> temporal in tempAbilities)
+        foreach (KeyValuePair<TemporalAbility.e_AbilityID, TemporalAbility> temporal in tempAbilities)
         {
-            switch(temporal.Key)
+            switch (temporal.Key)
             {
                 case TemporalAbility.e_AbilityID.CRANE_SIZE:
-                {
-                    // Saturación de niveles
-                    if(craneSizeLevel > temporal.Value.maxLevel){ craneSizeLevel = temporal.Value.maxLevel; }
-                    if(craneSizeLevel < 0) { craneSpeedLevel = 0; }
+                    {
+                        // Saturación de niveles
+                        if (craneSizeLevel > temporal.Value.maxLevel) { craneSizeLevel = temporal.Value.maxLevel; }
+                        if (craneSizeLevel < 0) { craneSpeedLevel = 0; }
 
-                    temporal.Value.updateLevel(craneSizeLevel);
-                    break;
-                }
+                        temporal.Value.updateLevel(craneSizeLevel);
+                        break;
+                    }
                 case TemporalAbility.e_AbilityID.CRANE_SPEED:
-                {
-                    // Saturación de niveles
-                    if(craneSpeedLevel > temporal.Value.maxLevel){ craneSpeedLevel = temporal.Value.maxLevel; }
-                    if(craneSpeedLevel < 0) { craneSpeedLevel = 0; }
+                    {
+                        // Saturación de niveles
+                        if (craneSpeedLevel > temporal.Value.maxLevel) { craneSpeedLevel = temporal.Value.maxLevel; }
+                        if (craneSpeedLevel < 0) { craneSpeedLevel = 0; }
 
-                    temporal.Value.updateLevel(craneSpeedLevel);
-                    break;
-                }
+                        temporal.Value.updateLevel(craneSpeedLevel);
+                        break;
+                    }
                 default:
-                {
-                    Debug.Log("Couldn't recognize Temporal ability: " + temporal.Key);
-                    break;
-                }
+                    {
+                        Debug.Log("Couldn't recognize Temporal ability: " + temporal.Key);
+                        break;
+                    }
             }
         }
     }
 
-    
+
 
     /***
     *
     *   configureActiveAbilities() se encarga de cargar y mostrar las abilidades que el 
     *   jugador ha desbloqueado de forma permanente  
     *
-    */ 
+    */
     void configureActiveAbilities()
     {
-        foreach(KeyValuePair<ActiveAbility.e_AbilityID, GameObject> active in activeAbilities)
+        foreach (KeyValuePair<ActiveAbility.e_AbilityID, GameObject> active in activeAbilities)
         {
-            switch(active.Key)
+            switch (active.Key)
             {
                 case ActiveAbility.e_AbilityID.MAGNET:
-                {
-                    if(isMagnetUnlocked) {active.Value.SetActive(true);}
-                    break;
-                }
+                    {
+                        if (isMagnetUnlocked) { active.Value.SetActive(true); }
+                        break;
+                    }
                 default:
-                {
-                    Debug.Log("Couldn't recognize Active ability: " + active.Key);
-                    break;
-                }
+                    {
+                        Debug.Log("Couldn't recognize Active ability: " + active.Key);
+                        break;
+                    }
             }
         }
-        
+
     }
 
     /***
@@ -493,7 +514,7 @@ public class SceneManager : MonoBehaviour
     *   MACHINE_ELECTION a MACHINE, y basicamente iniciará todo el entorno del bucle
     *   (el tiempo basicamente)
     *   
-    */ 
+    */
     void StartLoop()
     {
         isInLoop = true;
@@ -506,7 +527,8 @@ public class SceneManager : MonoBehaviour
 
         }
 
-        if (unlockedShop) {
+        if (unlockedShop)
+        {
             shop.SetActive(true);
             shopTrigger.SetActive(true);
         }
@@ -518,8 +540,8 @@ public class SceneManager : MonoBehaviour
 
 
 
-            // Muestra la UI del juego y la máquina que se ha seleccionado
-            configureTemporalAbilities();
+        // Muestra la UI del juego y la máquina que se ha seleccionado
+        configureTemporalAbilities();
         EnableUI();
 
         GameObject currentMachineObj = Machines[(int)selectedMachine];
@@ -533,12 +555,12 @@ public class SceneManager : MonoBehaviour
 
         // Busca el script ControllerManager solo en la máquina activa
         ControllerManager machineController = currentMachineObj.GetComponent<ControllerManager>();
-        if(!machineController) { Debug.LogWarning("No se encontró ControllerManager en " + currentMachineObj.name); }
+        if (!machineController) { Debug.LogWarning("No se encontró ControllerManager en " + currentMachineObj.name); }
 
         machineController.startLoop();
 
         // Mantener para cuando se implemente el perk de conservar el dinero
-        
+
 
         currentTime = startingTime * startingTimeMultiplier;
 
@@ -568,7 +590,7 @@ public class SceneManager : MonoBehaviour
         GameObject currentMachineObj = Machines[(int)selectedMachine];
 
         ControllerManager machineController = currentMachineObj.GetComponent<ControllerManager>();
-        if(!machineController) return;
+        if (!machineController) return;
         machineController.endLoop();
 
         DisableScene(currentMachineObj);
@@ -579,17 +601,17 @@ public class SceneManager : MonoBehaviour
 
         // Global
         endLoop?.Invoke(); // este evento puede ser utilizado por todos los scritps para saber el estado del juego 
-        
+
         // Economy manager
         destroyObjects?.Invoke(); // destruye los objetos
         destroyBucketList?.Invoke(); // destruye la lista de coleccionables
 
-        goToScene((int) e_Scenes.PITONISE);
+        goToScene((int)e_Scenes.PITONISE);
     }
 
     public void ExitPitoniseScene()
     {
-        goToScene((int) e_Scenes.MACHINE_ELECTION);
+        goToScene((int)e_Scenes.MACHINE_ELECTION);
     }
 
 
@@ -619,7 +641,7 @@ public class SceneManager : MonoBehaviour
 
     public void EndTransition(int targetScene)
     {
-        changeScene((e_Scenes) targetScene);
+        changeScene((e_Scenes)targetScene);
         EndTransitionEvent?.Invoke();
     }
 
@@ -644,19 +666,21 @@ public class SceneManager : MonoBehaviour
 
     }
 
-     public void OnMachineElection(int MachineIndex)
+    public void OnMachineElection(int MachineIndex)
     {
-        selectedMachine = (e_MachineNumber) MachineIndex;
-        goToScene((int) e_Scenes.MACHINE);
+        selectedMachine = (e_MachineNumber)MachineIndex;
+        goToScene((int)e_Scenes.MACHINE);
 
         ExitSelectionScene?.Invoke();
     }
 
-    private void changeMusic(e_Scenes newScene) {
+    private void changeMusic(e_Scenes newScene)
+    {
 
-        switch (newScene) {
+        switch (newScene)
+        {
 
-            case e_Scenes.PAUSE:
+            case e_Scenes.SPLASH:
 
                 audioManager.changeMusic(AudioManager.e_Music.NONE);
 
@@ -687,7 +711,8 @@ public class SceneManager : MonoBehaviour
 
                 break;
 
-        };
+        }
+        ;
 
     }
 
@@ -697,17 +722,17 @@ public class SceneManager : MonoBehaviour
         StartCoroutine(_changeBackGroundColor(newColor));
     }
 
-    private IEnumerator _changeBackGroundColor( Color newColor)
+    private IEnumerator _changeBackGroundColor(Color newColor)
     {
 
         float time = 0.0f;
-        
+
         Material _mat = BackGround.GetComponent<Renderer>().material;
         Color startValue = _mat.color;
 
-        while ( time < lerpTime)
+        while (time < lerpTime)
         {
-                _mat.SetColor("_Color", Color.Lerp(startValue, newColor, time/lerpTime));
+            _mat.SetColor("_Color", Color.Lerp(startValue, newColor, time / lerpTime));
 
 
             time += Time.deltaTime;
@@ -732,7 +757,7 @@ public class SceneManager : MonoBehaviour
     {
         currentTime -= 1.0f * Time.deltaTime;
 
-        timer.text = ((int) currentTime).ToString();
+        timer.text = ((int)currentTime).ToString();
     }
 
     public void UpgradeAbility(TemporalAbility.e_AbilityID id)
@@ -741,7 +766,7 @@ public class SceneManager : MonoBehaviour
         {
             case TemporalAbility.e_AbilityID.CRANE_SPEED:
                 {
-                    if(craneSpeedLevel < tempAbilities[id].maxLevel)
+                    if (craneSpeedLevel < tempAbilities[id].maxLevel)
                     {
                         craneSpeedLevel++;
                         tempAbilities[id].updateLevel(craneSpeedLevel);
@@ -768,9 +793,9 @@ public class SceneManager : MonoBehaviour
             default:
                 {
                     Debug.Log("Habilidad Comprada no reconocida");
-                    break; 
+                    break;
                 }
-        }    
+        }
     }
 
     public void DeUpgradeAbility(TemporalAbility.e_AbilityID id)
@@ -781,7 +806,7 @@ public class SceneManager : MonoBehaviour
                 {
                     if (!saveStateTempHabs)
                     {
-                        for(int i = 0; i < deUpgradeSpeed; i++)
+                        for (int i = 0; i < deUpgradeSpeed; i++)
                         {
                             craneSpeedLevel--;
                             //tempAbilities[id].updateLevel(craneSpeedLevel);
@@ -796,7 +821,7 @@ public class SceneManager : MonoBehaviour
                 {
                     if (!saveStateTempHabs)
                     {
-                        for(int i = 0; i < deUpgradeSize; i++)
+                        for (int i = 0; i < deUpgradeSize; i++)
                         {
                             craneSizeLevel--;
                             currentClawBase.transform.localScale = new Vector3(currentClawBase.transform.localScale.x / sizeMultiplier, currentClawBase.transform.localScale.y / sizeMultiplier, 1f);
@@ -823,7 +848,7 @@ public class SceneManager : MonoBehaviour
 
         int finalMoneyValue = moneyValue;
 
-        if(lastMinuteMultiplier > 1 && currentTime <= 60f)
+        if (lastMinuteMultiplier > 1 && currentTime <= 60f)
         {
             finalMoneyValue *= lastMinuteMultiplier;
             Debug.Log($"¡Último minuto! Premio multiplicado: +{finalMoneyValue} Monedas");
@@ -929,7 +954,7 @@ public class SceneManager : MonoBehaviour
 
         configureTemporalAbilities();
     }
-    
+
     /*
     public void UpdateMoneyUI()
     {
@@ -938,21 +963,21 @@ public class SceneManager : MonoBehaviour
     */
     public void exitGame()
     {
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         EditorApplication.isPlaying = false;
-        #else
+#else
         Application.Quit();
-        #endif
-            }
+#endif
+    }
 
     public void returnToMenu()
     {
-        if(currentScene == e_Scenes.MACHINE)
+        if (currentScene == e_Scenes.MACHINE)
         {
             EndLoop();
 
         }
-        goToScene((int) e_Scenes.MAIN_MENU);
+        goToScene((int)e_Scenes.MAIN_MENU);
     }
 
     public void TogglePauseMenu()
@@ -974,7 +999,7 @@ public class SceneManager : MonoBehaviour
     public void ShowCredits()
     {
         StartCoroutine(ShowCreditsCorroutine());
-        
+
     }
 
     public void HideCredits()
@@ -1002,7 +1027,8 @@ public class SceneManager : MonoBehaviour
 
     }
 
-    IEnumerator ShowCreditsCorroutine() {
+    IEnumerator ShowCreditsCorroutine()
+    {
 
         credits = true;
         DisableMainMenuButtons();
@@ -1026,6 +1052,22 @@ public class SceneManager : MonoBehaviour
 
         EnableMainMenuButtons();
         credits = false;
+
+    }
+
+    // Fuerza a esperar el primer segundo de pantalla de Splash, antes de poder skipearla. 
+    IEnumerator WaitForInitialFade() {
+        yield return new WaitForSeconds(1);
+        initialLock = false;
+    }
+
+    IEnumerator SkipSplash() {
+
+        flashCanvas.SetActive(true);  
+        yield return new WaitForSeconds(0.1f);
+        changeScene(e_Scenes.MAIN_MENU);
+        yield return new WaitForSeconds(0.1f);
+        flashCanvas.SetActive(false);
 
     }
 }
