@@ -114,7 +114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ID: 12
-  value: 1112
+  value: 300
   habilityPointsValue: 1
   rarity: 3
 --- !u!50 &7559043476224282633
@@ -552,3 +552,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f4e20c719f7f04b93f9fb7afaf719d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  forceMultiplier: 1
