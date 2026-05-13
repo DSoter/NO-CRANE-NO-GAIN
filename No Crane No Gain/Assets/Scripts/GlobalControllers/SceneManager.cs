@@ -256,12 +256,12 @@ public class SceneManager : MonoBehaviour
                     {
                         StartCoroutine(SkipSplash());
                     }
-                    //Sino, esperamos 4.2 secs y SkipSplashAutomatico
+                    //Sino, esperamos 5s y SkipSplashAutomatico
                     else
                     {
                         initialTimer += Time.deltaTime;
 
-                        if(initialTimer >= 4.2f)
+                        if(initialTimer >= 4.5f)
                         {
                             StartCoroutine(SkipSplash());
                         }
