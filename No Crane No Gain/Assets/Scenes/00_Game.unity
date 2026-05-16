@@ -13492,7 +13492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   coins: 0
-  habilityPoints: 0
+  habilityPoints: 1
   BucketList: {fileID: 1044988869}
   BucketItem: {fileID: 6596463488904137956, guid: 1b8eba9baaf7d283d8ad7ea6da861326, type: 3}
   EventPrefavSmall: {fileID: 2606265811904248441, guid: 2e94909b9cb96488a95f52d7b68bc63e, type: 3}
