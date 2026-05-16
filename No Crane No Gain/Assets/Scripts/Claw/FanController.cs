@@ -18,6 +18,12 @@ public class FanController : MonoBehaviour
     [SerializeField] private float minInactiveTime = 2f;
     [SerializeField] private float maxInactiveTime = 4f;
 
+    [Header("MOVEMENT CONFIG")]
+    [SerializeField] private float maxOffset = 0.5f;
+    [SerializeField] private float movementVelocity = 1f;
+    private float acumulatedMovement = 0;
+    private Vector2 initialPos;
+
     private bool isFanActive = false;
     private float currentFanForce = 0f;
     private bool clawInZone = false;
@@ -30,7 +36,7 @@ public class FanController : MonoBehaviour
     void Start()
     {
         fanCycleCoroutine = FanCycle();
-
+        initialPos = transform.position;
     }
 
     // Update is called once per frame
@@ -91,6 +97,11 @@ public class FanController : MonoBehaviour
 
     }
 
+    private void Update()
+    {
+        transform.position = initialPos + new Vector2(0, maxOffset * Mathf.Sin(acumulatedMovement));
+        acumulatedMovement += movementVelocity*Time.deltaTime;
+    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {

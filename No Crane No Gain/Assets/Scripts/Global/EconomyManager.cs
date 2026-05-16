@@ -5,6 +5,7 @@ using System.Data.SqlTypes;
 using UnityEngine.Events;
 
 using UnityEngine;
+using System;
 
 public class EconomyManager : Singleton<EconomyManager>
 {
@@ -125,7 +126,7 @@ public class EconomyManager : Singleton<EconomyManager>
 
     private void playPopSound()
     {
-        popSpawnSound.pitch = Random.Range(0.5f, 1.5f);
+        popSpawnSound.pitch = UnityEngine.Random.Range(0.5f, 1.5f);
         popSpawnSound.PlayOneShot(popSpawnSound.clip);
     }
 
@@ -142,7 +143,7 @@ public class EconomyManager : Singleton<EconomyManager>
             while (itemCount <= maxItemCount)
             {
                 itemCount++;
-                Instantiate(activeCollectibles[Random.Range(0, activeCollectibles.Length)], spawnPoint + new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity, spawnParent.transform);
+                Instantiate(activeCollectibles[UnityEngine.Random.Range(0, activeCollectibles.Length)], spawnPoint + new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity, spawnParent.transform);
                 playPopSound();
                 yield return new WaitForSeconds(spawnFrequenzy);
             }    
@@ -168,7 +169,7 @@ public class EconomyManager : Singleton<EconomyManager>
     {
         GameObject[] activeCollectibles = (current_machine == 1) ? collectiblesMachine2 : collectibles;
 
-        int item_count = Random.Range(2,4);
+        int item_count = UnityEngine.Random.Range(2,4);
 
         GameObject obj;
         if(item_count == 2)
@@ -197,7 +198,7 @@ public class EconomyManager : Singleton<EconomyManager>
             while (!random_item_found)
             {
                 random_item_found = true;
-                random_item = Random.Range(0,activeCollectibles.Length);
+                random_item = UnityEngine.Random.Range(0,activeCollectibles.Length);
 
                 foreach(int id in already_Spawned)
                 {
@@ -339,8 +340,12 @@ public class EconomyManager : Singleton<EconomyManager>
 
     private void UnlockBucketListItem(int itemID)
     {
-        itemReference[itemID][0].SetActive(true);
-        itemReference[itemID][1].SetActive(true);
+        if (itemReference[itemID][0] != null && itemReference[itemID][1] != null)
+        {
+            itemReference[itemID][0].SetActive(true);
+            itemReference[itemID][1].SetActive(true);
+        }
+ 
     }  
 
     /***
@@ -438,6 +443,7 @@ public class EconomyManager : Singleton<EconomyManager>
 
     public int getCoins() { return coins; }
     public int setCoins(int amount) { coins = amount; return coins; }
+    public int getHabilityPoints() { return habilityPoints; }
 
 
 
@@ -513,6 +519,29 @@ public class EconomyManager : Singleton<EconomyManager>
     public bool hasPoints(int amount)
     {
         return habilityPoints >= amount;
+    }
+
+    public string FormatUnits(float number)
+    {
+        int milion = 1000000;
+        int thousand = 1000;
+
+        if (number >= milion)
+        {
+            int countOfMilions = (int)(number / milion);
+            int decimalsOfMilions = (int)(number % milion / 10000);
+
+            return countOfMilions + "." +decimalsOfMilions + "M";
+        }
+        if (number >= thousand)
+        {
+            int countOfThousands = (int)(number / thousand);
+            int decimalsOfThousands = (int)(number % thousand / 10);
+
+            return countOfThousands + "." + decimalsOfThousands + "K";
+        }
+
+        return ((int)number).ToString();
     }
 
 }

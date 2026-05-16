@@ -126,12 +126,11 @@ public class ControllerManager : MonoBehaviour
 
         configureHighlight();
 
-        /*if (currState != States.NOT_PLAYING)
+        if (currState != States.NOT_PLAYING)
         {
             updateStick();
-        }*/
+        }
 
-        updateStick();
 
         switch (currState)
         {
@@ -246,11 +245,11 @@ public class ControllerManager : MonoBehaviour
     void updateStick()
     {
         
-        if (Input.GetKey("a") || Input.GetButton("Fire1")) 
+        if (Input.GetKey("a")) 
         {
             controllerStickSprite.sprite = controllerStickScript.Sprites[1];
         }
-        else if (Input.GetKey("d") || Input.GetButton("Fire2"))
+        else if (Input.GetKey("d"))
         {
             controllerStickSprite.sprite = controllerStickScript.Sprites[2];
         }
