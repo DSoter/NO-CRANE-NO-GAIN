@@ -193,7 +193,7 @@ public class SceneManager : MonoBehaviour
     private bool isInLoop;
     private float currentTime;
     private int currentMoney;
-    private int habilityPoints;
+    //private int habilityPoints;
     private GenericButton endLoopScript;
 
     private int baseCraneSizeLevel = 0;
@@ -345,15 +345,17 @@ public class SceneManager : MonoBehaviour
                 }
         }
 
+        string updatedMoney = EconomyManager.Instance.FormatUnits(EconomyManager.Instance.getCoins()) + "$";
+
         // Si está en loop, actualizar el tiempo
         if (isInLoop && !s_disableTimer)
         {
             CheckTime();
-            money.text = EconomyManager.Instance.getCoins().ToString() + "$"; // ¿Se puede sacar?
+            money.text = updatedMoney; // ¿Se puede sacar?
 
         }
 
-        money2.text = EconomyManager.Instance.getCoins().ToString() + "$";
+        money2.text = updatedMoney;
 
         // Gestionar menú de Pausa en cualquier escena menos el menú principal
         if (Input.GetKeyDown(KeyCode.Escape) && ((currentScene != e_Scenes.MAIN_MENU) && currentScene != e_Scenes.SPLASH))
@@ -867,7 +869,8 @@ public class SceneManager : MonoBehaviour
     {
         if (!wasUnlocked)
         {
-            habilityPoints += hpValue;
+            EconomyManager.Instance.addPoints(hpValue);
+            //habilityPoints += hpValue;
         }
 
         int finalMoneyValue = moneyValue;
@@ -943,12 +946,14 @@ public class SceneManager : MonoBehaviour
 
     public int GetHabilityPoints()
     {
-        return habilityPoints;
+        return EconomyManager.Instance.getHabilityPoints();
+        //return habilityPoints;
     }
 
     public void SpendHabilityPoints(int cost)
     {
-        habilityPoints -= cost;
+        EconomyManager.Instance.removePoints(cost);
+        //habilityPoints -= cost;
     }
 
     /***

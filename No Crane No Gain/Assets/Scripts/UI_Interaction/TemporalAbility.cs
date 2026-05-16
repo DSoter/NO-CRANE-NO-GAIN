@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem.XR.Haptics;
 
 public class TemporalAbility : MonoBehaviour
 {
@@ -156,7 +157,7 @@ public class TemporalAbility : MonoBehaviour
     */
     public void OnButtonPressDown()
     {
-        int cost = (int) Mathf.Pow(pricePerLevel, currentLevel+1);
+        int cost = GetCurrentCost();
         if (cost > EconomyManager.Instance.getCoins())
             return;
 
@@ -172,6 +173,10 @@ public class TemporalAbility : MonoBehaviour
         }
     }
 
+    public int GetCurrentCost()
+    {
+        return (int) Mathf.Pow(pricePerLevel, currentLevel + 1);
+    }
     int getMaxLevel()
     {
         return maxLevel;
