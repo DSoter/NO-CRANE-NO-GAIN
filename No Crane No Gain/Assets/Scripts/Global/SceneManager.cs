@@ -284,7 +284,7 @@ public class SceneManager : MonoBehaviour
                 {
                     if (prevScene != currentScene)
                     {
-                        if (!saveMoneyLoop)
+                        if (!saveMoneyLoop || EconomyManager.Instance.getCoins() < initialMoney)
                         {
                             EconomyManager.Instance.setCoins(initialMoney);
                             //UpdateMoneyUI();
@@ -356,7 +356,7 @@ public class SceneManager : MonoBehaviour
         money2.text = EconomyManager.Instance.getCoins().ToString() + "$";
 
         // Gestionar menú de Pausa en cualquier escena menos el menú principal
-        if (Input.GetKeyDown(KeyCode.Escape) && ((currentScene != e_Scenes.MAIN_MENU) || currentScene != e_Scenes.SPLASH))
+        if (Input.GetKeyDown(KeyCode.Escape) && ((currentScene != e_Scenes.MAIN_MENU) && currentScene != e_Scenes.SPLASH))
         {
             TogglePauseMenu();
         }
