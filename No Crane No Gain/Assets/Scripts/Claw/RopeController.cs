@@ -4,7 +4,7 @@ public class RopeController : MonoBehaviour
 {
     [SerializeField] private float ropeVelocity = 1f;
 
-    [SerializeField] public float RopeVelocity {
+    public float RopeVelocity {
         get { 
             return RopeVelocity; 
         }
