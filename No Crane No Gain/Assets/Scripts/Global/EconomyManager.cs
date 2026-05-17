@@ -140,7 +140,7 @@ public class EconomyManager : Singleton<EconomyManager>
             Debug.LogError($"¡OJO! El array de coleccionables para la máquina {current_machine} está VACÍO en el Inspector.");
         }
 
-            while (itemCount <= maxItemCount)
+            while (itemCount <= maxItemCount && isLoopStarted)
             {
                 itemCount++;
                 Instantiate(activeCollectibles[UnityEngine.Random.Range(0, activeCollectibles.Length)], spawnPoint + new Vector3(UnityEngine.Random.Range(-0.2f, 0.2f), UnityEngine.Random.Range(-0.2f, 0.2f), 0.0f), Quaternion.identity, spawnParent.transform);
@@ -157,7 +157,7 @@ public class EconomyManager : Singleton<EconomyManager>
         {
             yield return new WaitForSeconds(EventSpawnRate);
 
-            if(event_Count < MaxPitoniseEvents)
+            if(event_Count < MaxPitoniseEvents && isLoopStarted)
             {
                 Spawn_Pitonise_Event();
                 event_Count++;
@@ -421,6 +421,8 @@ public class EconomyManager : Singleton<EconomyManager>
 
     public void startLoop()
     {
+        DestroyItems();
+        Destroy_Pitonise_Events();
         isLoopStarted = true;
         StartCoroutine(pitonise_Coroutine);
 
@@ -438,7 +440,6 @@ public class EconomyManager : Singleton<EconomyManager>
     {
         isLoopStarted = false;
         StopCoroutine(pitonise_Coroutine);
-        Destroy_Pitonise_Events();
     }
 
     public int getCoins() { return coins; }

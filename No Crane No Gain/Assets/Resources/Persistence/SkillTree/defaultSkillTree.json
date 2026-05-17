@@ -123,7 +123,8 @@
             ],
             "ID": 3,
             "adyacentSkillIDs": [
-                6, 8
+                6,
+                8
             ],
             "maxLevel": 1,
             "currentLevel": 0,
@@ -187,6 +188,23 @@
             "isVisible": false
         },
         {
+            "name": "STONKS",
+            "description": "Almacena el dinero entre runs",
+            "position": [
+                1.603470802307129,
+                3.8952887058258058,
+                0.0
+            ],
+            "ID": 8,
+            "adyacentSkillIDs": [],
+            "maxLevel": 1,
+            "currentLevel": 0,
+            "cost": 5,
+            "isUnlocked": false,
+            "isUnlockable": true,
+            "isVisible": false
+        },
+        {
             "name": "Regateo",
             "description": "Aumenta el valor de los items de la máquina 1 en un %",
             "position": [
@@ -220,23 +238,6 @@
             "cost": 14,
             "isUnlocked": false,
             "isUnlockable": false,
-            "isVisible": false
-        },
-        {
-            "name": "STONKS",
-            "description": "Almacena el dinero entre runs",
-            "position": [
-                1.603470802307129,
-                3.8952887058258057,
-                0.0
-            ],
-            "ID": 8,
-            "adyacentSkillIDs": [],
-            "maxLevel": 1,
-            "currentLevel": 0,
-            "cost": 5,
-            "isUnlocked": false,
-            "isUnlockable": true,
             "isVisible": false
         }
     ]

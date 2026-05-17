@@ -14203,19 +14203,19 @@ MonoBehaviour:
   maxOffset: 0.5
   dingSound: {fileID: 1460255987}
   collectibles:
+  - {fileID: 6782173062280597122, guid: 954fa649d77176d4b8734cae762b3cc4, type: 3}
+  - {fileID: 4794665915710725066, guid: bbc58134bd9d0344699a6a49d0cfa06b, type: 3}
   - {fileID: 5625758251593420403, guid: 30350bf3e8d2e2c4f8577c8d9ad344cd, type: 3}
   - {fileID: 3335948509696382239, guid: 0759321f88f74da438b83966c7d3b8f5, type: 3}
   - {fileID: 9053993887916443991, guid: be88f8b3b249d804ea74f0fd73975946, type: 3}
-  - {fileID: 4794665915710725066, guid: bbc58134bd9d0344699a6a49d0cfa06b, type: 3}
   - {fileID: 2468123428414856680, guid: 3c2351e79fca8394abf0166312974021, type: 3}
-  - {fileID: 6782173062280597122, guid: 954fa649d77176d4b8734cae762b3cc4, type: 3}
   collectiblesMachine2:
   - {fileID: 1243837270274244108, guid: a2c0d04109bf4534a80533f9b8a39ba0, type: 3}
   - {fileID: 385310873418630106, guid: 786f92157bb4dc440b932819f4fd98f0, type: 3}
+  - {fileID: 921697094389137083, guid: 7bb5c39ef778a7148a84df00ce05b911, type: 3}
+  - {fileID: 4908388541523213158, guid: 29b4868975dd5084ab1c20532ef01fe1, type: 3}
   - {fileID: 1976137315609211936, guid: ab817e614189f0a4381bad8f141fff41, type: 3}
   - {fileID: 7750048551602436231, guid: e163e0ee6efd79a42bb71df498155548, type: 3}
-  - {fileID: 4908388541523213158, guid: 29b4868975dd5084ab1c20532ef01fe1, type: 3}
-  - {fileID: 921697094389137083, guid: 7bb5c39ef778a7148a84df00ce05b911, type: 3}
   spawnPoint: {x: 4, y: 7, z: 0}
   spawnParent: {fileID: 1818282816}
   maxItemCount: 20
