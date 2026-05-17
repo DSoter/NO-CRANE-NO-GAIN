@@ -85,7 +85,7 @@ public class MachineSelector : Singleton<MachineSelector>
         }
 
         // Enter
-        if(Input.GetKeyDown(KeyCode.Return))
+        if(Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
         {
             send_selected_machine();
         }
