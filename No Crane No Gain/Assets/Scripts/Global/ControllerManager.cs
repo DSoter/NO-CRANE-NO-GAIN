@@ -53,6 +53,7 @@ public class ControllerManager : MonoBehaviour
     [Header("CLAW PHYSICS AND MOVEMENT")]
     [SerializeField] private RopeController rope;
     [SerializeField] private TrolleyMovement trolleyScript;
+    [SerializeField] private GameObject clawBase;
     [SerializeField] private HingeJoint2D leftHinge;
     [SerializeField] private HingeJoint2D rightHinge;
 
@@ -82,6 +83,10 @@ public class ControllerManager : MonoBehaviour
     private bool isInLoop = false;
 
     private IEnumerator LightsCorroutine;
+
+    private Transform clawInitialTransform;
+    private float initialRightHingeMotorSpeed;
+    private float initialLeftHingeMotorSpeed;
     
 
     public float MaxForce
@@ -105,6 +110,11 @@ public class ControllerManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Guardamos posición y fuerzas iniciales de la garra para reiniciarla en un futuro
+        clawInitialTransform = clawBase.transform;
+        initialLeftHingeMotorSpeed = leftHinge.motor.motorSpeed;
+        initialRightHingeMotorSpeed = rightHinge.motor.motorSpeed;
+        Debug.Log("INITIAL HINGE SPEEDS: " + initialLeftHingeMotorSpeed + ", " + initialRightHingeMotorSpeed);
 
         // Inicialización de estados
         currState = States.NOT_PLAYING;
@@ -331,7 +341,6 @@ public class ControllerManager : MonoBehaviour
 
 
 
-
     // EVENT METHODS
 
     public void startLoop()
@@ -342,7 +351,7 @@ public class ControllerManager : MonoBehaviour
         StartCoroutine(LightsCorroutine);
 
         isInLoop = true;
-        
+
         if(isClosed)
         {
             StartCoroutine(OpenClaw());
@@ -369,8 +378,32 @@ public class ControllerManager : MonoBehaviour
 
         if(fanController != null)
             fanController.StopFanCycle();
-        
+
+        resetCraneMachine();
+
         endLoopMachine?.Invoke();
+    }
+
+    private void resetCraneMachine() 
+    {
+        clawBase.transform.position = clawInitialTransform.position;
+        clawBase.transform.rotation = clawInitialTransform.rotation;
+        resetClaw();
+        rope.ResetRope();
+    }
+
+    private void resetClaw()
+    {
+        lm = leftHinge.motor;
+        lm.motorSpeed = initialLeftHingeMotorSpeed;
+        leftHinge.motor = lm;
+
+        rm = rightHinge.motor;
+        rm.motorSpeed = initialRightHingeMotorSpeed;
+        rightHinge.motor = rm;
+
+        isClosed = false;
+        isLocked = false;
     }
 
 }

@@ -6670,6 +6670,7 @@ MonoBehaviour:
   fanController: {fileID: 0}
   rope: {fileID: 5391831263336707803}
   trolleyScript: {fileID: 4255741438196727136}
+  clawBase: {fileID: 8330856177181007096}
   leftHinge: {fileID: 2722424583651315182}
   rightHinge: {fileID: 5864093161736556138}
   highlightsFreq: 30
@@ -19874,6 +19875,7 @@ MonoBehaviour:
   fanController: {fileID: 439267695}
   rope: {fileID: 1206391923}
   trolleyScript: {fileID: 194012622}
+  clawBase: {fileID: 503504808}
   leftHinge: {fileID: 1963537584}
   rightHinge: {fileID: 698135839}
   highlightsFreq: 50

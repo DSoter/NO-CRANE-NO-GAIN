@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem.Utilities;
 
 public class RopeController : MonoBehaviour
 {
@@ -64,6 +65,12 @@ public class RopeController : MonoBehaviour
                 break;
         }
 
+    }
+
+    public void ResetRope()
+    {
+        distanceJoint.distance = minDistance;
+        state = RopeState.WAITING;
     }
 
     public void ropeDown() 
