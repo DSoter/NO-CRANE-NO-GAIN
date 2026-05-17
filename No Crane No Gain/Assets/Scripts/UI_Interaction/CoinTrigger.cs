@@ -1,4 +1,7 @@
+using NUnit.Framework.Internal.Execution;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UIElements;
 
 public class CoinTrigger : MonoBehaviour
 {
@@ -12,6 +15,11 @@ public class CoinTrigger : MonoBehaviour
 
     }
 
+    [SerializeField] private GameObject visualHint;
+    [SerializeField] private float timeUntilShowingHint = 3;
+    private float showHintTimer = 0;
+    private bool isShowingHint = false;
+
     [HideInInspector]
     public e_TriggerStates state;
 
@@ -19,24 +27,39 @@ public class CoinTrigger : MonoBehaviour
     void Start()
     {
         state = e_TriggerStates.FREE;
+        visualHint.SetActive(false);
     }   
 
     // Update is called once per frame
     void Update()
     {
-        // on input
-        if((Input.GetKeyDown(KeyCode.C)) && state != e_TriggerStates.LOCKED)
-        {
-            if (EconomyManager.Instance.hasCoins(GetComponentInParent<MachineInfo>().MachineInitialCost_s)) // CAMBIAR 
-            {
-                state = e_TriggerStates.TRIGGERED;
-                EconomyManager.Instance.removeCoins(GetComponentInParent<MachineInfo>().MachineInitialCost_s); 
 
-            }
-            else
+        if (state != e_TriggerStates.LOCKED)
+        {
+            showHintTimer += Time.deltaTime;
+
+            // on input
+            if (Input.GetKeyDown(KeyCode.C))
             {
-                //play Wrong Sound
+                if (EconomyManager.Instance.hasCoins(GetComponentInParent<MachineInfo>().MachineInitialCost_s)) // CAMBIAR 
+                {
+                    state = e_TriggerStates.TRIGGERED;
+                    EconomyManager.Instance.removeCoins(GetComponentInParent<MachineInfo>().MachineInitialCost_s);
+
+                    visualHint.SetActive(false);
+                    isShowingHint = false;
+                    showHintTimer = 0;
+                }
+                else
+                {
+                    //play Wrong Sound
+                }
             }
+        }
+
+        if(showHintTimer >= timeUntilShowingHint && !isShowingHint){
+            visualHint.SetActive(true);
+            isShowingHint = true;
         }
 
     }
