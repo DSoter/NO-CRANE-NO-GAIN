@@ -22455,7 +22455,7 @@ PrefabInstance:
     - target: {fileID: 3381668826271783084, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -2603298981159194467, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+      objectReference: {fileID: 30973226574933463, guid: 1262613d8716f5c4dac35cfeafe1390d, type: 3}
     - target: {fileID: 3381668826271783084, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: m_SortingLayer
       value: -2
@@ -22475,15 +22475,15 @@ PrefabInstance:
     - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: defaultSprite
       value: 
-      objectReference: {fileID: -2603298981159194467, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+      objectReference: {fileID: 30973226574933463, guid: 1262613d8716f5c4dac35cfeafe1390d, type: 3}
     - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: 'sprites.Array.data[0]'
       value: 
-      objectReference: {fileID: -2603298981159194467, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+      objectReference: {fileID: 30973226574933463, guid: 1262613d8716f5c4dac35cfeafe1390d, type: 3}
     - target: {fileID: 4223784140494225027, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: 'sprites.Array.data[1]'
       value: 
-      objectReference: {fileID: -5162724008293745312, guid: c13d8f41ed3a68964aaee4f761f2f11f, type: 3}
+      objectReference: {fileID: -148312813520821911, guid: 1262613d8716f5c4dac35cfeafe1390d, type: 3}
     - target: {fileID: 4592529435246650580, guid: b2c7eae7680f20f85ab5a144a83452c5, type: 3}
       propertyPath: m_Name
       value: Item_Vault
